@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desafio Genie ArcelorMittal Planos · instalação pelo workspace (DAB)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1b3139; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4px; color: #1b3139; }
+  h2 { font-size: 13.5pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #FF3700; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; page-break-after: avoid; }
+  .sub { color: #5a6f77; font-size: 10.5pt; margin-bottom: 14px; }
+  .capa { border-left: 6px solid #FF3700; padding: 10px 14px; background: #fff4ef; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; page-break-inside: avoid; }
+  th, td { border: 1px solid #d9dee0; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #eef1f2; font-weight: 600; }
+  ol, ul { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f1f3f4; border-radius: 3px; }
+  code { padding: 1px 4px; }
+  pre { padding: 8px 10px; white-space: pre-wrap; margin: 6px 0 10px; page-break-inside: avoid; }
+  .quem { display: inline-block; font-size: 8.5pt; font-weight: 700; color: #fff; background: #1b3139; border-radius: 3px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .quem.admin { background: #FF3700; }
+  .quem.meta { background: #7b3fa0; }
+  .quem.dados { background: #0b6bcb; }
+  .quem.entra { background: #b8860b; }
+  .alerta { border: 1px solid #f5c26b; background: #fff8e8; padding: 8px 10px; border-radius: 4px; margin: 8px 0; page-break-inside: avoid; }
+  .ok { border: 1px solid #9fd4b8; background: #effaf4; padding: 8px 10px; border-radius: 4px; margin: 8px 0; page-break-inside: avoid; }
+  .check { list-style: none; margin-left: 0; }
+  .check li::before { content: "☐  "; font-size: 11pt; }
+  .tempo { color: #5a6f77; font-size: 9.5pt; }
+  .rodape { margin-top: 24px; color: #8a9aa0; font-size: 8.5pt; border-top: 1px solid #d9dee0; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Desafio Genie · ArcelorMittal Planos</h1>
+<div class="sub">Passo a passo da instalação pelo workspace, com o Declarative Automation Bundle (DAB) do repositório</div>
+
+<div class="capa">
+  A instalação acontece <b>dentro do workspace Databricks</b>: você cria um Git folder com o repositório, faz o <b>Deploy</b> do bundle e roda o job <b>Desafio Genie Planos · instalar</b>.
+  O job roda o notebook <code>Instalar</code> no serverless. Ele cria os dados públicos, o agente "ArcelorMittal em números", o banco do app (Lakebase), o Whisper da transcrição, o app e as permissões.
+  Nada roda na máquina de quem instala.
+  <div class="tempo" style="margin-top:6px">Tempo total: cerca de 20 minutos de job, mais 10 a 30 minutos para o Whisper ficar pronto na primeira instalação.</div>
+</div>
+
+<h2>1. Antes de começar</h2>
+<table>
+  <tr><th style="width:34%">O que precisa</th><th>Quem faz e como</th></tr>
+  <tr><td>Ser <b>admin do workspace</b></td><td><span class="quem admin">Admin do workspace</span>Quem instala precisa estar no grupo <code>admins</code> do workspace (cria o app, o job, o endpoint do Whisper e o projeto Lakebase).</td></tr>
+  <tr><td>Catálogo <code>arcelor_planos_desafio_genie</code> com <b>ALL PRIVILEGES</b> para quem instala</td><td><span class="quem meta">Admin do metastore</span>Rodar no SQL Editor (o metastore já tem storage padrão):
+<pre>CREATE CATALOG IF NOT EXISTS arcelor_planos_desafio_genie COMMENT 'Desafio Genie ArcelorMittal Planos';
+GRANT ALL PRIVILEGES ON CATALOG arcelor_planos_desafio_genie TO `&lt;grupo de administradores do programa&gt;`;</pre>
+  Sem esse catálogo (ou outro em que quem instala possa criar schemas), o job para no primeiro passo.</td></tr>
+  <tr><td>Um <b>SQL warehouse serverless</b></td><td>O <i>Starter Warehouse</i> serve. Anote o ID: SQL Warehouses → o warehouse → <i>Connection details</i>.</td></tr>
+  <tr><td>Acesso do workspace ao <b>repositório Git</b></td><td>URL: <code>https://github.com/leticiansantos/desafio-genie-planos</code>. Se o repositório for privado, cadastre antes uma credencial Git em <i>Settings → Linked accounts</i>. Sem acesso ao GitHub, use o plano B (zip, seção 8).</td></tr>
+  <tr><td>E-mails dos <b>embaixadores</b></td><td>Quem administra o programa no app (os e-mails que a ArcelorMittal Planos indicar).</td></tr>
+</table>
+
+<h2>2. Criar o Git folder</h2>
+<ol>
+  <li>No workspace, abra <b>Workspace</b> (menu lateral) e entre na sua pasta de usuário.</li>
+  <li>Clique em <b>Create → Git folder</b>.</li>
+  <li>Em <i>Git repository URL</i>, cole <code>https://github.com/leticiansantos/desafio-genie-planos</code>. O provedor (GitHub) e o nome da pasta são preenchidos sozinhos.</li>
+  <li>Clique em <b>Create Git folder</b> e espere a cópia terminar.</li>
+</ol>
+
+<h2>3. Fazer o Deploy do bundle</h2>
+<ol>
+  <li>Dentro do Git folder, abra o arquivo <code>databricks.yml</code>. O workspace reconhece o bundle e mostra o painel <b>Deployments</b> (ícone de foguete).</li>
+  <li>Clique em <b>Deploy</b>. O bundle sobe os notebooks <code>Instalar</code> e <code>Whisper</code>, os scripts, a configuração da ArcelorMittal Planos e o app (com o client já compilado) e cria o job.</li>
+  <li>Ao terminar, o painel lista em <i>Bundle resources</i> o job <b>Desafio Genie Planos · instalar</b>.</li>
+</ol>
+<div class="ok">O Deploy só copia os arquivos e cria o job. Ainda não cria nada no Unity Catalog, no Lakebase ou no app.</div>
+
+<h2>4. Preencher os campos do job</h2>
+<p>Abra o job (<i>Bundle resources</i> → o job → <b>Run now with different parameters</b>, ou edite os parâmetros do job). Campo vazio usa o valor padrão de <code>install/planos-cliente.env</code>; o que você preencher tem prioridade.</p>
+<table>
+  <tr><th style="width:28%">Campo</th><th style="width:30%">Padrão (vazio)</th><th>O que pôr</th></tr>
+  <tr><td><code>WAREHOUSE_ID</code></td><td>o primeiro warehouse serverless</td><td><b>Preencha</b> com o ID do warehouse do programa.</td></tr>
+  <tr><td><code>EMBAIXADORES</code></td><td>nenhum</td><td><b>Preencha</b> com os e-mails, separados por vírgula.</td></tr>
+  <tr><td><code>CATALOG</code></td><td><code>arcelor_planos_desafio_genie</code></td><td>Mude só se o catálogo tiver outro nome.</td></tr>
+  <tr><td><code>SCHEMA</code></td><td><code>desafio_genie</code></td><td>Schema do programa.</td></tr>
+  <tr><td><code>APP_NAME</code></td><td><code>desafio-genie-planos</code></td><td>Nome do app (vira parte da URL).</td></tr>
+  <tr><td><code>LAKEBASE_PROJECT</code></td><td><code>desafio-genie-planos</code></td><td>Banco do app; criado se não existir.</td></tr>
+  <tr><td><code>PARTICIPANTES_GROUP</code></td><td><code>users</code> (todos do workspace)</td><td>Grupo dos participantes. <code>users</code> vira <code>account users</code> nos GRANTs.</td></tr>
+  <tr><td><code>GENIE_ONE_WORKSPACE_ID</code></td><td>este workspace</td><td>Deixe vazio.</td></tr>
+  <tr><td><code>DESTINO_ALERTA</code></td><td>sem alerta</td><td>Opcional: <code>dest:&lt;id&gt;</code> do destino do Teams para o alerta diário de prazos.</td></tr>
+  <tr><td><code>GENIE_GERAL_SPACE_ID</code></td><td>a instalação cria</td><td>Deixe vazio na primeira instalação.</td></tr>
+</table>
+
+<h2>5. Rodar o job</h2>
+<ol>
+  <li>Clique em <b>Run</b> (▶). O job roda o notebook <code>Instalar</code> no serverless; acompanhe pela execução (<i>Runs</i> → a execução → o notebook).</li>
+  <li>O que o notebook faz, em ordem:
+    <ol>
+      <li>schema do programa e dados públicos do "ArcelorMittal em números" (<code>arcelor_planos_desafio_genie.planos_geral</code>);</li>
+      <li>agente Genie "ArcelorMittal em números";</li>
+      <li>acessos dos participantes (dados públicos e schemas de planilhas privadas);</li>
+      <li>Whisper: se o endpoint <code>planos-stt</code> não existir, roda o notebook <code>Whisper</code>, que registra o modelo e cria o endpoint em CPU;</li>
+      <li>Lakebase: projeto, branch e banco do app;</li>
+      <li>app: cria ou atualiza e publica;</li>
+      <li>permissões: app para os participantes e embaixadores, warehouse e views das tabelas de sistema;</li>
+      <li>alerta de prazos (se houver destino).</li>
+    </ol>
+  </li>
+  <li>No fim, o notebook mostra o <b>link do app</b> e a lista <b>Pendências</b>.</li>
+</ol>
+<div class="alerta"><b>Whisper na primeira instalação:</b> o endpoint <code>planos-stt</code> leva de 10 a 30 minutos para ficar pronto, em segundo plano. Até lá o Genie Pitch não transcreve. Nada a fazer: ele fica pronto sozinho. Confira em <i>Serving → planos-stt</i>.</div>
+
+<h2>6. Resolver as pendências</h2>
+<p>O que o instalador não consegue fazer com o seu acesso aparece em <b>Pendências</b>, com o comando exato. As mais comuns:</p>
+<table>
+  <tr><th style="width:24%">Quem</th><th>O que fazer</th></tr>
+  <tr><td><span class="quem meta">Admin do metastore</span></td><td>Criar as 4 <b>views das tabelas de sistema</b> no schema <code>arcelor_planos_desafio_genie.desafio_genie_sistema</code> e dar SELECT ao app. O SQL completo vem na pendência; ele filtra só este workspace e só o necessário (sem o texto das queries). Sem isso, o custo por pergunta e a aba "Uso do Genie" ficam indisponíveis; o resto do app funciona.</td></tr>
+  <tr><td><span class="quem dados">Time de dados</span></td><td>Dar aos grupos de cada área o acesso aos dados da área (<code>GRANT USE SCHEMA, SELECT ...</code>), para o Genie One encontrar os dados de cada pessoa. A lista vem na pendência.</td></tr>
+  <tr><td><span class="quem admin">Admin do workspace</span></td><td>Se a pendência pedir: CAN_MONITOR do app no warehouse (custo das perguntas) ou permissão do app para um grupo que não existe no workspace.</td></tr>
+  <tr><td><span class="quem entra">Admin do Microsoft 365</span></td><td>Opcional: liberar o conector do SharePoint no Genie One (guia à parte).</td></tr>
+</table>
+
+<h2>7. Conferir e atualizar</h2>
+<ul class="check">
+  <li>Abrir o link do app: aparece a tela de cadastro com a marca ArcelorMittal e ArcelorMittal Planos.</li>
+  <li>Um embaixador abre <b>Embaixadores</b> → <b>Participantes</b> (totais, três tabelas e Exportar PDF).</li>
+  <li>Fazer o cadastro e uma pergunta no Genie One e no "ArcelorMittal em números".</li>
+  <li>Abrir o <b>Genie Pitch</b>: banner "A avaliação do Genie Pitch abre em 05/01" e treino liberado (com o Whisper pronto).</li>
+</ul>
+<p><b>Para atualizar</b> (versão nova do app, outra data, outro embaixador): no Git folder, <b>Pull</b> para trazer a versão nova, <b>Deploy</b> de novo e rode o job. A instalação é idempotente: atualiza o que existe e <b>não apaga os dados das pessoas</b>.</p>
+
+<h2>8. Plano B: sem acesso ao GitHub</h2>
+<ol>
+  <li>A Databricks gera o pacote <code>desafio-genie-planos-&lt;versão&gt;.zip</code> (<code>scripts/empacotar-kit.sh</code>).</li>
+  <li>No workspace: <b>Workspace → sua pasta → ⋮ → Import</b> → o arquivo <code>.zip</code>.</li>
+  <li>Abra o notebook <code>Instalar</code>, conecte em <b>Serverless</b>, preencha os campos do topo (os mesmos da seção 4) e clique em <b>Run all</b>.</li>
+</ol>
+
+<div class="rodape">Desafio Genie ArcelorMittal Planos · Databricks · instalação pelo workspace com Declarative Automation Bundles · dezembro de 2026</div>
+</body>
+</html>

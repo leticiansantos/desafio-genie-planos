@@ -1,0 +1,22 @@
+{
+ "_sobre": "Catálogo SINTÉTICO de exemplo (Cimentos Exemplo, empresa fictícia) para testar a aba Seus casos. O catálogo real de cada empresa fica fora do repositório e entra pela variável CASOS_JSON do install/<empresa>.env.",
+ "workshops": [
+  { "id": "prod-2026-10", "data": "2026-10-15", "nome": "Workshop Produção (exemplo)", "areas": ["Produção"] },
+  { "id": "com-2026-11", "data": "2026-11-10", "nome": "Workshop Comercial (exemplo)", "areas": ["Comercial"] }
+ ],
+ "casos": [
+  { "id": "ex-rendimento", "workshop": "prod-2026-10", "area": "Produção", "titulo": "Rendimento das linhas no fechamento",
+    "problema": "O rendimento de cada linha é calculado à mão no fechamento do mês.", "proposta": "Genie sobre a tabela certificada de produção mensal, com a meta de cada linha.",
+    "proximo_passo": "Publicar o painel para os supervisores.", "perguntas": ["Qual linha teve o maior rendimento médio em novembro?", "Quais linhas ficaram abaixo da meta de rendimento?"], "consumo": "baixo",
+    "fonte": "exemplo", "numeros_a_validar": [] },
+  { "id": "ex-desvios", "workshop": "prod-2026-10", "area": "Qualidade", "titulo": "Desvios de qualidade por mil toneladas",
+    "problema": "Comparar linhas de tamanhos diferentes pelos desvios absolutos engana.", "proposta": "Indicador de desvios por mil toneladas por linha e mês.",
+    "proximo_passo": "Levar o indicador para a reunião semanal.", "perguntas": ["Qual linha teve mais desvios por mil toneladas no trimestre?"], "consumo": "baixo" },
+  { "id": "ex-otif", "workshop": "com-2026-11", "area": "Comercial", "titulo": "OTIF por segmento",
+    "problema": "O OTIF é montado em planilha e chega depois da reunião comercial.", "proposta": "Genie sobre o OTIF mensal certificado, com a meta de 90%.",
+    "proximo_passo": "Plano de ação para os segmentos abaixo de 85%.", "perguntas": ["Qual foi o OTIF de novembro por segmento?"], "consumo": "baixo" },
+  { "id": "ex-seguranca", "workshop": "com-2026-11", "area": "Segurança", "titulo": "Quase acidentes por área", "origem": "sugerido", "nota": "Caso sugerido: ajuste ou cadastre o seu.",
+    "problema": "Os quase acidentes são contados por área só no fim do mês.", "proposta": "Acompanhamento semanal dos quase acidentes por área e tipo.",
+    "proximo_passo": "Definir o responsável de cada área.", "perguntas": ["Quantos quase acidentes houve por área em novembro?"], "consumo": "baixo" }
+ ]
+}

@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+dist/
+.env
+.databricks/
+install/.estado/
+install/*.env
+!install/*-cliente.env
+!install/exemplo-cliente.env
+__pycache__/
+*.tsbuildinfo
+# Large public PDFs from the ArcelorMittal investor relations site: and saved site pages: listed in planos/planos-geral/fontes.md, not versioned.
+planos/planos-geral/fontes/*.pdf
+planos/planos-geral/fontes/*.html
+.claude/settings.local.json
+.team/
+CLAUDE.local.md

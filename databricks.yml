@@ -1,0 +1,81 @@
+# Kit de instalação do Desafio Genie ArcelorMittal Planos (bundle). Num Git folder: preencha as variáveis abaixo,
+# clique em Deploy e rode o job "Desafio Genie Planos · instalar" em Bundle resources. Sem Git (zip importado): rode o
+# notebook Instalar direto. Os valores vazios usam install/planos-cliente.env.
+bundle:
+  name: desafio-genie-planos-instalador
+
+# The notebooks read the app, the Planos configuration and the scripts from the bundle folder itself: nothing is excluded.
+# The compiled client (app/desafio-genie/client/dist) is ignored by .gitignore, so it is included explicitly.
+sync:
+  include:
+    - app/desafio-genie/client/dist/**
+
+variables:
+  catalog:
+    description: Catálogo do Unity Catalog do programa (vazio = arcelor_planos_desafio_genie)
+    default: ""
+  warehouse_id:
+    description: ID do SQL warehouse serverless do programa (vazio = o primeiro serverless do workspace)
+    default: ""
+  schema:
+    description: Schema do programa (vazio = desafio_genie)
+    default: ""
+  app_name:
+    description: Nome do app (vazio = desafio-genie-planos)
+    default: ""
+  lakebase_project:
+    description: Projeto Lakebase (criado se faltar)
+    default: ""
+  participantes_group:
+    description: Grupo de participantes (vazio = users, todos do workspace)
+    default: ""
+  embaixadores:
+    description: E-mails dos embaixadores, separados por vírgula (vazio = os do install/planos-cliente.env)
+    default: ""
+  genie_one_workspace_id:
+    description: ID numérico do workspace do Genie One (vazio = este workspace)
+    default: ""
+  destino_alerta:
+    description: Alerta de prazos no Teams (dest:<id>; vazio = sem alerta)
+    default: ""
+  genie_geral_space_id:
+    description: Agente ArcelorMittal em números já existente (vazio = a instalação cria)
+    default: ""
+  stt_pasta_modelo:
+    description: Pasta do modelo Whisper num Volume, para workspaces sem internet (ex. /Volumes/arcelor_planos_desafio_genie/desafio_genie/modelos/faster-whisper-medium; vazio = baixa do Hugging Face)
+    default: ""
+
+resources:
+  jobs:
+    instalar:
+      name: "Desafio Genie Planos · instalar"
+      max_concurrent_runs: 1
+      parameters:
+        - { name: CATALOG, default: "${var.catalog}" }
+        - { name: SCHEMA, default: "${var.schema}" }
+        - { name: WAREHOUSE_ID, default: "${var.warehouse_id}" }
+        - { name: APP_NAME, default: "${var.app_name}" }
+        - { name: LAKEBASE_PROJECT, default: "${var.lakebase_project}" }
+        - { name: PARTICIPANTES_GROUP, default: "${var.participantes_group}" }
+        - { name: EMBAIXADORES, default: "${var.embaixadores}" }
+        - { name: GENIE_ONE_WORKSPACE_ID, default: "${var.genie_one_workspace_id}" }
+        - { name: DESTINO_ALERTA, default: "${var.destino_alerta}" }
+        - { name: GENIE_GERAL_SPACE_ID, default: "${var.genie_geral_space_id}" }
+        - { name: STT_PASTA_MODELO, default: "${var.stt_pasta_modelo}" }
+      tasks:
+        - task_key: instalar
+          timeout_seconds: 7200
+          notebook_task:
+            notebook_path: ./Instalar.py
+    # Network check only (Hugging Face, PyPI, GitHub, workspace APIs): installs nothing; run it before the install.
+    teste_rede:
+      name: "Desafio Genie Planos · teste de rede"
+      tasks:
+        - task_key: teste_rede
+          timeout_seconds: 900
+          notebook_task:
+            notebook_path: ./TesteRede.py
+
+targets:
+  cliente:
+    default: true

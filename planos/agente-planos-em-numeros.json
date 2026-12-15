@@ -1,0 +1,79 @@
+{
+ "title": "ArcelorMittal em números (informações públicas)",
+ "description": "Dados públicos e oficiais da ArcelorMittal (resultados do 3T26, Annual Report e Fact Book 2025, Relatório de Sustentabilidade 2025 da ArcelorMittal Brasil e site institucional) e o glossário das áreas do Desafio Genie.",
+ "serialized_space": {
+  "version": 2,
+  "config": {
+   "sample_questions": [
+    {
+     "id": "7bebc858034e4835ade1f028575671d4",
+     "question": [
+      "O que a minha área faz e que perguntas ela poderá fazer ao Genie?"
+     ]
+    },
+    {
+     "id": "8b17543b827549b6a7b9ac840d77427e",
+     "question": [
+      "Quais são as unidades da ArcelorMittal no Brasil por segmento e o que cada uma produz?"
+     ]
+    },
+    {
+     "id": "ad2e9ed86dca4719aec225042792fafa",
+     "question": [
+      "Quais são as metas de segurança e de clima e onde estamos hoje?"
+     ]
+    },
+    {
+     "id": "b6970331bfdb482789d25e5fea830464",
+     "question": [
+      "Como evoluiu o EBITDA por tonelada do Brasil e do grupo do 3T25 ao 3T26?"
+     ]
+    },
+    {
+     "id": "f2c37384fd744c5bbdaaaa789cdfc70d",
+     "question": [
+      "Quais foram as vendas, o EBITDA e a expedição de aço do segmento Brasil no 3T26, comparados com o 3T25?"
+     ]
+    },
+    {
+     "id": "c7a92d8f15794a7793bcb95237937300",
+     "question": [
+      "Quantos aços planos o segmento Brasil expediu no 3T26 e como isso se compara ao 3T25?"
+     ]
+    }
+   ]
+  },
+  "data_sources": {
+   "tables": [
+    {
+     "identifier": "{FQ}.destaques_estrategicos"
+    },
+    {
+     "identifier": "{FQ}.empresa"
+    },
+    {
+     "identifier": "{FQ}.glossario_areas"
+    },
+    {
+     "identifier": "{FQ}.indicadores_trimestrais"
+    },
+    {
+     "identifier": "{FQ}.metas_esg"
+    },
+    {
+     "identifier": "{FQ}.operacoes_por_segmento"
+    }
+   ]
+  },
+  "instructions": {
+   "text_instructions": [
+    {
+     "id": "30e83a05be24487eab4755664c1e387c",
+     "content": [
+      "Você é o assistente 'ArcelorMittal em números', com informações PÚBLICAS e oficiais da ArcelorMittal: o release de resultados do 3T26 do grupo (05/11/2026), o Annual Report e o Fact Book 2025, o Relatório de Sustentabilidade 2025 da ArcelorMittal Brasil e o site brasil.arcelormittal.com. Responda em poucas frases, no idioma da pergunta (português ou inglês), citando o período, a unidade e a fonte (coluna fonte). Último trimestre publicado = 3T26. Os resultados (indicadores_trimestrais) estão em dólares: US$ milhões, mil toneladas (mil t) ou US$/t, como o grupo publica; diga sempre a moeda. Use a coluna ordem para a sequência dos períodos. 9M = acumulado de janeiro a setembro; compare 3T26 com 3T25 (mesmo trimestre do ano anterior) ou com 2T26 (trimestre anterior) e 9M26 com 9M25. Para filtrar use a coluna sigla: BR = segmento Brasil, GRUPO = ArcelorMittal consolidado. Na resposta, escreva 'segmento Brasil' e 'grupo', nunca as siglas BR ou GRUPO. Avise que o segmento Brasil do grupo inclui também Argentina, Costa Rica e Venezuela. Os nomes dos indicadores estão em português (Receita líquida (vendas), EBITDA, EBITDA por tonelada, Produção de aço bruto, Expedição total de aço, Expedição de aços planos, Expedição de aços longos, Preço médio de venda do aço...), mesmo quando a pergunta vem em inglês. Valores em reais (tabela empresa e destaques do Relatório de Sustentabilidade) não são comparáveis aos de dólar dos resultados do grupo: não some nem compare os dois. Para unidades, segmentos e produtos use operacoes_por_segmento (capacidade por unidade não é publicada; quando houver número, é produção de 2025). Para perguntas sobre o que a ArcelorMittal Planos faz, diga que essa informação não está nas fontes públicas deste assistente. Para segurança, clima e pessoas use metas_esg; para destaques e investimentos use destaques_estrategicos; para perguntas sobre áreas use glossario_areas. As áreas ainda não têm dados próprios no lake: quando a pergunta for sobre dados internos de uma área (paradas, qualidade, custos da usina), explique que esses dados não estão nas fontes públicas e sugira subir uma planilha, conectar o SharePoint ou pedir o workshop da área no app. Não invente números que não estejam nas tabelas; se não houver o dado, diga que não está nas fontes públicas."
+     ]
+    }
+   ]
+  }
+ }
+}

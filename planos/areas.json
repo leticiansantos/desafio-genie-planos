@@ -1,0 +1,143 @@
+{
+ "_sobre": "Áreas do Desafio Genie ArcelorMittal Planos (áreas do setor aços planos). Nenhuma área tem dados no lake ainda (sem workshop com a Databricks): todas usam o ArcelorMittal em números, a planilha e o SharePoint. Nomes dos schemas são PROPOSTA a confirmar com a ArcelorMittal Planos.",
+ "marca": {
+  "empresa": "ArcelorMittal Planos",
+  "agente": {
+   "pt": "ArcelorMittal em números",
+   "en": "ArcelorMittal in numbers",
+   "es": "ArcelorMittal en números"
+  },
+  "fonte": {
+   "pt": "resultados do 3T26, Annual Report 2025, Relatório de Sustentabilidade 2025 e site institucional da ArcelorMittal Brasil",
+   "en": "3Q26 results, 2025 Annual Report, 2025 Sustainability Report and the ArcelorMittal Brazil website",
+   "es": "resultados del 3T26, Annual Report 2025, Informe de Sostenibilidad 2025 y sitio institucional de ArcelorMittal Brasil"
+  },
+  "fonte_curta": {
+   "pt": "site e relatórios oficiais",
+   "en": "website and official reports",
+   "es": "sitio e informes oficiales"
+  },
+  "temas_agente": {
+   "pt": "vendas, EBITDA, produção e expedição de aço do segmento Brasil e do grupo, unidades por segmento, aços planos, segurança, clima e as áreas do desafio",
+   "en": "sales, EBITDA, steel production and shipments of the Brazil segment and the group, units by segment, flat steel, safety, climate and the challenge areas",
+   "es": "ventas, EBITDA, producción y despachos de acero del segmento Brasil y del grupo, unidades por segmento, aceros planos, seguridad, clima y las áreas del desafío"
+  },
+  "programa": null
+ },
+ "catalogo_geral": "arcelor_planos_desafio_genie.planos_geral",
+ "perguntas_gerais": [
+  {
+   "pt": "No ArcelorMittal em números, quais foram as vendas, o EBITDA e a expedição de aço do segmento Brasil no 3T26, comparados com o 3T25?",
+   "en": "In ArcelorMittal in numbers, what were sales, EBITDA and steel shipments of the Brazil segment in 3Q26, compared with 3Q25?",
+   "es": "En ArcelorMittal en números, ¿cuáles fueron las ventas, el EBITDA y los despachos de acero del segmento Brasil en el 3T26, comparados con el 3T25?"
+  },
+  {
+   "pt": "No ArcelorMittal em números, como evoluiu o EBITDA por tonelada do Brasil e do grupo do 3T25 ao 3T26?",
+   "en": "In ArcelorMittal in numbers, how has EBITDA per tonne of Brazil and the group evolved from 3Q25 to 3Q26?",
+   "es": "En ArcelorMittal en números, ¿cómo evolucionó el EBITDA por tonelada de Brasil y del grupo del 3T25 al 3T26?"
+  },
+  {
+   "pt": "No ArcelorMittal em números, quais são as unidades no Brasil por segmento e o que cada uma produz?",
+   "en": "In ArcelorMittal in numbers, what are the units in Brazil by segment and what does each one produce?",
+   "es": "En ArcelorMittal en números, ¿cuáles son las unidades en Brasil por segmento y qué produce cada una?"
+  },
+  {
+   "pt": "No ArcelorMittal em números, qual foi a expedição de aços planos do segmento Brasil no 3T26, comparada com o 3T25?",
+   "en": "In ArcelorMittal in numbers, what was the flat steel shipment of the Brazil segment in 3Q26, compared with 3Q25?",
+   "es": "En ArcelorMittal en números, ¿cuál fue el despacho de aceros planos del segmento Brasil en el 3T26, comparado con el 3T25?"
+  },
+  {
+   "pt": "No glossário de áreas do Desafio Genie, o que a minha área faz e que perguntas ela poderá fazer ao Genie?",
+   "en": "In the challenge's area glossary, what does my area do and what questions will it be able to ask Genie?",
+   "es": "En el glosario de áreas del desafío, ¿qué hace mi área y qué preguntas podrá hacerle a Genie?"
+  }
+ ],
+ "perguntas_agente": [
+  {
+   "pt": "Compare vendas, EBITDA, produção de aço bruto e preço médio do segmento Brasil no 9M26 contra o 9M25 e explique as variações.",
+   "en": "Compare sales, EBITDA, crude steel production and average selling price of the Brazil segment in 9M26 versus 9M25 and explain the changes.",
+   "es": "Compara ventas, EBITDA, producción de acero bruto y precio medio del segmento Brasil en el 9M26 frente al 9M25 y explica las variaciones."
+  },
+  {
+   "pt": "Monte um resumo executivo do 3T26 da ArcelorMittal: resultado do Brasil e do grupo, segurança e destaques de investimento no Brasil.",
+   "en": "Prepare an executive summary of ArcelorMittal's 3Q26: Brazil and group results, safety and investment highlights in Brazil.",
+   "es": "Prepara un resumen ejecutivo del 3T26 de ArcelorMittal: resultado de Brasil y del grupo, seguridad y destacados de inversión en Brasil."
+  },
+  {
+   "pt": "Quais são as metas de segurança e de clima, e onde a ArcelorMittal Brasil está hoje em cada uma?",
+   "en": "What are the safety and climate goals, and where is ArcelorMittal Brazil today on each one?",
+   "es": "¿Cuáles son las metas de seguridad y de clima, y dónde está hoy ArcelorMittal Brasil en cada una?"
+  },
+  {
+   "pt": "Quais perguntas cada área do desafio poderá fazer ao Genie depois do workshop, e por onde cada uma pode começar hoje?",
+   "en": "Which questions will each challenge area be able to ask Genie after its workshop, and where can each one start today?",
+   "es": "¿Qué preguntas podrá hacer cada área del desafío a Genie después del taller, y por dónde puede empezar cada una hoy?"
+  }
+ ],
+ "schema_planilhas_padrao": "arcelor_planos_desafio_genie.planilhas_outras",
+ "areas": [
+  {
+   "nome": "Comercial",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_comercial",
+   "perguntas": []
+  },
+  {
+   "nome": "Suprimentos e Compras",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_suprimentos_e_compras",
+   "perguntas": []
+  },
+  {
+   "nome": "Qualidade",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_qualidade",
+   "perguntas": []
+  },
+  {
+   "nome": "Produção",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_producao",
+   "perguntas": []
+  },
+  {
+   "nome": "Segurança",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_seguranca",
+   "perguntas": []
+  },
+  {
+   "nome": "Financeiro e Controladoria",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_financeiro_e_controladoria",
+   "perguntas": []
+  },
+  {
+   "nome": "Logística",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_logistica",
+   "perguntas": []
+  },
+  {
+   "nome": "TI e Dados",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_ti_e_dados",
+   "perguntas": []
+  },
+  {
+   "nome": "Outra",
+   "workshop": null,
+   "schemas_dados": [],
+   "schema_planilhas": "arcelor_planos_desafio_genie.planilhas_outra",
+   "perguntas": []
+  }
+ ]
+}

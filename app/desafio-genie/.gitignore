@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dist/
+build/
+.env
+.databricks/
+.smoke-test/
+test-results/
+playwright-report/
+
+# Auto-generated types (endpoint-specific, varies per developer)
+shared/appkit-types/serving.d.ts
+
+# The compiled client goes in the repository: the workspace install (Git folder) does not build it (the platform only builds the server).
+!client/dist/
+

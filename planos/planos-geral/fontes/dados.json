@@ -1,0 +1,1486 @@
+{
+  "trimestral": [
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 3127,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 3152,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 2807,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 9088,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 8271,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 367,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 274,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 210,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 864,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 379,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 506,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 401,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 301,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 1241,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 1099,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 167,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 153,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 195,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 499,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 514,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 3669,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 3711,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 3595,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 10894,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 10714,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços planos",
+      "unidade": "mil t",
+      "valor": 2262,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços planos",
+      "unidade": "mil t",
+      "valor": 2363,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços planos",
+      "unidade": "mil t",
+      "valor": 2289,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços planos",
+      "unidade": "mil t",
+      "valor": 6906,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços planos",
+      "unidade": "mil t",
+      "valor": 6680,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços longos",
+      "unidade": "mil t",
+      "valor": 1236,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços longos",
+      "unidade": "mil t",
+      "valor": 1213,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços longos",
+      "unidade": "mil t",
+      "valor": 1257,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços longos",
+      "unidade": "mil t",
+      "valor": 3619,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços longos",
+      "unidade": "mil t",
+      "valor": 3553,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Expedicao total de aco",
+      "unidade": "mil t",
+      "valor": 3477,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Expedicao total de aco",
+      "unidade": "mil t",
+      "valor": 3568,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Expedicao total de aco",
+      "unidade": "mil t",
+      "valor": 3530,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Expedicao total de aco",
+      "unidade": "mil t",
+      "valor": 10477,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Expedicao total de aco",
+      "unidade": "mil t",
+      "valor": 10186,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Preco medio de venda do aco",
+      "unidade": "US$/t",
+      "valor": 814,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Brasil",
+      "indicador": "Preco medio de venda do aco",
+      "unidade": "US$/t",
+      "valor": 798,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Brasil",
+      "indicador": "Preco medio de venda do aco",
+      "unidade": "US$/t",
+      "valor": 739,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Brasil",
+      "indicador": "Preco medio de venda do aco",
+      "unidade": "US$/t",
+      "valor": 784,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Brasil",
+      "indicador": "Preco medio de venda do aco",
+      "unidade": "US$/t",
+      "valor": 753,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 16466,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 16761,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 15657,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 48684,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 46381,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": -131,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 1055,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 544,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 1677,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 3301,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 2023,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 2064,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 1508,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 5766,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 4948,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "EBITDA por tonelada",
+      "unidade": "US$/t",
+      "valor": 155,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "EBITDA por tonelada",
+      "unidade": "US$/t",
+      "valor": 155,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "EBITDA por tonelada",
+      "unidade": "US$/t",
+      "valor": 111,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "EBITDA por tonelada",
+      "unidade": "US$/t",
+      "valor": 147,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "EBITDA por tonelada",
+      "unidade": "US$/t",
+      "valor": 121,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido atribuivel aos acionistas",
+      "unidade": "US$ milhões",
+      "valor": -391,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido atribuivel aos acionistas",
+      "unidade": "US$ milhões",
+      "valor": 683,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido atribuivel aos acionistas",
+      "unidade": "US$ milhões",
+      "valor": 377,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido atribuivel aos acionistas",
+      "unidade": "US$ milhões",
+      "valor": 867,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido atribuivel aos acionistas",
+      "unidade": "US$ milhões",
+      "valor": 2975,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido ajustado",
+      "unidade": "US$ milhões",
+      "valor": 868,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido ajustado",
+      "unidade": "US$ milhões",
+      "valor": 683,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido ajustado",
+      "unidade": "US$ milhões",
+      "valor": 474,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido ajustado",
+      "unidade": "US$ milhões",
+      "valor": 2126,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Lucro liquido ajustado",
+      "unidade": "US$ milhões",
+      "valor": 2284,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 1065,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 1102,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 1237,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 3438,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Investimentos (capex)",
+      "unidade": "US$ milhões",
+      "valor": 3090,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Divida liquida (fim do periodo)",
+      "unidade": "US$ milhões",
+      "valor": 10339,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Divida liquida (fim do periodo)",
+      "unidade": "US$ milhões",
+      "valor": 9500,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 13700,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 14300,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 13600,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 41300,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 42800,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Expedicao de aco",
+      "unidade": "mil t",
+      "valor": 13000,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Expedicao de aco",
+      "unidade": "mil t",
+      "valor": 13400,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Expedicao de aco",
+      "unidade": "mil t",
+      "valor": 13600,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Expedicao de aco",
+      "unidade": "mil t",
+      "valor": 39200,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Expedicao de aco",
+      "unidade": "mil t",
+      "valor": 41000,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T26",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Producao total de minerio de ferro",
+      "unidade": "mil t",
+      "valor": 12600,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "2T26",
+      "ordem": 2,
+      "segmento": "Grupo",
+      "indicador": "Producao total de minerio de ferro",
+      "unidade": "mil t",
+      "valor": 13500,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "3T25",
+      "ordem": 3,
+      "segmento": "Grupo",
+      "indicador": "Producao total de minerio de ferro",
+      "unidade": "mil t",
+      "valor": 12100,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M26",
+      "ordem": 4,
+      "segmento": "Grupo",
+      "indicador": "Producao total de minerio de ferro",
+      "unidade": "mil t",
+      "valor": 39000,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    },
+    {
+      "periodo": "9M25",
+      "ordem": 5,
+      "segmento": "Grupo",
+      "indicador": "Producao total de minerio de ferro",
+      "unidade": "mil t",
+      "valor": 35700,
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026)"
+    }
+  ],
+  "anual": [
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 11172,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 608,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Depreciacao",
+      "unidade": "US$ milhões",
+      "valor": -379,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 1440,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.12"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "EBITDA por tonelada",
+      "unidade": "US$/t",
+      "valor": 103,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.12"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 14350,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Expedicao total de aco",
+      "unidade": "mil t",
+      "valor": 13949,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços planos",
+      "unidade": "mil t",
+      "valor": 9264,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Expedicao de aços longos",
+      "unidade": "mil t",
+      "valor": 4744,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Preco medio de venda do aco",
+      "unidade": "US$/t",
+      "valor": 736,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.96"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Producao de minerio de ferro cativo (Mina do Andrade)",
+      "unidade": "mil t",
+      "valor": 2000,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47 (grafico, 2,0 Mt)"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Producao de minerio de ferro cativo (Serra Azul)",
+      "unidade": "mil t",
+      "valor": 300,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47 (grafico, 0,3 Mt)"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Brasil",
+      "indicador": "Producao de minerio de ferro cativo (total)",
+      "unidade": "mil t",
+      "valor": 2300,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47 (grafico, 2,3 Mt)"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Receita liquida (vendas)",
+      "unidade": "US$ milhões",
+      "valor": 61352,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.95"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Resultado operacional",
+      "unidade": "US$ milhões",
+      "valor": 3628,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.95"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "EBITDA",
+      "unidade": "US$ milhões",
+      "valor": 6541,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.12"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "EBITDA por tonelada",
+      "unidade": "US$/t",
+      "valor": 121,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.13"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Producao de aco bruto",
+      "unidade": "mil t",
+      "valor": 55600,
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.13 (55,6 Mt)"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Expedicao de aco",
+      "unidade": "mil t",
+      "valor": 54000,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.95 (54,0 Mt)"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Preco medio de venda do aco",
+      "unidade": "US$/t",
+      "valor": 898,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.95"
+    },
+    {
+      "periodo": "Ano 2025",
+      "ordem": 1,
+      "segmento": "Grupo",
+      "indicador": "Producao de minerio de ferro",
+      "unidade": "mil t",
+      "valor": 48800,
+      "fonte": "Annual Report 2025 (corporate.arcelormittal.com, 06/03/2026, data do arquivo PDF), p.95 (48,8 Mt)"
+    }
+  ],
+  "operacoes": [
+    {
+      "segmento": "Aços Planos",
+      "unidade": "Tubarao (ArcelorMittal Tubarao)",
+      "cidade": "Vitoria",
+      "uf": "ES",
+      "produtos": "Placas e bobinas (laminados a quente e a frio, revestidos); usina integrada",
+      "capacidade": "Producao 2025 de 6,8 Mt/ano (Fact Book); capacidade de aco bruto nao detalhada por unidade",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.46-47; Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (cita 'Tubarao (ES)')"
+    },
+    {
+      "segmento": "Aços Planos",
+      "unidade": "Vega",
+      "cidade": "Sao Francisco do Sul",
+      "uf": "SC",
+      "produtos": "Aco plano (unidade downstream)",
+      "capacidade": "Nao informada na fonte (n/a: sem producao de aco bruto)",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47"
+    },
+    {
+      "segmento": "Aços Planos",
+      "unidade": "Pecem",
+      "cidade": "Pecem",
+      "uf": "CE",
+      "produtos": "Aco plano (usina integrada)",
+      "capacidade": "Producao 2025 de 3,0 Mt/ano (Fact Book)",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47"
+    },
+    {
+      "segmento": "Aços Planos",
+      "unidade": "Contagem",
+      "cidade": "Contagem",
+      "uf": "MG",
+      "produtos": "Operacao de aços planos (listada no site, sem detalhe de produto)",
+      "capacidade": "Nao informada na fonte",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Operacoes)"
+    },
+    {
+      "segmento": "Aços Planos",
+      "unidade": "Tuper",
+      "cidade": "Nao informada na fonte",
+      "uf": "SC",
+      "produtos": "Operacao de aços planos (listada no site)",
+      "capacidade": "Nao informada na fonte",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Operacoes)"
+    },
+    {
+      "segmento": "Aços Planos",
+      "unidade": "Tekno",
+      "cidade": "Nao informada na fonte",
+      "uf": "SP",
+      "produtos": "Operacao de aços planos (listada no site, sem detalhe de produto)",
+      "capacidade": "Nao informada na fonte",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Operacoes)"
+    },
+    {
+      "segmento": "Aços Longos",
+      "unidade": "Joao Monlevade",
+      "cidade": "Joao Monlevade",
+      "uf": "MG",
+      "produtos": "Long / wire rod (usina integrada)",
+      "capacidade": "Producao 2025 de 1,1 Mt/ano (Fact Book)",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47"
+    },
+    {
+      "segmento": "Aços Longos",
+      "unidade": "Juiz de Fora e Piracicaba",
+      "cidade": "Juiz de Fora / Piracicaba",
+      "uf": "MG / SP (UF de Piracicaba inferida do nome da cidade, nao consta no documento)",
+      "produtos": "Long / bar, wire rod (mini-mill)",
+      "capacidade": "Producao 2025 de 1,9 Mt/ano (Fact Book)",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47"
+    },
+    {
+      "segmento": "Aços Longos",
+      "unidade": "Barra Mansa e Resende",
+      "cidade": "Barra Mansa / Resende",
+      "uf": "RJ",
+      "produtos": "Long / rebar, wire rod, bars, sections, wires (mini-mill)",
+      "capacidade": "Producao 2025 de 0,9 Mt/ano (Fact Book)",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47"
+    },
+    {
+      "segmento": "Aços Longos",
+      "unidade": "Rede de longos (usinas, hubs, centros logisticos, CDBs e DBAs)",
+      "cidade": "Varias",
+      "uf": "BR",
+      "produtos": "Barras, vergalhoes, perfis, cantoneiras, telas e trelicas",
+      "capacidade": "35 unidades em todo o pais (site)",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Operacoes)"
+    },
+    {
+      "segmento": "Mineração",
+      "unidade": "ArcelorMittal Brasil Mina do Andrade",
+      "cidade": "Nao informada na fonte",
+      "uf": "MG",
+      "produtos": "Minerio de ferro (finos), mina a ceu aberto, 100% ArcelorMittal",
+      "capacidade": "Producao 2025 de 2,0 Mt (Fact Book); site cita mais de 8 Mt/ano somadas Andrade e Serra Azul",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47; Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Mineracao)"
+    },
+    {
+      "segmento": "Mineração",
+      "unidade": "ArcelorMittal Mineracao Serra Azul",
+      "cidade": "Nao informada na fonte",
+      "uf": "MG",
+      "produtos": "Minerio de ferro (lump e finos), mina a ceu aberto, 100% ArcelorMittal",
+      "capacidade": "Producao 2025 de 0,3 Mt (Fact Book); site cita mais de 8 Mt/ano somadas Andrade e Serra Azul",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.47; Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Mineracao)"
+    },
+    {
+      "segmento": "BioFlorestas",
+      "unidade": "ArcelorMittal BioFlorestas",
+      "cidade": "Nao informada na fonte",
+      "uf": "Nao informada na fonte",
+      "produtos": "Carvao vegetal renovavel de eucalipto para producao de aco",
+      "capacidade": "Nao informada na fonte",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Nossos negocios)"
+    },
+    {
+      "segmento": "Renováveis",
+      "unidade": "Projetos eolico-solar (Atlas e Casa dos Ventos) e usinas solares",
+      "cidade": "Bahia e Minas Gerais",
+      "uf": "BA/MG",
+      "produtos": "Energia renovavel (eolica e solar)",
+      "capacidade": "Somarao 1.069 MW de capacidade instalada (projetos, conforme site)",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (pagina Nossos negocios)"
+    }
+  ],
+  "esg": [
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "Fatalidades em operacoes no Brasil (empregados)",
+      "valor": "0",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.30 e p.108"
+    },
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "Lesoes graves relacionadas ao trabalho, exclui mortes (empregados, por 1 milhao de horas)",
+      "valor": "0,38",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.108"
+    },
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "Lesoes registradas relacionadas ao trabalho, inclui mortes (empregados, por 1 milhao de horas)",
+      "valor": "3,46",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.108"
+    },
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "LTIF Brasil (proprios e contratados, por 1 milhao de horas)",
+      "valor": "0,19",
+      "ano": "9M 2026",
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026), p.4"
+    },
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "LTIF Brasil (proprios e contratados, por 1 milhao de horas)",
+      "valor": "0,24",
+      "ano": "3T 2026",
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026), p.4"
+    },
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "LTIF Brasil (proprios e contratados, por 1 milhao de horas)",
+      "valor": "0,30",
+      "ano": "9M 2025",
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026), p.4"
+    },
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "LTIF Grupo (proprios e contratados, por 1 milhao de horas)",
+      "valor": "0,65",
+      "ano": "2025",
+      "fonte": "Fact Book 2025 (corporate.arcelormittal.com, 27/04/2026), p.13"
+    },
+    {
+      "tema": "Segurança",
+      "indicador_ou_meta": "Meta global de zero fatalidades",
+      "valor": "Zero fatalidade ate 2027",
+      "ano": "2027",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.30"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Intensidade de emissoes de GEE (escopos 1 e 2) por tonelada de aco bruto, Brasil",
+      "valor": "1,64 tCO2e/t",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.115 (GRI 305-4)"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Intensidade de emissoes de GEE (escopos 1 e 2), Brasil",
+      "valor": "1,71 tCO2e/t",
+      "ano": "2024",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.115 (GRI 305-4)"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Intensidade de emissoes de GEE (escopos 1 e 2), Brasil",
+      "valor": "1,72 tCO2e/t",
+      "ano": "2023",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.115 (GRI 305-4)"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Emissoes brutas de CO2e (GRI 305-1, escopo 1), Brasil",
+      "valor": "22.513.562,69 tCO2e",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.114"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Media mundial do setor citada pelo relatorio para intensidade de emissoes",
+      "valor": "1,7 tCO2/t aco",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.61"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Meta do Grupo: reducao de emissoes de escopos 1 e 2 vs 2018 (ajustada; antes era 25%)",
+      "valor": "Ate 10%",
+      "ano": "2030",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.61"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Ambicao de emissoes liquidas zero de CO2 (Grupo)",
+      "valor": "Net zero",
+      "ano": "2050",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.61"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Investimentos em energias eolica e solar",
+      "valor": "R$ 5,8 bilhoes",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.61"
+    },
+    {
+      "tema": "Clima",
+      "indicador_ou_meta": "Autossuficiencia em energia limpa (meta de faixa, conforme relatorio)",
+      "valor": "60% a 70%",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.61"
+    },
+    {
+      "tema": "Resíduos",
+      "indicador_ou_meta": "Status Aterro Zero (Monlevade e Pecem)",
+      "valor": "Conquistado em Monlevade (MG) e Pecem (CE)",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.35"
+    },
+    {
+      "tema": "Pessoas",
+      "indicador_ou_meta": "Empregados no Brasil (ao fim do periodo)",
+      "valor": "20.739",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.104 e p.14"
+    },
+    {
+      "tema": "Pessoas",
+      "indicador_ou_meta": "Fornecedores ativos",
+      "valor": "11.664",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.14"
+    },
+    {
+      "tema": "Governança",
+      "indicador_ou_meta": "Certificacao ResponsibleSteel reconhecida apos o maior ciclo de auditorias da historia da empresa",
+      "valor": "Certificado",
+      "ano": "2025",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.35"
+    }
+  ],
+  "destaques": [
+    {
+      "periodo": "3T26",
+      "tema": "Resultado do grupo",
+      "descricao": "EBITDA do grupo de US$ 2.023 milhoes no 3T26, +34% ano a ano; EBITDA/t de US$ 155 (+US$ 44/t ano a ano). Prejuizo liquido reportado de US$ 391 milhoes, com baixa de Kryvyi Rih (Ucrania).",
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026), p.1 e p.4"
+    },
+    {
+      "periodo": "3T26",
+      "tema": "Brasil",
+      "descricao": "EBITDA do segmento Brasil de US$ 506 milhoes no 3T26 (US$ 401 milhoes no 2T26 e US$ 301 milhoes no 3T25). O Grupo cita a melhora do Brasil como fator que compensou quedas na Europa, Sustainable Solutions e Mineracao.",
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026), p.4 e p.6"
+    },
+    {
+      "periodo": "3T26",
+      "tema": "Projetos no Brasil",
+      "descricao": "O Grupo informou que a economia do projeto de Tubarao e o potencial de EBITDA de projetos de downstream em Pecem serao divulgados junto com o resultado do 4T26; ficam fora da estimativa de cerca de US$ 1,8 bilhao de EBITDA adicional a partir de 2026 ja divulgada.",
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026), p.1 e p.3"
+    },
+    {
+      "periodo": "9M26",
+      "tema": "Segurança",
+      "descricao": "LTIF do grupo de 0,57 nos 9M26 contra 0,68 nos 9M25; LTIF Brasil de 0,19 nos 9M26 contra 0,30 nos 9M25.",
+      "fonte": "3Q26 earnings release (corporate.arcelormittal.com, 05/11/2026), p.1 e p.4"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Resultado Brasil",
+      "descricao": "Receita liquida de R$ 61,76 bilhoes em 2025 (-7,2% ante 2024), EBITDA de R$ 8,08 bilhoes (-12%) e resultado final de R$ -2,2 bilhoes; 15,14 milhoes de toneladas de aco produzidas nas operacoes LATAM e vendas de 14,9 milhoes de toneladas.",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.14 (mesmos numeros no site, Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026))"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Mercado",
+      "descricao": "Importacoes de laminados atingiram 5,7 milhoes de toneladas em 2025, alta de 20,5% ante 2024, segundo dados do Instituto Aco Brasil citados no relatorio.",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.4 e p.89"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Investimentos",
+      "descricao": "Novo ciclo de investimentos no Brasil estimado entre R$ 10 bilhoes e R$ 12 bilhoes, com cerca de R$ 4 bilhoes para um novo laminador na Unidade Tubarao, em fase de aprovacao interna; novos investimentos dependem de medidas contra importacao desleal.",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.13"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Investimentos",
+      "descricao": "Plano de investimentos de R$ 25 bilhoes iniciado em 2022, em fase final em 2026 (Sabara com expansao; Serra Azul com nova planta de pellet feed, capacidade de 1,5 para 4,5 milhoes de t/ano, R$ 2,5 bilhoes; Barra Mansa com novo laminador, R$ 1,6 bilhao).",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.6 e p.89"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Sustentabilidade",
+      "descricao": "Status Aterro Zero conquistado em Monlevade (MG) e Pecem (CE); certificacao ResponsibleSteel apos o maior ciclo de auditorias da historia da empresa.",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.35"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Segurança",
+      "descricao": "Nenhuma fatalidade nas operacoes no Brasil em 2025.",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.30"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Descarbonizacao",
+      "descricao": "Investimentos de R$ 5,8 bilhoes em energia eolica e solar; Brasil com intensidade de emissoes de 1,64 tCO2/t de aco, abaixo da media mundial citada de 1,7.",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.61"
+    },
+    {
+      "periodo": "2025",
+      "tema": "Reconhecimento",
+      "descricao": "Pecem recomendada para certificacao ResponsibleSteel Core Site e projeto Zero Aterro finalista mundial em 2025.",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.15"
+    }
+  ],
+  "empresa": [
+    {
+      "item": "Sede",
+      "valor": "Belo Horizonte (MG)",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Quem somos)"
+    },
+    {
+      "item": "Estados com unidades industriais",
+      "valor": "8 (MG, ES, RJ, SC, CE, BA, SP, MS)",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Quem somos)"
+    },
+    {
+      "item": "Empregados no Brasil",
+      "valor": "20.739 (2025); site cita cerca de 20 mil",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.104 e p.14"
+    },
+    {
+      "item": "Fornecedores ativos",
+      "valor": "11.664 (10,3 mil de suprimentos e 2 mil de metalicos)",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.14"
+    },
+    {
+      "item": "Participacao na producao nacional de aco",
+      "valor": "42%",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Quem somos; afirmacao institucional sem ano-base)"
+    },
+    {
+      "item": "Capacidade anual de aco bruto no Brasil",
+      "valor": "15,5 milhoes de toneladas",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Quem somos)"
+    },
+    {
+      "item": "Capacidade de minerio de ferro (Andrade e Serra Azul)",
+      "valor": "Mais de 8 milhoes de toneladas por ano",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Quem somos e Mineracao)"
+    },
+    {
+      "item": "Producao total de aco LATAM 2025",
+      "valor": "15,14 milhoes de toneladas",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.14"
+    },
+    {
+      "item": "Vendas de aco 2025 (LATAM)",
+      "valor": "14,9 milhoes de toneladas (57% mercado interno, 43% externo)",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.14"
+    },
+    {
+      "item": "Receita liquida 2025 (Brasil, em R$)",
+      "valor": "R$ 61,76 bilhoes",
+      "fonte": "Relatorio de Sustentabilidade 2025 (brasil.arcelormittal.com, sem data impressa, PDF com modificacao em 21/10/2026), p.14"
+    },
+    {
+      "item": "Investimento social da Fundacao ArcelorMittal",
+      "valor": "R$ 300 milhoes nos ultimos 5 anos",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Quem somos)"
+    },
+    {
+      "item": "Capacidade instalada renovavel (projetos)",
+      "valor": "1.069 MW",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Nossos negocios)"
+    },
+    {
+      "item": "Rede de distribuicao",
+      "valor": "Maior rede de distribuicao do pais (afirmacao do site); aços planos com 14 centros logisticos e 90 unidades comerciais",
+      "fonte": "Site ArcelorMittal Brasil (brasil.arcelormittal.com, sem data na pagina, acesso 07/12/2026) (Quem somos e Operacoes)"
+    }
+  ]
+}
