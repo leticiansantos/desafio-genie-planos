@@ -2,7 +2,7 @@ import type { Application, Request, Response } from 'express';
 
 /**
  * Daily question limit per person. Counts each question sent to Genie One (/api/dados/perguntar) or to the general agent
- * (/api/agente/perguntar) before it reaches Genie, so the cost is never incurred past the limit. Ambassadors are not limited.
+ * (/api/agente/perguntar) before it reaches Genie, so the Genie usage never goes past the limit. Ambassadors are not limited.
  * The app only sees the questions made through the app: the AI Gateway and budget policies cover the rest (docs/04).
  */
 /** Default daily limit from the install (0 = none). An invalid value is logged and ignored: no limit. */

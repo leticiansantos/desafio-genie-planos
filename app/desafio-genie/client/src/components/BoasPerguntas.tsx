@@ -16,7 +16,7 @@ export function NotaPontos({ nota }: { nota: number }) {
   );
 }
 
-/** Tips under the question field while the person types (no AI, no cost). Nothing for very short texts. */
+/** Tips under the question field while the person types (no AI). Nothing for very short texts. */
 export function DicasPergunta({ texto }: { texto: string }) {
   const { t, idioma } = useIdioma();
   const { me } = useMe();

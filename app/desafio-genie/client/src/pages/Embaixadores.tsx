@@ -115,7 +115,7 @@ export function Embaixadores() {
               {!jornada && <TabsTrigger value="hoje" data-tour="aba-hoje">Hoje{(me.missoes.some((m) => m.aguardando) || pendentes > 0) && <span className="ml-1.5 size-2 rounded-full bg-[var(--warn)] inline-block" aria-label="há algo para fazer hoje" />}</TabsTrigger>}
               {!jornada && <TabsTrigger value="participantes">Participantes</TabsTrigger>}
               <TabsTrigger value="uso" data-tour="aba-uso">Uso do Genie</TabsTrigger>
-              <TabsTrigger value="perfis" data-tour="aba-perfis">Perfis e custo</TabsTrigger>
+              <TabsTrigger value="perfis" data-tour="aba-perfis">Perfis</TabsTrigger>
               <TabsTrigger value="ganhos">Ganhos</TabsTrigger>
               <TabsTrigger value="salas">Salas de Genie</TabsTrigger>
               {!jornada && <TabsTrigger value="lembretes">Lembretes</TabsTrigger>}

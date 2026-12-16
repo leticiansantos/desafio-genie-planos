@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, AlertDescription, Button, GenieChatMessageList, Textarea, useGenieChat } from '@databricks/appkit-ui/react';
 import { post } from './api';
 import { useMe } from './lib/me';
-import { CustoPergunta } from './components/CustoPergunta';
+import { QualidadePergunta } from './components/QualidadePergunta';
 import { BoasPraticas, DicasPergunta } from './components/BoasPerguntas';
 import { useIdioma } from './i18n';
 
@@ -46,7 +46,7 @@ export function ProgramaChat({ email, sugestoes, onRespondida }: Props) {
   const enviados = useRef(new Set<string>());
   const [falha, setFalha] = useState<null | (() => void)>(null);
   const [motivoFalha, setMotivoFalha] = useState<string | null>(null);
-  // Cost strip for the latest answer registered on the server (it measures the cost right after).
+  // Quality strip for the latest answer, once the server has registered it.
   const [ultimaRespondida, setUltimaRespondida] = useState<{ id: string; pergunta: string } | null>(null);
   const [texto, setTexto] = useState('');
 
@@ -55,8 +55,7 @@ export function ProgramaChat({ email, sugestoes, onRespondida }: Props) {
       if (m.role !== 'assistant' || !TERMINAIS.has(m.status) || m.status !== 'COMPLETED' || enviados.current.has(m.id) || !conversationId) return; // the server checks the message inside this conversation: wait for its id
       const pergunta = [...messages.slice(0, i)].reverse().find((x) => x.role === 'user')?.content ?? '';
       enviados.current.add(m.id);
-      const statementIds = (m.attachments ?? []).map((a) => a.query?.statementId).filter((x): x is string => Boolean(x));
-      const corpo = { pergunta: pergunta || '(pergunta)', conversationId, messageId: m.id, statementIds };
+      const corpo = { pergunta: pergunta || '(pergunta)', conversationId, messageId: m.id };
       void post('/api/pergunta', corpo).then((r) => {
         if (r.ok) { setUltimaRespondida({ id: m.id, pergunta }); onRespondida(r); return; }
         setMotivoFalha(r.error ?? null);
@@ -95,7 +94,7 @@ export function ProgramaChat({ email, sugestoes, onRespondida }: Props) {
           {t('chat.vazio')}
         </div>
       )}
-      {ultimaRespondida && messages.length > 0 && status !== 'streaming' && <CustoPergunta messageId={ultimaRespondida.id} pergunta={ultimaRespondida.pergunta} onMelhorar={setTexto} />}
+      {ultimaRespondida && messages.length > 0 && status !== 'streaming' && <QualidadePergunta pergunta={ultimaRespondida.pergunta} onMelhorar={setTexto} />}
       {status === 'streaming' && <p className="px-3 text-xs text-muted-foreground">{t('chat.consultando')}</p>}
       {(status === 'error' || error) && (
         <Alert variant="destructive" className="mx-3 mb-2"><AlertDescription>

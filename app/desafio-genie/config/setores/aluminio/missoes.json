@@ -660,18 +660,6 @@
  "faq": [
   {
    "pergunta": {
-    "pt": "Tem custo?",
-    "en": "Does it cost anything?",
-    "es": "¿Tiene costo?"
-   },
-   "resposta": {
-    "pt": "O Genie não tem custo para usuários nomeados até 31/01/2027; o processamento do SQL warehouse é controlado pela TI.",
-    "en": "Genie is free for named users until January 31, 2027; SQL warehouse processing is controlled by IT.",
-    "es": "Genie no tiene costo para usuarios nombrados hasta el 31/01/2027; el procesamiento del SQL warehouse lo controla TI."
-   }
-  },
-  {
-   "pergunta": {
     "pt": "Vou ver dados que não deveria?",
     "en": "Will I see data I shouldn't?",
     "es": "¿Voy a ver datos que no debería?"

@@ -26,14 +26,14 @@ describe('tabelaSys', () => {
 
   it('does not fall back on a NOT_FOUND that is not about the view (warehouse gone)', async () => {
     request.mockResolvedValue(falha('[NOT_FOUND] SQL warehouse abc123 does not exist'));
-    await expect(mod.sysPrecos()).rejects.toThrow(/warehouse/);
+    await expect(mod.sysUso()).rejects.toThrow(/warehouse/);
   });
 
   it('falls back to the system table (cached) only when the views are really absent', async () => {
-    request.mockResolvedValue(falha('[TABLE_OR_VIEW_NOT_FOUND] The table or view `cat`.`x`.`sys_query_metricas` cannot be found'));
-    await expect(mod.sysQuery()).resolves.toBe('system.query.history');
+    request.mockResolvedValue(falha('[TABLE_OR_VIEW_NOT_FOUND] The table or view `cat`.`x`.`sys_billing_uso` cannot be found'));
+    await expect(mod.sysUso()).resolves.toBe('system.billing.usage');
     expect(request).toHaveBeenCalledTimes(2); // both schemas probed
-    await expect(mod.sysQuery()).resolves.toBe('system.query.history');
+    await expect(mod.sysUso()).resolves.toBe('system.billing.usage');
     expect(request).toHaveBeenCalledTimes(2); // cached
   });
 
@@ -52,14 +52,6 @@ describe('tabelaSys', () => {
 });
 
 describe('caches do not keep failures', () => {
-  it('custoMedioMes recomputes after a failure', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
-    request.mockResolvedValueOnce(falha('boom'));
-    await expect(mod.custoMedioMes('2026-12')).resolves.toBeNull();
-    request.mockResolvedValue({ status: { state: 'SUCCEEDED' }, result: { data_array: [['a@x.com', '10', '5']] } });
-    await expect(mod.custoMedioMes('2026-12')).resolves.toEqual({ usd: 2, consultas: 5 });
-  });
-
   it('nomesWorkspace retries after a SCIM failure', async () => {
     request.mockRejectedValueOnce(new Error('403'));
     expect((await mod.nomesWorkspace()).size).toBe(0);

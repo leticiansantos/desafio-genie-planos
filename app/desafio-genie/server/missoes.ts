@@ -3,8 +3,7 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import type { Application, Request, Response } from 'express';
 import { definirExemplo, PITCH_DDL, rotasPitch } from './pitch';
-import { custoMedioMes, rotasUsoGenie, sqlSp } from './usoGenie';
-import { medirConsultas } from './custoPergunta';
+import { rotasUsoGenie, sqlSp } from './usoGenie';
 import { avaliarPergunta } from '../shared/qualidadePergunta';
 import { idiomaDe, traduzirBadge, traduzirRespostas } from './textos';
 import { CASOS, CHAT_DADOS, DADOS_ABAS, DADOS_DDL, ErroDados, host as hostDados, rotasDados, tokenDe } from './genieOne';
@@ -76,9 +75,6 @@ const GENIE_ONE_URL = process.env.GENIE_ONE_URL ?? '';
 const APP_URL = process.env.APP_URL ?? '';
 const LOCAL_USER = (process.env.LOCAL_USER ?? 'dev@local').toLowerCase();
 
-/** Question cost shown to everyone (CUSTO_VISIVEL=0 hides it by default) and currency (MOEDA_PADRAO, USD unless BRL), until the ambassadors save their own. */
-const CUSTO_PADRAO = process.env.CUSTO_VISIVEL !== '0';
-const MOEDA_PADRAO: 'USD' | 'BRL' = (process.env.MOEDA_PADRAO ?? '').trim().toUpperCase() === 'BRL' ? 'BRL' : 'USD';
 const PONTOS = { registro: 50, genieOneMes: 15, tarefa: 15, sequencia: 30, ideia: 30, hackdayPart: 30, destaque: 20, notaMaxPontos: 50, pesquisaCaso: 30 };
 const HACKDAY_POS: Record<number, number> = { 1: 150, 2: 120, 3: 100 };
 const DEZ = ['M1', 'M2'];
@@ -197,15 +193,10 @@ const DDL = [
   `CREATE INDEX IF NOT EXISTS publicacao_email_status_ix ON ${S}.publicacao (email, status)`,
   `CREATE TABLE IF NOT EXISTS ${S}.missao_agenda (missao TEXT PRIMARY KEY, abre DATE NOT NULL, fecha DATE NOT NULL, modo TEXT NOT NULL DEFAULT 'auto',
      aberta_em TIMESTAMPTZ, aberta_por TEXT, atualizado_por TEXT, atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(), versao INT NOT NULL DEFAULT 1)`,
-  // v3: estimated warehouse cost of each question asked in the app (Query History API, right after the answer).
-  `CREATE TABLE IF NOT EXISTS ${S}.pergunta_custo (message_id TEXT PRIMARY KEY, email TEXT NOT NULL, statement_ids TEXT[] NOT NULL DEFAULT '{}',
-     estado TEXT NOT NULL DEFAULT 'calculando', tempo_ms BIGINT, bytes_lidos BIGINT, linhas BIGINT, usd DOUBLE PRECISION, usd_hora DOUBLE PRECISION,
-     warehouse TEXT, criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(), calculado_em TIMESTAMPTZ)`,
-  `CREATE INDEX IF NOT EXISTS pergunta_custo_email_ix ON ${S}.pergunta_custo (email, criado_em)`,
   // v3: question quality (0 to 4: period, metric, breakdown, focus), same rules as the tips in the chat.
-  `ALTER TABLE ${S}.pergunta_custo ADD COLUMN IF NOT EXISTS pergunta TEXT`,
-  `ALTER TABLE ${S}.pergunta_custo ADD COLUMN IF NOT EXISTS nota INT`,
-  `ALTER TABLE ${S}.pergunta_custo ADD COLUMN IF NOT EXISTS criterios JSONB`,
+  `CREATE TABLE IF NOT EXISTS ${S}.pergunta_qualidade (message_id TEXT PRIMARY KEY, email TEXT NOT NULL, pergunta TEXT, nota INT, criterios JSONB,
+     criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW())`,
+  `CREATE INDEX IF NOT EXISTS pergunta_qualidade_email_ix ON ${S}.pergunta_qualidade (email, criado_em)`,
   // v4: each person's language (pt, en, es), chosen with the globe in the header; valid before the registration too.
   `CREATE TABLE IF NOT EXISTS ${S}.preferencia (email TEXT PRIMARY KEY, idioma TEXT NOT NULL, atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW())`,
   ...LIMITE_DDL(S),
@@ -390,8 +381,7 @@ const Publicacao = z.object({
 const Moderacao = z.object({ acao: z.enum(['aprovar', 'recusar', 'destaque', 'tirar_destaque']), motivo: z.string().trim().max(300).optional() });
 const Registro = z.object({ nome: z.string().trim().min(2).max(120), area: z.string().trim().min(2).max(80), consentimento: z.literal(true) });
 // conversationId and messageId are required: the answer is checked in the person's Genie conversation before it earns anything.
-const Pergunta = z.object({ pergunta: z.string().trim().min(1).max(2000), conversationId: z.string().regex(ID_GENIE), messageId: z.string().regex(ID_GENIE),
-  statementIds: z.array(z.string().regex(/^[0-9a-f-]{8,64}$/i)).max(5).default([]) });
+const Pergunta = z.object({ pergunta: z.string().trim().min(1).max(2000), conversationId: z.string().regex(ID_GENIE), messageId: z.string().regex(ID_GENIE) });
 const Quiz = z.object({ resposta: z.string().max(200) });
 const GenieOne = z.object({ texto: z.string().trim().min(5).max(500) });
 const Ideia = z.object({ titulo: z.string().trim().min(3).max(150), problema: z.string().trim().min(3).max(1500), pergunta: z.string().trim().min(3).max(1500), resultado: z.string().trim().min(3).max(1500) });
@@ -419,25 +409,18 @@ const Marca = z.object({
   cor: z.string().regex(/^#[0-9a-fA-F]{6}$/).nullable().optional(),
   boasVindas: z.string().trim().max(400).refine((t) => !/<[^>]*>/.test(t)).optional(),
   canalTeams: z.string().trim().max(120).refine((t) => !/<[^>]*>/.test(t)).optional(),
-  // Question cost and quality, chosen by the company: show the cost to participants, currency, tips while typing.
-  custoVisivel: z.boolean().optional(),
-  moeda: z.enum(['USD', 'BRL']).optional(),
-  cambio: z.number().min(1).max(20).optional(),
+  // Question tips while typing, and the daily question limit per person (0 = no limit).
   dicasPergunta: z.boolean().optional(),
-  // Daily question limit per person (0 = no limit) and the value of the hour in R$ (converts hours of a gain into money).
   limitePerguntasDia: z.number().int().min(0).max(1000).optional(),
-  valorHora: z.number().min(0).max(100000).nullable().optional(),
 });
 async function marcaDe(kit: Kit) {
   const { rows } = await kit.lakebase.query(`SELECT chave, valor FROM ${S}.config WHERE chave IN ('logo', 'cor_destaque', 'boas_vindas', 'canal_teams',
-    'custo_visivel', 'moeda', 'cambio', 'dicas_pergunta', 'limite_perguntas_dia', 'valor_hora')`);
+    'dicas_pergunta', 'limite_perguntas_dia')`);
   const c = Object.fromEntries(rows.map((r) => [str(r.chave), str(r.valor)]));
   const inst = marcaDaInstalacao();
   return { logo: c.logo || inst.logo, cor: c.cor_destaque || inst.cor, boasVindas: c.boas_vindas ?? '', canalTeams: c.canal_teams ?? CFG.sobre.canal_teams,
-    custoVisivel: c.custo_visivel === undefined ? CUSTO_PADRAO : c.custo_visivel !== 'nao',
-    moeda: c.moeda === undefined ? MOEDA_PADRAO : c.moeda === 'BRL' ? 'BRL' : 'USD', cambio: Number(c.cambio) > 0 ? Number(c.cambio) : 5.5, dicasPergunta: c.dicas_pergunta !== 'nao',
-    limitePerguntasDia: c.limite_perguntas_dia === undefined ? LIMITE_PADRAO : limiteValido(c.limite_perguntas_dia),
-    valorHora: Number(c.valor_hora) > 0 ? Number(c.valor_hora) : null };
+    dicasPergunta: c.dicas_pergunta !== 'nao',
+    limitePerguntasDia: c.limite_perguntas_dia === undefined ? LIMITE_PADRAO : limiteValido(c.limite_perguntas_dia) };
 }
 
 async function carregarEmbaixadores(kit: Kit) {
@@ -620,19 +603,13 @@ export async function setupMissoes(kit: Kit) {
     finally { if (req.method !== 'GET' && !SEM_PONTOS.test(req.path)) cache.clear(); if (req.method !== 'GET' && /^\/api\/(pitch|admin\/pitch)\/[^/]+\/(fim|anular)$/.test(req.path)) limparRankingPitch(); }
   };
 
-  /** Measures the cost of one answered question in the background and stores it (never blocks the answer). */
-  const medirPergunta = async (email: string, messageId: string, ids: string[], pergunta: string) => {
+  /** Stores the quality score of each question asked in the chat (never blocks the answer). */
+  const registrarPergunta = async (email: string, messageId: string, pergunta: string) => {
     try {
       const a = avaliarPergunta(pergunta);
-      await kit.lakebase.query(`INSERT INTO ${S}.pergunta_custo (message_id, email, statement_ids, estado, pergunta, nota, criterios)
-        VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT DO NOTHING`,
-        [messageId, email, ids, ids.length ? 'calculando' : 'sem_sql', pergunta, a.aplicavel ? a.nota : null, a.aplicavel ? JSON.stringify(a.criterios) : null]);
-      if (!ids.length) return;
-      const m = await medirConsultas(ids).catch((e: Error) => { console.warn('[custo] historico:', e.message.slice(0, 200)); return null; });
-      await kit.lakebase.query(`UPDATE ${S}.pergunta_custo SET estado = $2, tempo_ms = $3, bytes_lidos = $4, linhas = $5, usd = $6, usd_hora = $7, warehouse = $8,
-        calculado_em = NOW() WHERE message_id = $1`,
-        m ? [messageId, 'ok', m.tempoMs, m.bytesLidos, m.linhas, m.usd, m.taxa.usdHora, m.warehouse] : [messageId, 'indisponivel', null, null, null, null, null, null]);
-    } catch (e) { console.warn('[custo] gravar:', (e as Error).message.slice(0, 200)); }
+      await kit.lakebase.query(`INSERT INTO ${S}.pergunta_qualidade (message_id, email, pergunta, nota, criterios) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING`,
+        [messageId, email, pergunta, a.aplicavel ? a.nota : null, a.aplicavel ? JSON.stringify(a.criterios) : null]);
+    } catch (e) { console.warn('[perguntas] gravar:', (e as Error).message.slice(0, 200)); }
   };
 
   kit.server.extend((app) => {
@@ -715,7 +692,7 @@ export async function setupMissoes(kit: Kit) {
         programaInicio: CFG.missoes.reduce((a, m) => (m.abre < a ? m.abre : a), '9999-12-31'), programaFim: CFG.missoes.reduce((a, m) => (m.fecha > a ? m.fecha : a), ''),
         email, hoje: d, empresa: CFG.empresa, empresaCurta: CFG.empresa_curta, embaixadores: nomesEmbaixadores(), areas: AREAS ? AREAS.areas.map((a) => a.nome) : CFG.areas,
         embaixador: isEmbaixador(email), jornada: JORNADA_DADOS ? 'dados' : 'missoes', datasJornada: DATAS, textosMarca: JORNADA_DADOS ? textosDaMarca(CFG.empresa_curta) : null, programa: JORNADA_DADOS ? programaDaMarca(idiomaDe(req)) : null, genieGeral: JORNADA_DADOS && Boolean(AGENTE_ID), genieGeralUrl: JORNADA_DADOS && AGENTE_ID ? `${hostDados()}/genie/rooms/${AGENTE_ID}` : null, perguntasAgente: (AREAS?.perguntas_agente ?? []).map((x) => emTexto(x, idiomaDe(req))), fotoCamiseta: JORNADA_DADOS && temFotoCamiseta(), fotoCamisetaUrl: JORNADA_DADOS ? urlFotoCamiseta() : null, banca: JORNADA_DADOS ? bancaVista(bancaDaInstalacao(), idiomaDe(req)) : null, logoUnidade: JORNADA_DADOS ? urlLogoUnidade() : null, unidadeNome: JORNADA_DADOS ? unidadeDaInstalacao() : null, bancaAvatarUrl: JORNADA_DADOS ? urlAvatarBanca() : null, chatDados: CHAT_DADOS, casos: Boolean(CASOS), dadosAbas: DADOS_ABAS, setupPendente: !SETUP_OK, genieOneUrl: GENIE_ONE_URL, logo: marca.logo, corDestaque: marca.cor, boasVindas: marca.boasVindas, tourVisto: tour, idioma,
-        perguntas: { custoVisivel: marca.custoVisivel || isEmbaixador(email), moeda: marca.moeda, cambio: marca.cambio, dicas: marca.dicasPergunta },
+        perguntas: { dicas: marca.dicasPergunta },
         regras: { ...PONTOS, hackdayPos: HACKDAY_POS, hackdayPosDemais: 60 },
         participante: eu ? { nome: eu.nome, area: eu.area, registrado: eu.registrado, pontos: eu.pontos, detalhes: eu.detalhes,
           posicao: eu.registrado ? ordenado.findIndex((l) => l.email === email) + 1 : null } : null,
@@ -758,7 +735,7 @@ export async function setupMissoes(kit: Kit) {
         `DELETE FROM ${S}.pitch_trecho WHERE pitch_id IN ${ids}`, `DELETE FROM ${S}.pitch WHERE email = $1`,
         `DELETE FROM ${S}.reacao WHERE email = $1`, `DELETE FROM ${S}.reacao WHERE publicacao_id IN (SELECT id FROM ${S}.publicacao WHERE email = $1)`,
         `DELETE FROM ${S}.publicacao WHERE email = $1`, `DELETE FROM ${S}.ideia WHERE email = $1`, `DELETE FROM ${S}.missao_status WHERE email = $1`,
-        `DELETE FROM ${S}.video_visto WHERE email = $1`, `DELETE FROM ${S}.hackday WHERE email = $1`, `DELETE FROM ${S}.evento WHERE email = $1`, `DELETE FROM ${S}.pergunta_custo WHERE email = $1`, `DELETE FROM ${S}.preferencia WHERE email = $1`,
+        `DELETE FROM ${S}.video_visto WHERE email = $1`, `DELETE FROM ${S}.hackday WHERE email = $1`, `DELETE FROM ${S}.evento WHERE email = $1`, `DELETE FROM ${S}.pergunta_qualidade WHERE email = $1`, `DELETE FROM ${S}.preferencia WHERE email = $1`,
         // "Seus dados" journey tables (the spreadsheets in the lake belong to the person and stay there).
         ...(CHAT_DADOS ? ['dados_resposta', 'pesquisa_caso', 'caso_participante', 'interesse_workshop'].map((t) => `DELETE FROM ${S}.${t} WHERE email = $1`) : []),
         ...(JORNADA_DADOS ? ['planilha', 'inscricao_pitch', 'fase1'].map((t) => `DELETE FROM ${S}.${t} WHERE email = $1`) : []),
@@ -793,8 +770,8 @@ export async function setupMissoes(kit: Kit) {
       const abertas = CFG.missoes.filter((x) => estado(x, dia) === 'aberta');
       const feitas = abertas.length > 1 ? new Set((await kit.lakebase.query(`SELECT missao FROM ${S}.missao_status WHERE email = $1 AND pergunta_ok`, [email])).rows.map((r) => str(r.missao))) : new Set<string>();
       const m = abertas.find((x) => !feitas.has(x.codigo)) ?? missaoAtual(dia);
-      // Only a COMPLETED answer that exists in the person's own conversation counts: the question text and the statements come
-      // from the Genie, never from the request body.
+      // Only a COMPLETED answer that exists in the person's own conversation counts: the question text comes from the Genie,
+      // never from the request body.
       let msg: MensagemValidada;
       try { msg = await validarMensagemGenie(tokenDe(req), process.env.DATABRICKS_GENIE_SPACE_ID ?? '', b.data.conversationId, b.data.messageId); } catch (e) {
         if (e instanceof ErroDados) { res.status(e.status).json({ error: e.message }); return; }
@@ -805,7 +782,7 @@ export async function setupMissoes(kit: Kit) {
         VALUES ($1, 'pergunta', $2, $3, $4, $5) ON CONFLICT DO NOTHING RETURNING id`,
         [email, m?.codigo ?? null, pergunta, b.data.conversationId, b.data.messageId]);
       const novo = ins.rows.length > 0;
-      if (novo) void medirPergunta(email, b.data.messageId, msg.statementIds, pergunta);
+      if (novo) void registrarPergunta(email, b.data.messageId, pergunta);
       let registrouAgora = false;
       if (!p.registrado_em) {
         await kit.lakebase.query(`UPDATE ${S}.participante SET registrado_em = NOW() WHERE email = $1`, [email]);
@@ -820,29 +797,11 @@ export async function setupMissoes(kit: Kit) {
       res.json({ ok: true, registrouAgora, missao: m?.codigo ?? null });
     }));
 
-    // Cost card under the answer: the browser polls until the measurement is done (a few seconds).
-    // Cost is returned only to whoever may see it (Personalização, or an ambassador): hidden cost never leaves the server.
-    const veCusto = async (req: Request) => (await marcaDe(kit)).custoVisivel || isEmbaixador(userOf(req));
-    app.get('/api/pergunta/:messageId/custo', wrap(async (req, res) => {
-      const id = String(req.params.messageId).slice(0, 100);
-      const ver = await veCusto(req);
-      const r = (await kit.lakebase.query(`SELECT estado, tempo_ms, bytes_lidos, linhas, usd, usd_hora FROM ${S}.pergunta_custo WHERE message_id = $1 AND email = $2`,
-        [id, userOf(req)])).rows[0];
-      const media = ver ? await Promise.race([custoMedioMes(hoje().slice(0, 7)), new Promise<null>((ok) => setTimeout(() => ok(null), 1500))]) : null;
-      res.json({
-        estado: r ? str(r.estado) : 'calculando',
-        tempoMs: r?.tempo_ms == null ? null : num(r.tempo_ms), bytesLidos: r?.bytes_lidos == null ? null : num(r.bytes_lidos),
-        linhas: r?.linhas == null ? null : num(r.linhas),
-        usd: ver && r?.usd != null ? num(r.usd) : null, usdHora: ver && r?.usd_hora != null ? num(r.usd_hora) : null,
-        mediaMes: media ? media.usd : null, genieSemCustoAte: '2027-01-31',
-      });
-    }));
-
-    // Questions asked in the app in a month (Brasília time), with estimated cost and score.
+    // "Minhas perguntas" and the ambassadors' questions tab: the questions asked in the chat, with the quality score.
     const MES_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
     const mesDe = (req: Request) => (typeof req.query.mes === 'string' && MES_RE.test(req.query.mes) ? req.query.mes : hoje(req).slice(0, 7));
-    const NO_MES = `to_char(pc.criado_em AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM') = $1`;
-    // Text from the event for rows measured before the text was stored; score always recomputed from the text with the current rules.
+    const NO_MES = `to_char(pq.criado_em AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM') = $1`;
+    // Text from the event for rows stored before the text was kept; score always recomputed from the text with the current rules.
     const comNota = (rows: Record<string, unknown>[]): Record<string, unknown>[] => rows.map((r) => {
       const t = str(r.pergunta);
       const a = t ? avaliarPergunta(t) : null;
@@ -850,10 +809,8 @@ export async function setupMissoes(kit: Kit) {
     });
     const resumoPerguntas = (rows: Record<string, unknown>[]) => {
       const dados = rows.filter((r) => r.nota != null);
-      const usd = rows.reduce((t, r) => t + (r.usd == null ? 0 : num(r.usd)), 0);
       return {
-        perguntas: rows.length, sobreDados: dados.length, usd,
-        medidas: rows.filter((r) => r.usd != null).length,
+        perguntas: rows.length, sobreDados: dados.length,
         notaMedia: dados.length ? dados.reduce((t, r) => t + num(r.nota), 0) / dados.length : null,
         completas: dados.filter((r) => num(r.nota) === 4).length,
       };
@@ -862,51 +819,34 @@ export async function setupMissoes(kit: Kit) {
     // "Minhas perguntas": private, each person sees only their own.
     app.get('/api/minhas-perguntas', wrap(async (req, res) => {
       const mes = mesDe(req);
-      const ver = await veCusto(req);
-      const rows = comNota((await kit.lakebase.query(`SELECT pc.message_id, COALESCE(pc.pergunta, e.texto) AS pergunta, pc.criado_em, pc.estado, pc.tempo_ms, pc.usd
-        FROM ${S}.pergunta_custo pc LEFT JOIN ${S}.evento e ON e.message_id = pc.message_id
-        WHERE pc.email = $2 AND ${NO_MES} ORDER BY pc.criado_em DESC LIMIT 5000`, [mes, userOf(req)])).rows);
-      // Hidden cost: the sums and the per-question values are null, never sent. The month totals use every question of the month; the list shows the latest 200.
-      const resumo = resumoPerguntas(rows);
-      const media = ver ? await Promise.race([custoMedioMes(mes), new Promise<null>((ok) => setTimeout(() => ok(null), 1500))]) : null;
+      const rows = comNota((await kit.lakebase.query(`SELECT pq.message_id, COALESCE(pq.pergunta, e.texto) AS pergunta, pq.criado_em
+        FROM ${S}.pergunta_qualidade pq LEFT JOIN ${S}.evento e ON e.message_id = pq.message_id
+        WHERE pq.email = $2 AND ${NO_MES} ORDER BY pq.criado_em DESC LIMIT 5000`, [mes, userOf(req)])).rows);
+      // The month totals use every question of the month; the list shows the latest 200.
       res.json({
-        mes, ...resumo, usd: ver ? resumo.usd : null, mediaMes: media?.usd ?? null,
+        mes, ...resumoPerguntas(rows),
         lista: rows.slice(0, 200).map((r) => ({ id: str(r.message_id), pergunta: str(r.pergunta), em: r.criado_em instanceof Date ? r.criado_em.toISOString() : str(r.criado_em),
-          estado: str(r.estado), tempoMs: r.tempo_ms == null ? null : num(r.tempo_ms), usd: ver && r.usd != null ? num(r.usd) : null, nota: r.nota == null ? null : num(r.nota),
-          criterios: (r.criterios ?? null) as Record<string, boolean> | null })),
+          nota: r.nota == null ? null : num(r.nota), criterios: (r.criterios ?? null) as Record<string, boolean> | null })),
       });
     }));
 
-    // "Uso consciente" card on the home page: the average cost of a question this month (same measure as the cost card),
-    // the currency, the daily limit and the date from which Genie One is charged.
+    // "Uso consciente" card on the home page: the daily limit (when it applies to the person).
     app.get('/api/uso-consciente', wrap(async (req, res) => {
-      const mes = hoje(req).slice(0, 7);
       const email = userOf(req);
       const marca = await marcaDe(kit);
-      const ver = marca.custoVisivel || isEmbaixador(email);
-      const media = ver ? await Promise.race([custoMedioMes(mes), new Promise<null>((ok) => setTimeout(() => ok(null), 1500))]) : null;
-      res.json({ mes, mediaMes: media?.usd ?? null, moeda: marca.moeda, cambio: marca.cambio, custoVisivel: ver,
-        limitePerguntasDia: marca.limitePerguntasDia, genieCobraDesde: '2027-02-01', limiteAplica: !isEmbaixador(email) && marca.limitePerguntasDia > 0 });
+      res.json({ limitePerguntasDia: marca.limitePerguntasDia, limiteAplica: !isEmbaixador(email) && marca.limitePerguntasDia > 0 });
     }));
 
-    // Ambassadors: cost distribution, the most expensive questions (by area, no names) and the score by area.
-    app.get('/api/admin/perguntas-custo', wrap(async (req, res) => {
+    // Ambassadors: the questions of the month (no names) and the score by area.
+    app.get('/api/admin/perguntas', wrap(async (req, res) => {
       if (!guard(req, res)) return;
       const mes = mesDe(req);
-      const rows = comNota((await kit.lakebase.query(`SELECT COALESCE(pc.pergunta, e.texto) AS pergunta, pc.criado_em, pc.tempo_ms, pc.usd, COALESCE(p.area, 'Sem área') AS area
-        FROM ${S}.pergunta_custo pc LEFT JOIN ${S}.participante p ON p.email = pc.email LEFT JOIN ${S}.evento e ON e.message_id = pc.message_id
+      const rows = comNota((await kit.lakebase.query(`SELECT COALESCE(pq.pergunta, e.texto) AS pergunta, pq.criado_em, COALESCE(p.area, 'Sem área') AS area
+        FROM ${S}.pergunta_qualidade pq LEFT JOIN ${S}.participante p ON p.email = pq.email LEFT JOIN ${S}.evento e ON e.message_id = pq.message_id
         WHERE ${NO_MES}`, [mes])).rows);
-      const faixas = [
-        { faixa: 'até US$ 0,001', ate: 0.001 }, { faixa: 'US$ 0,001 a 0,005', ate: 0.005 }, { faixa: 'US$ 0,005 a 0,01', ate: 0.01 },
-        { faixa: 'US$ 0,01 a 0,05', ate: 0.05 }, { faixa: 'acima de US$ 0,05', ate: Infinity },
-      ];
-      const medidas = rows.filter((r) => r.usd != null);
-      const distribuicao = faixas.map((f, i) => ({ faixa: f.faixa, perguntas: medidas.filter((r) => num(r.usd) <= f.ate && (i === 0 || num(r.usd) > faixas[i - 1].ate)).length }));
-      const caras = [...medidas].sort((x, y) => num(y.usd) - num(x.usd)).slice(0, 10)
-        .map((r) => ({ pergunta: str(r.pergunta), area: str(r.area), usd: num(r.usd), tempoMs: num(r.tempo_ms), nota: r.nota == null ? null : num(r.nota) }));
       const areas = [...new Set(rows.map((r) => str(r.area)))].map((a) => ({ area: a, ...resumoPerguntas(rows.filter((r) => str(r.area) === a)) }))
         .sort((x, y) => y.perguntas - x.perguntas);
-      res.json({ mes, ...resumoPerguntas(rows), distribuicao, caras, areas });
+      res.json({ mes, ...resumoPerguntas(rows), areas });
     }));
 
     app.post('/api/missao/:codigo/quiz', wrap(async (req, res) => {
@@ -985,8 +925,8 @@ export async function setupMissoes(kit: Kit) {
         kit.lakebase.query(`SELECT criado_em FROM ${S}.video_visto WHERE email = $1 ORDER BY criado_em`, [email]),
       ]);
       // Same rule as the chat, recomputed from the text: program questions do not count.
-      const completas = (await kit.lakebase.query(`SELECT COALESCE(pc.pergunta, e.texto) AS pergunta, pc.criado_em FROM ${S}.pergunta_custo pc
-        LEFT JOIN ${S}.evento e ON e.message_id = pc.message_id WHERE pc.email = $1 ORDER BY pc.criado_em`, [email])).rows
+      const completas = (await kit.lakebase.query(`SELECT COALESCE(pq.pergunta, e.texto) AS pergunta, pq.criado_em FROM ${S}.pergunta_qualidade pq
+        LEFT JOIN ${S}.evento e ON e.message_id = pq.message_id WHERE pq.email = $1 ORDER BY pq.criado_em`, [email])).rows
         .filter((r) => { const a = avaliarPergunta(str(r.pergunta)); return a.aplicavel && a.nota === 4; });
       const vistos = vv.rows.length;
       const destaque = dqp.rows[0]?.primeiro;
@@ -1113,10 +1053,7 @@ export async function setupMissoes(kit: Kit) {
     if (JORNADA_DADOS && CHAT_DADOS) rotasJornada(app, { q: kit.lakebase.query.bind(kit.lakebase), S, userOf, hoje: (req) => hoje(req), hojeVale: (req) => hojeVale(req), isEmbaixador, wrap, idiomaDe });
     if (CHAT_DADOS) rotasDados(app, { q: kit.lakebase.query.bind(kit.lakebase), S, userOf, idiomaDe, isEmbaixador, reservar, devolver });
     // Ambassadors: Ganhos (measured gains of the pitch cases), Salas de Genie (read-only inventory) and who hit the daily limit.
-    rotasGanhos(app, {
-      q: kit.lakebase.query.bind(kit.lakebase), S, guard, wrap, hoje: () => hoje(), userOf,
-      marca: async () => { const m = await marcaDe(kit); return { cambio: m.cambio, valorHora: m.valorHora }; },
-    });
+    rotasGanhos(app, { q: kit.lakebase.query.bind(kit.lakebase), S, guard, wrap, userOf });
     rotasSalas(app, { guard, wrap, hoje: () => hoje() });
     rotasLimites(app, { q: kit.lakebase.query.bind(kit.lakebase), S, guard, wrap, hoje: () => hoje() });
     rotasPitch(app, {
@@ -1384,11 +1321,8 @@ export async function setupMissoes(kit: Kit) {
         else await kit.lakebase.query(`INSERT INTO ${S}.config (chave, valor) VALUES ($1, $2) ON CONFLICT (chave) DO UPDATE SET valor = EXCLUDED.valor`, [chave, valor]);
       };
       await set('logo', d.logo); await set('cor_destaque', d.cor?.toUpperCase() ?? d.cor); await set('boas_vindas', d.boasVindas); await set('canal_teams', d.canalTeams);
-      const simNao = (v: boolean | undefined) => (v === undefined ? undefined : v ? 'sim' : 'nao');
-      await set('custo_visivel', simNao(d.custoVisivel)); await set('moeda', d.moeda); await set('cambio', d.cambio === undefined ? undefined : String(d.cambio));
-      await set('dicas_pergunta', simNao(d.dicasPergunta));
+      await set('dicas_pergunta', d.dicasPergunta === undefined ? undefined : d.dicasPergunta ? 'sim' : 'nao');
       await set('limite_perguntas_dia', d.limitePerguntasDia === undefined ? undefined : String(d.limitePerguntasDia));
-      await set('valor_hora', d.valorHora === undefined ? undefined : d.valorHora === null ? null : String(d.valorHora));
       await kit.lakebase.query(`INSERT INTO ${S}.evento (email, tipo, detalhe) VALUES ($1, 'personalizacao', $2)`,
         [userOf(req), JSON.stringify({ logo: d.logo === undefined ? undefined : Boolean(d.logo), cor: d.cor, boasVindas: d.boasVindas !== undefined, canalTeams: d.canalTeams })]);
       res.json({ ok: true });

@@ -10,7 +10,7 @@ import { Kpi, LoadError, PersonMark } from './ui';
 
 const PessoaSchema = z.object({
   email: z.string(), nome: z.string(), area: z.string(), noPrograma: z.boolean(), ativoMes: z.boolean(), ativoAnterior: z.boolean(),
-  diasAtivos: z.number(), perguntas: z.number(), dbu: z.number(), semanal: z.boolean(), onde: z.array(z.string()), ultimoUso: z.string().nullable(), primeiroUsoMes: z.string().nullable(),
+  diasAtivos: z.number(), perguntas: z.number(), semanal: z.boolean(), onde: z.array(z.string()), ultimoUso: z.string().nullable(), primeiroUsoMes: z.string().nullable(),
   diasAnterior: z.number().default(0), perguntasAnterior: z.number().nullable().default(null), ondeAnterior: z.array(z.string()).default([]),
 });
 const UsoSchema = z.object({
@@ -70,7 +70,7 @@ export function AdminUsoGenie() {
   if (falha) return (
     <Alert variant={falha.erro === 'falha' ? 'destructive' : 'default'}><AlertDescription className="space-y-2">
       {falha.erro === 'permissao' ? <>
-        <p><b>O app ainda não pode ler as views de uso.</b> O app lê só as views <code>sys_genie_audit</code>, <code>sys_query_metricas</code>, <code>sys_billing_uso</code> e <code>sys_billing_precos</code>, no schema <code>&lt;catálogo&gt;.&lt;schema&gt;_sistema</code>. Rode o install.sh de novo; se ele deixar uma pendência, o SQL exato para o admin do metastore está no fim da instalação (arquivo grants_sistema.sql).</p>
+        <p><b>O app ainda não pode ler as views de uso.</b> O app lê só as views <code>sys_genie_audit</code> e <code>sys_billing_uso</code>, no schema <code>&lt;catálogo&gt;.&lt;schema&gt;_sistema</code>. Rode o install.sh de novo; se ele deixar uma pendência, o SQL exato para o admin do metastore está no fim da instalação (arquivo grants_sistema.sql).</p>
         <p className="text-xs text-muted-foreground">{falha.mensagem}</p></>
         : falha.erro === 'nao_configurado' ? <p>Esta instalação não tem warehouse para o app. Rode o install.sh de novo.</p>
           : <p>Erro ao consultar as tabelas de sistema: {falha.mensagem}</p>}
@@ -105,7 +105,7 @@ export function AdminUsoGenie() {
           note={d.ativos >= d.minimo ? `meta de ${d.minimo} atingida` : `faltam ${d.minimo - d.ativos} para a meta de ${d.minimo}`} />
         <Kpi label={`Ativos em ${NOME_MES[d.mesAnterior.slice(5, 7)]}`} value={String(d.ativosAnterior)} note="mês anterior, até o dia 28" />
         <Kpi label="Novos em 7 dias" value={String(d.novos7d)} note="primeiro uso no mês nos últimos 7 dias de dados" />
-        <Kpi label="Usuários semanais" value={String(d.semanais)} note="15 DBU ou mais em alguma semana (3 a 4 perguntas)" />
+        <Kpi label="Usuários semanais" value={String(d.semanais)} note="uso de 3 a 4 perguntas em alguma semana" />
       </div>
 
       {d.historico.length > 1 && (

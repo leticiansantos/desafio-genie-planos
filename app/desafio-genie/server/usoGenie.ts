@@ -89,12 +89,10 @@ export function tabelaSys(view: string, sistema: string): Promise<string> {
   return v;
 }
 /** Test hook: forgets every cached lookup. */
-export function limparCaches() { escolhida.clear(); mediaCache.clear(); nomesCache = null; }
+export function limparCaches() { escolhida.clear(); nomesCache = null; }
 export const sysAudit = () => tabelaSys('sys_genie_audit', 'system.access.audit');
-export const sysQuery = () => tabelaSys('sys_query_metricas', 'system.query.history');
-/** Billing through the minimal views (this workspace, Genie and warehouse rows only); the system tables only on older installs. */
+/** Genie usage through the minimal view (this workspace, Genie One and Genie Agents rows only); the system table only on older installs. */
 export const sysUso = () => tabelaSys('sys_billing_uso', 'system.billing.usage');
-export const sysPrecos = () => tabelaSys('sys_billing_precos', 'system.billing.list_prices');
 const ACOES_PERGUNTA = ['genieStartConversationMessage', 'genieCreateConversationMessage', 'createConversationMessage', 'regenerateConversationMessage', 'createGenieChatResponse'];
 
 export function filtroWorkspaces(): string {
@@ -124,7 +122,7 @@ export async function nomesWorkspace(): Promise<Map<string, string>> {
 
 export interface Pessoa {
   email: string; nome: string; area: string; noPrograma: boolean;
-  ativoMes: boolean; ativoAnterior: boolean; diasAtivos: number; perguntas: number; dbu: number; semanal: boolean;
+  ativoMes: boolean; ativoAnterior: boolean; diasAtivos: number; perguntas: number; semanal: boolean;
   onde: string[]; ultimoUso: string | null; primeiroUsoMes: string | null;
   /** use in the previous month (to bring people back) */
   diasAnterior: number; perguntasAnterior: number | null; ondeAnterior: string[];
@@ -155,7 +153,7 @@ async function calcularUso(mes: string, ctx: Ctx, diaHoje: string): Promise<Uso>
   const usoSys = await (ctx.demo ? sysUso().catch(() => 'system.billing.usage') : sysUso());
   const [uso, perg, parts, nomes, histRows] = await Promise.all([
     tolerar(sqlSp(`SELECT lower(identity_metadata.run_as) AS email, CAST(usage_date AS STRING) AS dia, usage_metadata.genie.surface AS superficie,
-        coalesce(usage_metadata.genie.channel, '') AS canal, CAST(SUM(usage_quantity) AS DOUBLE) AS dbu
+        coalesce(usage_metadata.genie.channel, '') AS canal, CAST(SUM(usage_quantity) AS DOUBLE) AS consumo
       FROM ${usoSys}
       WHERE billing_origin_product = 'GENIE' AND usage_metadata.genie.surface IN ('GENIE_ONE', 'GENIE_AGENTS')
         AND usage_date BETWEEN CAST(:ini AS DATE) AND CAST(:fim AS DATE) AND identity_metadata.run_as LIKE '%@%' AND usage_quantity > 0${ws}
@@ -177,14 +175,14 @@ async function calcularUso(mes: string, ctx: Ctx, diaHoje: string): Promise<Uso>
   ]);
   const porMes = new Map(histRows.map((r) => [String(r[0]), Number(r[1] ?? 0)]));
   const perguntas = new Map(perg.map((r) => [String(r[0]), Number(r[1] ?? 0)]));
-  const porEmail = new Map<string, { dias: Set<string>; diasAnt: Set<string>; dbu: number; semanas: Map<string, number>; onde: Set<string>; ondeAnt: Set<string>; ultimo: string }>();
+  const porEmail = new Map<string, { dias: Set<string>; diasAnt: Set<string>; consumo: number; semanas: Map<string, number>; onde: Set<string>; ondeAnt: Set<string>; ultimo: string }>();
   let dadosAte: string | null = null;
-  for (const [email, dia, sup, canal, dbu] of uso) {
+  for (const [email, dia, sup, canal, consumo] of uso) {
     if (!email || !dia) continue;
-    const e = porEmail.get(email) ?? { dias: new Set(), diasAnt: new Set(), dbu: 0, semanas: new Map(), onde: new Set(), ondeAnt: new Set(), ultimo: '' };
-    const v = Number(dbu ?? 0);
+    const e = porEmail.get(email) ?? { dias: new Set(), diasAnt: new Set(), consumo: 0, semanas: new Map(), onde: new Set(), ondeAnt: new Set(), ultimo: '' };
+    const v = Number(consumo ?? 0); // usage quantity of the Genie rows: only the weekly activity threshold uses it
     if (dia >= jm.ini && dia <= jm.fim) {
-      e.dias.add(dia); e.dbu += v;
+      e.dias.add(dia); e.consumo += v;
       const sem = somaDias(dia, -((new Date(dia + 'T12:00:00Z').getUTCDay() + 6) % 7)); // Monday of the week
       e.semanas.set(sem, (e.semanas.get(sem) ?? 0) + v);
       e.onde.add(sup === 'GENIE_ONE' ? 'Genie One' : canal === 'API' ? 'Genie Agents (app ou API)' : 'Genie Agents');
@@ -201,7 +199,7 @@ async function calcularUso(mes: string, ctx: Ctx, diaHoje: string): Promise<Uso>
     return {
       email, nome: p?.nome || nomes.get(email) || email.split('@')[0], area: p?.area ?? '', noPrograma: Boolean(p?.registrado),
       ativoMes: diasMes.length > 0, ativoAnterior: Boolean(u && u.diasAnt.size > 0), diasAtivos: diasMes.length, perguntas: perguntas.get(email) ?? 0,
-      dbu: Math.round((u?.dbu ?? 0) * 10) / 10, semanal: Boolean(u && [...u.semanas.values()].some((x) => x >= 15)),
+      semanal: Boolean(u && [...u.semanas.values()].some((x) => x >= 15)),
       onde: u ? [...u.onde].sort() : [], ultimoUso: u?.ultimo || null, primeiroUsoMes: diasMes[0] ?? null,
       diasAnterior: u?.diasAnt.size ?? 0, perguntasAnterior: null, ondeAnterior: u ? [...u.ondeAnt].sort() : [],
     };
@@ -220,7 +218,7 @@ async function calcularUso(mes: string, ctx: Ctx, diaHoje: string): Promise<Uso>
       const dd = (m: string, d: number) => `${m}-${String(d).padStart(2, '0')}`;
       const ult = ativo ? dd(mes, Math.min(cm, ini + dias * 2 - 1)) : antAtivo ? dd(ant, Math.min(28, p.inicio[ant] + p.dias[ant] * 2 - 1)) : null;
       pessoas.push({ email: p.email, nome: p.nome, area: p.area, noPrograma: p.noPrograma, ativoMes: ativo, ativoAnterior: antAtivo, diasAtivos: dias,
-        perguntas: dias * p.perguntasPorDia, dbu: Math.round(dias * p.perguntasPorDia * 44) / 10, semanal: dias >= 3 && p.perguntasPorDia >= 2,
+        perguntas: dias * p.perguntasPorDia, semanal: dias >= 3 && p.perguntasPorDia >= 2,
         onde: ativo ? p.onde : [], ultimoUso: ult, primeiroUsoMes: ativo ? dd(mes, ini) : null,
         diasAnterior: diasAnt, perguntasAnterior: diasAnt * p.perguntasPorDia, ondeAnterior: antAtivo ? p.onde : [] });
     }
@@ -247,54 +245,9 @@ async function calcularUso(mes: string, ctx: Ctx, diaHoje: string): Promise<Uso>
   };
 }
 
-/**
- * Measured warehouse cost of the Genie questions, per person, in the month window (day 1 to 28). Genie runs the queries with
- * the person's identity, so system.query.history knows who asked. Each warehouse's list-price cost in the window is split by
- * the share of execution time of each person's Genie queries on it (idle time included in the share). Not the price of Genie.
- */
-export async function custoPorPessoa(mes: string): Promise<Map<string, { usd: number; consultas: number }>> {
-  const jm = janela(mes); const ws = filtroWorkspaces();
-  const genie = "(query_source.genie_space_id IS NOT NULL OR client_application IN ('DatabricksGenie', 'Databricks SQL Genie Space'))";
-  const [vq, vu, vp] = [await sysQuery(), await sysUso(), await sysPrecos()];
-  const rows = await sqlSp(`WITH q AS (
-      SELECT lower(executed_by) AS email, compute.warehouse_id AS wh, SUM(total_duration_ms) AS ms, COUNT(*) AS n FROM ${vq}
-      WHERE start_time >= CAST(:ini AS TIMESTAMP) AND start_time < date_add(CAST(:fim AS DATE), 1) AND ${genie} AND executed_by LIKE '%@%'${ws}
-      GROUP BY ALL),
-    t AS (SELECT compute.warehouse_id AS wh, SUM(total_duration_ms) AS tot FROM ${vq}
-      WHERE start_time >= CAST(:ini AS TIMESTAMP) AND start_time < date_add(CAST(:fim AS DATE), 1) AND compute.warehouse_id IS NOT NULL${ws} GROUP BY ALL),
-    w AS (SELECT u.usage_metadata.warehouse_id AS wh, SUM(u.usage_quantity * p.pricing.default) AS usd
-      FROM ${vu} u JOIN ${vp} p ON u.sku_name = p.sku_name AND p.currency_code = 'USD'
-        AND u.usage_start_time >= p.price_start_time AND (p.price_end_time IS NULL OR u.usage_start_time < p.price_end_time)
-      WHERE u.usage_date BETWEEN CAST(:ini AS DATE) AND CAST(:fim AS DATE) AND u.usage_metadata.warehouse_id IS NOT NULL${ws.replace('workspace_id', 'u.workspace_id')} GROUP BY ALL)
-    SELECT q.email, CAST(SUM(coalesce(w.usd, 0) * q.ms / NULLIF(t.tot, 0)) AS DOUBLE) AS usd, SUM(q.n) AS n
-    FROM q JOIN t ON q.wh = t.wh LEFT JOIN w ON w.wh = q.wh GROUP BY q.email`, [{ name: 'ini', value: jm.ini }, { name: 'fim', value: jm.fim }]);
-  return new Map(rows.map((r) => [String(r[0]), { usd: Number(r[1] ?? 0), consultas: Number(r[2] ?? 0) }]));
-}
-
-const mediaCache = new Map<string, { em: number; v: Promise<{ usd: number; consultas: number } | null> }>();
-/** Measured average warehouse cost per Genie query in the month (idle time included), cached for 1 hour. Null when unreadable. */
-export function custoMedioMes(mes: string): Promise<{ usd: number; consultas: number } | null> {
-  const c = mediaCache.get(mes);
-  if (c && Date.now() - c.em < 3_600_000) return c.v;
-  const v: Promise<{ usd: number; consultas: number } | null> = custoPorPessoa(mes).then((m) => {
-    let usd = 0; let consultas = 0;
-    for (const x of m.values()) { usd += x.usd; consultas += x.consultas; }
-    return consultas ? { usd: usd / consultas, consultas } : null;
-  }).catch((e: Error) => {
-    console.warn('[custo] media do mes:', e.message.slice(0, 200));
-    // Do not keep the failure for an hour (only if the entry is still this promise).
-    if (mediaCache.get(mes)?.v === v) mediaCache.delete(mes);
-    return null;
-  });
-  mediaCache.set(mes, { em: Date.now(), v });
-  return v;
-}
-
 export type Faixa = 'ocasional' | 'regular' | 'intenso';
 /** Profiles by intensity: active days in the month (1 to 3, 4 to 9, 10 or more). */
 const faixaDe = (dias: number): Faixa => (dias >= 10 ? 'intenso' : dias >= 4 ? 'regular' : 'ocasional');
-/** Demo cost per question (US$), only for the fictitious people of the demo installs. */
-const USD_DEMO_POR_PERGUNTA = 0.045;
 
 /** True when an error message is about missing grants. "SELECT" is not a signal: SQL errors echo the query text. */
 export const semPermissaoMsg = (msg: string) => /PERMISSION_DENIED|INSUFFICIENT_PERMISSIONS|permission|not authorized|insufficient|does not have|USE CATALOG|USE SCHEMA/i.test(msg);
@@ -330,39 +283,24 @@ export function rotasUsoGenie(app: Application, ctx: Ctx) {
     const u = await resposta(req, res); if (!u) return;
     res.json({ ...u, meses: mesesAte(ctx.limites.janeiro.slice(0, 7)) });
   }));
-  app.get('/api/admin/perfis-custo', ctx.wrap(async (req, res) => {
+  app.get('/api/admin/perfis', ctx.wrap(async (req, res) => {
     if (!ctx.guard(req, res)) return;
     const u = await resposta(req, res); if (!u) return;
-    let custo = new Map<string, { usd: number; consultas: number }>();
-    let custoErro: string | null = null;
-    try { custo = await custoPorPessoa(u.mes); } catch (e) {
-      const msg = (e as Error).message;
-      console.warn('[perfis] custo:', msg.slice(0, 300));
-      // Demo installs show the fictitious costs even when the system tables are not readable.
-      if (!u.demo) custoErro = semPermissaoMsg(msg) ? 'permissao' : 'falha';
-    }
     const ativos = u.pessoas.filter((p) => p.ativoMes);
-    const linha = (p: Pessoa) => {
-      const c = custo.get(p.email.toLowerCase());
-      const demo = u.demo && p.email.endsWith('.exemplo');
-      return { ...p, faixa: faixaDe(p.diasAtivos), usd: demo ? Math.round(p.perguntas * USD_DEMO_POR_PERGUNTA * 100) / 100 : Math.round((c?.usd ?? 0) * 100) / 100, consultas: demo ? p.perguntas : c?.consultas ?? 0 };
-    };
-    const pessoas = ativos.map(linha);
+    const pessoas = ativos.map((p) => ({ ...p, faixa: faixaDe(p.diasAtivos) }));
     const soma = (lista: typeof pessoas) => ({
       pessoas: lista.length, perguntas: lista.reduce((a, p) => a + p.perguntas, 0), dias: lista.reduce((a, p) => a + p.diasAtivos, 0),
-      usd: Math.round(lista.reduce((a, p) => a + p.usd, 0) * 100) / 100,
     });
     const faixas = (['ocasional', 'regular', 'intenso'] as Faixa[]).map((f) => {
-      const l = pessoas.filter((p) => p.faixa === f); const t = soma(l);
-      return { faixa: f, ...t, usdPorPessoa: t.pessoas ? Math.round((t.usd / t.pessoas) * 100) / 100 : 0, perguntasPorPessoa: t.pessoas ? Math.round(t.perguntas / t.pessoas) : 0 };
+      const t = soma(pessoas.filter((p) => p.faixa === f));
+      return { faixa: f, ...t, perguntasPorPessoa: t.pessoas ? Math.round(t.perguntas / t.pessoas) : 0 };
     });
     const nomesArea = [...new Set(pessoas.map((p) => p.area || 'Sem área no app'))];
     const areas = nomesArea.map((a) => {
       const l = pessoas.filter((p) => (p.area || 'Sem área no app') === a);
       return { area: a, ...soma(l), ocasional: l.filter((p) => p.faixa === 'ocasional').length, regular: l.filter((p) => p.faixa === 'regular').length, intenso: l.filter((p) => p.faixa === 'intenso').length };
     }).sort((a, b) => b.pessoas - a.pessoas);
-    res.json({ mes: u.mes, meses: mesesAte(ctx.limites.janeiro.slice(0, 7)), dadosAte: u.dadosAte, demo: u.demo, custoErro,
-      total: soma(pessoas), faixas, areas });
+    res.json({ mes: u.mes, meses: mesesAte(ctx.limites.janeiro.slice(0, 7)), dadosAte: u.dadosAte, demo: u.demo, total: soma(pessoas), faixas, areas });
   }));
 
   app.get('/api/admin/uso-genie.csv', ctx.wrap(async (req, res) => {

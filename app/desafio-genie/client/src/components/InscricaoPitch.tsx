@@ -19,7 +19,7 @@ export interface Inscricao {
   tema: string; casoId: string | null; fonte: string; problema: string; camiseta: string; unidade: string;
   ganho?: { indicador: string; unidade: string | null; linhaBase: number | null; meta: number | null; validador: string } | null;
 }
-const UNIDADES_MEDIDA = ['horas_semana', 'reais_mes', 'percentual', 'outra'] as const;
+const UNIDADES_MEDIDA = ['horas_semana', 'percentual', 'outra'] as const;
 const TAMANHOS = ['PP', 'P', 'M', 'G', 'GG', 'XGG'];
 const NOVO = '__novo__';
 
@@ -113,7 +113,7 @@ export function InscricaoPitch({ atual, area, onFeito, onCancelar }: { atual: In
           <div className="space-y-1">{rotulo(t('jornada.medicao.unidade'))}
             <Select value={unidadeMedida || undefined} onValueChange={setUnidadeMedida}>
               <SelectTrigger className="bg-card" aria-label={t('jornada.medicao.unidadeAria')}><SelectValue placeholder={t('jornada.medicao.unidade')} /></SelectTrigger>
-              <SelectContent>{UNIDADES_MEDIDA.map((u) => <SelectItem key={u} value={u}>{t(`jornada.medicao.${u === 'horas_semana' ? 'horas' : u === 'reais_mes' ? 'reais' : u}`)}</SelectItem>)}</SelectContent>
+              <SelectContent>{UNIDADES_MEDIDA.map((u) => <SelectItem key={u} value={u}>{t(`jornada.medicao.${u === 'horas_semana' ? 'horas' : u}`)}</SelectItem>)}</SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">{t('jornada.medicao.unidadeAjuda')}</p>
           </div>

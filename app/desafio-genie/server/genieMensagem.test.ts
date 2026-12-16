@@ -9,11 +9,10 @@ describe('validarMensagemGenie', () => {
   beforeEach(() => { process.env.DATABRICKS_HOST = 'https://example.cloud.databricks.com'; vi.spyOn(console, 'error').mockImplementation(() => {}); });
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-  it('credits a COMPLETED message with the Genie question and its statement ids', async () => {
-    const f = vi.fn(() => Promise.resolve(resposta(200, { status: 'COMPLETED', content: ' Qual a produção de aço? ',
-      attachments: [{ query: { statement_id: '01ef-aaaa-bbbb' } }, { text: { content: 'x' } }, { query: { statement_id: '01ef-aaaa-bbbb' } }] })));
+  it('credits a COMPLETED message with the Genie question', async () => {
+    const f = vi.fn(() => Promise.resolve(resposta(200, { status: 'COMPLETED', content: ' Qual a produção de aço? ' })));
     vi.stubGlobal('fetch', f);
-    await expect(validarMensagemGenie('tok', 'sp/1', 'c 1', 'm1')).resolves.toEqual({ pergunta: 'Qual a produção de aço?', statementIds: ['01ef-aaaa-bbbb'] });
+    await expect(validarMensagemGenie('tok', 'sp/1', 'c 1', 'm1')).resolves.toEqual({ pergunta: 'Qual a produção de aço?' });
     const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://example.cloud.databricks.com/api/2.0/genie/spaces/sp%2F1/conversations/c%201/messages/m1');
     expect((init.headers as Record<string, string>).Authorization).toBe('Bearer tok');

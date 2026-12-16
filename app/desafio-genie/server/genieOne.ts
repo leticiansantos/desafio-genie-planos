@@ -10,7 +10,7 @@ import { fontesDaResposta, grafoAcumulado, limparResposta, paraStatement, passos
 /**
  * "Pergunte aos seus dados" (experiment, only with CHAT_DADOS=1): a second chat over the Genie One MCP, with the person's own
  * token (user_api_scopes ai-gateway), so the answer uses the data and the ontology that person can see, and the usage counts
- * as that person's Genie usage (source mcp). Outside the points, quizzes and the program cost.
+ * as that person's Genie usage (source mcp). Outside the points and the quizzes.
  * The data map reads information_schema and the lineage with the person's token too (scope sql): only what they can see.
  */
 
@@ -54,7 +54,7 @@ export const DADOS_DDL = (S: string) => [
   `ALTER TABLE ${S}.dados_resposta ADD COLUMN IF NOT EXISTS usou_conector BOOLEAN NOT NULL DEFAULT FALSE`,
   `CREATE TABLE IF NOT EXISTS ${S}.interesse_workshop (id BIGSERIAL PRIMARY KEY, email TEXT NOT NULL, area TEXT NOT NULL, caso TEXT NOT NULL,
      dados TEXT NOT NULL DEFAULT '', periodo TEXT NOT NULL DEFAULT '', criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW())`,
-  // Optional: hours per week the area spends on the problem today, and the goal (for the cost and gain conversation).
+  // Optional: hours per week the area spends on the problem today, and the goal (for the gain conversation).
   `ALTER TABLE ${S}.interesse_workshop ADD COLUMN IF NOT EXISTS horas_hoje DOUBLE PRECISION`,
   `ALTER TABLE ${S}.interesse_workshop ADD COLUMN IF NOT EXISTS horas_meta DOUBLE PRECISION`,
 ];

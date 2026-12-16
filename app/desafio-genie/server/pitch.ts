@@ -45,25 +45,25 @@ const FRASES_BANCA = frasesDaBanca(bancaDaInstalacao());
 
 export interface Criterio { id: string; nome: string; peso: number; procura: string; regra: string }
 export const RUBRICA: Criterio[] = [
-  { id: 'dor', nome: 'Dor do negócio', peso: 25, procura: 'Problema concreto da área: quem sofre, com que frequência e quanto custa (horas, dinheiro, risco, retrabalho).', regra: 'Sem dor concreta e específica, a nota máxima é 40.' },
+  { id: 'dor', nome: 'Dor do negócio', peso: 25, procura: 'Problema concreto da área: quem sofre, com que frequência e quanto pesa (horas, risco, retrabalho).', regra: 'Sem dor concreta e específica, a nota máxima é 40.' },
   { id: 'caso', nome: 'Caso de uso com o Genie', peso: 20, procura: 'Qual pergunta ou agente do Genie, sobre quais dados, e como entra na rotina de quem usa. Descrição correta do que o Genie faz.', regra: 'Promessa genérica de "IA" sem dizer o que o Genie faz: máximo 40.' },
-  { id: 'resultado', nome: 'Resultados alcançados', peso: 25, procura: 'Resultado medido ou estimado com número (horas, R$, %, prazo), antes e depois, e quem ganha.', regra: 'Sem nenhum número: máximo 50. Resultado só prometido, sem base: máximo 60.' },
+  { id: 'resultado', nome: 'Resultados alcançados', peso: 25, procura: 'Resultado medido ou estimado com número (horas, %, prazo), antes e depois, e quem ganha.', regra: 'Sem nenhum número: máximo 50. Resultado só prometido, sem base: máximo 60.' },
   { id: 'exemplo', nome: 'Demonstração no Genie One', peso: 15, procura: 'Na tela compartilhada do Genie One, uma pergunta real feita ao Genie e a explicação, em voz, da pergunta e do resultado da resposta (o que o número ou o gráfico mostra e o que a pessoa decidiu com isso).', regra: 'Sem a tela do Genie One: máximo 20. Mostrou a tela mas não explicou a pergunta e o resultado: máximo 50.' },
   { id: 'clareza', nome: 'Clareza e próximo passo', peso: 15, procura: 'Estrutura clara, bom uso do tempo e um próximo passo ou pedido explícito (escalar, levar a outra área).', regra: 'Pitch com menos de 2 minutos de fala, ou sem conclusão: máximo 60.' },
 ];
 /** The rubric shown to the person, in English and Spanish (the panel itself always reads the Portuguese one). */
 const RUBRICA_IDIOMA: Record<Exclude<Idioma, 'pt'>, Record<string, { nome: string; procura: string; regra: string }>> = {
   en: {
-    dor: { nome: 'Business pain', procura: 'A concrete problem of the area: who suffers, how often and how much it costs (hours, money, risk, rework).', regra: 'Without a concrete and specific pain, the maximum score is 40.' },
+    dor: { nome: 'Business pain', procura: 'A concrete problem of the area: who suffers, how often and how much it weighs (hours, risk, rework).', regra: 'Without a concrete and specific pain, the maximum score is 40.' },
     caso: { nome: 'Use case with Genie', procura: 'Which Genie question or agent, on which data, and how it fits the routine of who uses it. A correct description of what Genie does.', regra: 'A generic "AI" promise without saying what Genie does: maximum 40.' },
-    resultado: { nome: 'Results achieved', procura: 'A measured or estimated result with a number (hours, money, %, lead time), before and after, and who benefits.', regra: 'No number at all: maximum 50. A result only promised, without basis: maximum 60.' },
+    resultado: { nome: 'Results achieved', procura: 'A measured or estimated result with a number (hours, %, lead time), before and after, and who benefits.', regra: 'No number at all: maximum 50. A result only promised, without basis: maximum 60.' },
     exemplo: { nome: 'Demo in Genie One', procura: 'On the shared Genie One screen, a real question asked to Genie and the spoken explanation of the question and of the result of the answer (what the number or chart shows and what the person decided with it).', regra: 'Without the Genie One screen: maximum 20. Showed the screen but did not explain the question and the result: maximum 50.' },
     clareza: { nome: 'Clarity and next step', procura: 'A clear structure, good use of time and an explicit next step or request (scale up, take it to another area).', regra: 'A pitch with less than 2 minutes of talk, or without a conclusion: maximum 60.' },
   },
   es: {
-    dor: { nome: 'Dolor del negocio', procura: 'Un problema concreto del área: quién lo sufre, con qué frecuencia y cuánto cuesta (horas, dinero, riesgo, retrabajo).', regra: 'Sin un dolor concreto y específico, la nota máxima es 40.' },
+    dor: { nome: 'Dolor del negocio', procura: 'Un problema concreto del área: quién lo sufre, con qué frecuencia y cuánto pesa (horas, riesgo, retrabajo).', regra: 'Sin un dolor concreto y específico, la nota máxima es 40.' },
     caso: { nome: 'Caso de uso con Genie', procura: 'Qué pregunta o agente de Genie, sobre qué datos, y cómo entra en la rutina de quien lo usa. Descripción correcta de lo que hace Genie.', regra: 'Promesa genérica de "IA" sin decir qué hace Genie: máximo 40.' },
-    resultado: { nome: 'Resultados alcanzados', procura: 'Resultado medido o estimado con número (horas, dinero, %, plazo), antes y después, y quién gana.', regra: 'Sin ningún número: máximo 50. Resultado solo prometido, sin base: máximo 60.' },
+    resultado: { nome: 'Resultados alcanzados', procura: 'Resultado medido o estimado con número (horas, %, plazo), antes y después, y quién gana.', regra: 'Sin ningún número: máximo 50. Resultado solo prometido, sin base: máximo 60.' },
     exemplo: { nome: 'Demostración en Genie One', procura: 'En la pantalla compartida de Genie One, una pregunta real hecha a Genie y la explicación, en voz, de la pregunta y del resultado de la respuesta (qué muestra el número o el gráfico y qué decidió la persona con eso).', regra: 'Sin la pantalla de Genie One: máximo 20. Mostró la pantalla pero no explicó la pregunta y el resultado: máximo 50.' },
     clareza: { nome: 'Claridad y próximo paso', procura: 'Estructura clara, buen uso del tiempo y un próximo paso o pedido explícito (escalar, llevarlo a otra área).', regra: 'Pitch con menos de 2 minutos de habla, o sin conclusión: máximo 60.' },
   },
@@ -185,7 +185,7 @@ export const ResumoPitch = z.object({
   oportunidade: z.object({ tipo: z.enum(['treinamento', 'projeto', 'divulgar']).catch('treinamento'), tema: z.string().default('') }),
   proximo_passo: z.string().default(''),
   // Gain the person said the case brings (number, unit and basis): from the pitch, compared with the baseline of the sign-up.
-  // Bounds: the model's number is checked (no negative or absurd values); an unknown unit becomes "outra" (no R$).
+  // Bounds: the model's number is checked (no negative or absurd values); an unknown unit becomes "outra".
   ganho_estimado: z.object({ valor: z.number().min(0).max(1e9).nullable().catch(null), unidade: z.enum(UNIDADES_GANHO).catch('outra'), base: z.string().default('') })
     .default({ valor: null, unidade: 'outra', base: '' }),
 });
@@ -206,7 +206,7 @@ export async function resumirPitch(transcricao: string, avaliacao: unknown, insc
  "dados": ["tabelas, planilhas ou arquivos usados"], "ferramentas": ["Genie One", "agente", "painel"...], "valor": "valor de negócio em 1 frase, com a estimativa se a pessoa falou",
  "maturidade": "ideia" | "prototipo" | "em_uso", "oportunidade": {"tipo": "treinamento" | "projeto" | "divulgar", "tema": "qual treinamento ou qual projeto, curto"},
  "proximo_passo": "próximo passo concreto, 1 frase",
- "ganho_estimado": {"valor": número ou null, "unidade": "horas_semana" | "reais_mes" | "percentual" | "outra", "base": "de onde saiu a estimativa, 1 frase"}}
+ "ganho_estimado": {"valor": número ou null, "unidade": "horas_semana" | "percentual" | "outra", "base": "de onde saiu a estimativa, 1 frase"}}
 O ganho_estimado é o que a pessoa disse que o caso ganha (o número dela, na unidade dela). Se ela não citou número, valor null. Use só o que está na fala, nas telas e na avaliação. Não invente números. Escreva em português do Brasil, sem travessões.`;
   const medicao = medicaoTexto(inscricao);
   const conteudo = `Inscrição: ${JSON.stringify({ tema: inscricao?.tema, problema: inscricao?.problema, fonte: inscricao?.fonte })}${medicao ? `\n${medicao}` : ''}\n\n<transcricao>\n${transcricao.slice(0, 20_000)}\n</transcricao>\n\n<avaliacao>\n${JSON.stringify(avaliacao).slice(0, 8000)}\n</avaliacao>`;

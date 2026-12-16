@@ -26,7 +26,7 @@ const ProgressoResp = z.object({ progresso: Progresso, concluido: z.boolean() })
 type Setup = z.infer<typeof SetupSchema>;
 
 const PASSOS = ['Empresa', 'Setor', 'Áreas', 'Embaixadores', 'Modelos e acessos', 'Concluir'];
-const ACESSO: Record<string, string> = { schema: 'Dados do programa no Unity Catalog', sistema: 'Uso do Genie (tabelas de sistema)', custo: 'Custo por perfil (histórico de consultas e preços)', genie: 'Genie do programa' };
+const ACESSO: Record<string, string> = { schema: 'Dados do programa no Unity Catalog', sistema: 'Uso do Genie (tabelas de sistema)', genie: 'Genie do programa' };
 
 /**
  * First-run setup of a template install (SETUP_MODO=wizard), for the ambassadors: company, industry, areas, ambassadors,
@@ -186,7 +186,7 @@ export function ConfiguracaoPage() {
             ))}</ul>}
             <div className="mt-3 rounded-lg bg-muted/60 p-3 text-xs leading-relaxed space-y-1">
               <p><b>Com o admin do workspace:</b> o grupo de participantes precisa de CAN USE no app, CAN RUN no Genie do programa e CAN USE no warehouse. O install.sh faz isso quando recebe o grupo.</p>
-              <p><b>Com o admin do metastore:</b> o app lê só as views sys_genie_audit, sys_query_metricas, sys_billing_uso e sys_billing_precos, no schema &lt;catálogo&gt;.&lt;schema&gt;_sistema, que o install.sh cria (abas Uso do Genie e Perfis e custo). Se a criação falhar, ele mostra o SQL para o admin.</p>
+              <p><b>Com o admin do metastore:</b> o app lê só as views sys_genie_audit e sys_billing_uso, no schema &lt;catálogo&gt;.&lt;schema&gt;_sistema, que o install.sh cria (abas Uso do Genie e Perfis). Se a criação falhar, ele mostra o SQL para o admin.</p>
               <p><b>Genie One das áreas:</b> cada área precisa do seu Genie space com dados reais, compartilhado com as pessoas da área. É lá que o uso conta para a meta.</p>
             </div>
           </div>

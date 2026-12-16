@@ -4,8 +4,8 @@ import { ErroDados, host } from './genieOne';
  * A Genie answer as the Genie API has it, read with the person's token: points and checklist steps are credited only for a
  * message that really exists in the person's conversation and is COMPLETED (a messageId typed by hand earns nothing).
  */
-export interface MensagemValidada { pergunta: string; statementIds: string[] }
-interface MensagemGenie { content?: string; status?: string; attachments?: { query?: { statement_id?: string } }[] }
+export interface MensagemValidada { pergunta: string }
+interface MensagemGenie { content?: string; status?: string }
 
 /** Ids of a Genie conversation or message, as the routes accept them. */
 export const ID_GENIE = /^[\w-]{1,100}$/;
@@ -29,6 +29,5 @@ export async function validarMensagemGenie(token: string, spaceId: string, conve
   const m = (await r.json().catch(() => null)) as MensagemGenie | null;
   if (!m) throw indisponivel();
   if (m.status !== 'COMPLETED') throw new ErroDados(409, 'Essa resposta do Genie ainda não terminou. Tente de novo em instantes.');
-  const statementIds = [...new Set((m.attachments ?? []).map((a) => a.query?.statement_id).filter((x): x is string => typeof x === 'string' && /^[0-9a-f-]{8,64}$/i.test(x)))].slice(0, 5);
-  return { pergunta: (m.content ?? '').trim().slice(0, 2000), statementIds };
+  return { pergunta: (m.content ?? '').trim().slice(0, 2000) };
 }

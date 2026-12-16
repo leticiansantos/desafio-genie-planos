@@ -36,7 +36,7 @@ export function rotasAgente(app: Application, { q, S, userOf, reservar, devolver
   app.post('/api/agente/perguntar', seguro(async (req: Request, res: Response) => {
     const b = Pergunta.safeParse(req.body);
     if (!b.success) { res.status(400).json({ error: 'Escreva uma pergunta.' }); return; }
-    // Token first; then the daily allowance (refused questions cost nothing). A request the agent does not take gives it back.
+    // Token first; then the daily allowance (refused questions do not count). A request the agent does not take gives it back.
     let tok: string;
     try { tok = tokenDe(req); } catch (e) { res.status((e as ErroDados).status ?? 401).json({ error: (e as Error).message }); return; }
     const email = userOf(req);

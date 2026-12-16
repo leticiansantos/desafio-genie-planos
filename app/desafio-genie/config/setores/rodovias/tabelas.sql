@@ -139,7 +139,6 @@ INSERT INTO __FQ__.perguntas_exemplo VALUES
 ('Outra', 'O que mais gera retrabalho na minha área?');
 CREATE OR REPLACE TABLE __FQ__.faq (pergunta STRING, resposta STRING) COMMENT 'SINTÉTICO. Perguntas frequentes do programa.';
 INSERT INTO __FQ__.faq VALUES
-('Tem custo?', 'O Genie não tem custo para usuários nomeados até 31/01/2027; o processamento do SQL warehouse é controlado pela TI.'),
 ('Vou ver dados que não deveria?', 'Não. O Genie respeita as permissões do Unity Catalog.'),
 ('Os embaixadores veem quem usa o Genie?', 'Sim, só para o programa: nome, área, dias de uso e número de perguntas no mês, para convidar e lembrar colegas. O conteúdo das perguntas não aparece.'),
 ('Os dados deste app são reais?', 'Não. São sintéticos, sobre o programa e uma concessionária fictícia.'),

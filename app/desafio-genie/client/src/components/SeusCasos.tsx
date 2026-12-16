@@ -24,7 +24,7 @@ type Caso = z.infer<typeof CasoSchema>;
 
 const dataCurta = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(localeAtual(), { day: '2-digit', month: 'short' });
 
-/** Three habits that keep Genie useful and cheap: what the program teaches about usage and cost. */
+/** Three habits that keep Genie useful: what the program teaches about conscious use. */
 export function UsoConsciente({ semTitulo = false }: { semTitulo?: boolean }) {
   const { t } = useIdioma();
   return (
