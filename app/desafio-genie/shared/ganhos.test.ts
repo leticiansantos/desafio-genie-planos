@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { agregarAreas, statusGanho } from './ganhos';
+import { agregarAreas, statusGanho, unidadeGanho } from './ganhos';
 import { limiteAtingido, limiteValido } from './limite';
 import { classificarSala } from './salasGenie';
 
 describe('ganho da medição', () => {
+  it('keeps the current units and turns the old money unit into other', () => {
+    expect(unidadeGanho('horas_semana')).toBe('horas_semana');
+    expect(unidadeGanho('percentual')).toBe('percentual');
+    expect(unidadeGanho('reais_mes')).toBe('outra');
+    expect(unidadeGanho('')).toBe('');
+  });
   it('status: validated beats estimated, no estimate means nothing to validate', () => {
     expect(statusGanho(true, '2026-12-08T10:00:00Z')).toBe('validado');
     expect(statusGanho(true, null)).toBe('estimado');

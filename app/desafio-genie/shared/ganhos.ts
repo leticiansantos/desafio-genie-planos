@@ -6,6 +6,11 @@ import { z } from 'zod';
  */
 export const UNIDADES_GANHO = ['horas_semana', 'percentual', 'outra'] as const;
 export type UnidadeGanho = (typeof UNIDADES_GANHO)[number];
+/** Unit of a stored gain. Units of older versions (reais per month) become "outra": the value stays, without a money unit. */
+export function unidadeGanho(unidade: string | null | undefined): string {
+  if (!unidade) return '';
+  return (UNIDADES_GANHO as readonly string[]).includes(unidade) ? unidade : 'outra';
+}
 /** Optional block of the sign-up "Como vamos medir o ganho". Empty fields are stored as null. */
 export const GanhoSchema = z.object({
   indicador: z.string().trim().max(160).default(''),

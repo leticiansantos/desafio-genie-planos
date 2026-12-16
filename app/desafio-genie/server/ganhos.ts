@@ -1,7 +1,7 @@
 import type { Application, Request, Response } from 'express';
 import { z } from 'zod';
 import { celCsv } from '../shared/csv';
-import { agregarAreas, statusGanho, type CasoGanho } from '../shared/ganhos';
+import { agregarAreas, statusGanho, unidadeGanho, type CasoGanho } from '../shared/ganhos';
 import { ResumoPitch } from './pitch';
 
 /**
@@ -35,10 +35,10 @@ export function rotasGanhos(app: Application, { q, S, guard, wrap, userOf }: Ctx
       // A validated case shows the value confirmed at validation; a later estimate does not change it.
       const validado = validadoEm !== null && r.ganho_validado_valor != null;
       const valor = validado ? num(r.ganho_validado_valor) : (ge?.valor ?? null);
-      const unidade = validado ? txt(r.ganho_validado_unidade) : (ge?.unidade ?? '');
+      const unidade = unidadeGanho(validado ? txt(r.ganho_validado_unidade) : (ge?.unidade ?? ''));
       return {
         email: txt(r.email), nome: txt(r.nome) || txt(r.email), area: txt(r.area) || 'Sem área', tema: txt(r.tema),
-        indicador: txt(r.ganho_indicador), unidade: txt(r.ganho_unidade), linhaBase: num(r.ganho_linha_base), meta: num(r.ganho_meta),
+        indicador: txt(r.ganho_indicador), unidade: unidadeGanho(txt(r.ganho_unidade)), linhaBase: num(r.ganho_linha_base), meta: num(r.ganho_meta),
         validador: txt(r.ganho_validador), ganhoValor: valor, ganhoUnidade: unidade, ganhoBase: ge?.base ?? '',
         estimativaValor: ge?.valor ?? null, status: statusGanho(ge?.valor !== null && ge?.valor !== undefined, validado ? validadoEm : null),
         validadoEm: validado ? validadoEm : null, validadoPor: r.ganho_validado_por ? txt(r.ganho_validado_por) : null,
