@@ -9,15 +9,15 @@ A aba **Embaixadores** só aparece para quem está na lista de embaixadores. Est
 | Acompanhar | Desafio Seus dados | Os 4 passos por área, inscrições, pitches avaliados, resultados contados, interesse na próxima rodada de workshops, CSVs e "Avisar quem está atrasado" |
 | | Participantes | Cada pessoa, os passos feitos, o tema do pitch e o número de perguntas |
 | | Uso do Genie | Quem usou o Genie no mês (meta de pessoas ativas, histórico, quem usa e não está no programa) e quem atingiu o limite de perguntas hoje |
-| | Perfis e custo | Ocasional, regular e intenso; custo de warehouse por pessoa; projeção |
-| | Ganhos | Cada caso do Genie Pitch: indicador, linha de base, meta, ganho estimado e R$ por mês; totais por área com o custo do warehouse |
+| | Perfis | Ocasional, regular e intenso; pessoas e perguntas por área; nota de qualidade das perguntas; projeção de pessoas |
+| | Ganhos | Cada caso do Genie Pitch: indicador, linha de base, meta e ganho estimado, na unidade do indicador; contagem de casos e validados por área |
 | | Salas de Genie | Salas que o seu login vê, com o uso nos últimos 30 e 90 dias e a classificação (manter, revisar, candidata a arquivar). Só leitura |
 | Conteúdo | Perguntas | Todas as perguntas da jornada (Genie One, ArcelorMittal em números Chat e Agente) e o que cada resposta usou |
 | | Pitch | Ranking, transcrição, avaliação, **resumo de cada pitch** (problema, resultado, valor, maturidade, oportunidade, próximo passo), painel de treinamentos e projetos pedidos, anulação |
 | | Vídeos | Vídeos da área Aprenda: ocultar, adicionar e **ordenar** com as setas |
 | Configurar | Calendário | Datas da jornada e **modo teste** |
 | | Equipe | Incluir e remover embaixadores |
-| | Personalização | Logo, cor e recado no topo do Início; custo e moeda; câmbio; valor da hora (R$); limite de perguntas por pessoa e dia |
+| | Personalização | Logo, cor e recado no topo do Início; dicas enquanto a pessoa digita; limite de perguntas por pessoa e dia |
 
 ## Calendário e modo teste
 
@@ -59,16 +59,15 @@ Todos têm nome e e-mail e só embaixadores baixam (o servidor recusa os demais)
 
 ## Linha de base e ganho (Genie Pitch)
 
-- Na inscrição, o bloco opcional "Como vamos medir o ganho" pede o indicador, a unidade (horas por semana, reais por mês, percentual ou outra), a linha de base de hoje, e a meta. Sem linha de base, o app avisa que o pitch pontua menos: sem nenhum número, a nota do critério de resultado fica em até 50.
+- Na inscrição, o bloco opcional "Como vamos medir o ganho" pede o indicador, a unidade (horas por semana, percentual ou outra), a linha de base de hoje, e a meta. Sem linha de base, o app avisa que o pitch pontua menos: sem nenhum número, a nota do critério de resultado fica em até 50.
 - O pitch avaliado recebe esses números como contexto. O resumo de cada pitch traz `ganho_estimado` (valor, unidade e de onde saiu a estimativa), que aparece no CSV de resumos.
-- **Ganhos:** o ganho estimado vem do último pitch avaliado com resumo. Para virar R$ por mês, horas por semana usam o valor da hora de Personalização (semanas por mês: 52 / 12) e reais por mês valem como estão. Percentual e outra não viram R$.
-- O custo da área é o warehouse do mês (o mesmo cálculo da aba Perfis e custo), em reais pelo câmbio, até hoje: enquanto o dia 28 não chegou, o mês aparece como parcial. "Ganho estimado por R$ 1 de warehouse no mês" só aparece quando há ganho em R$ e custo lido, e considera todas as perguntas da área. O preço do Genie não entra nessa conta. A leitura do custo fica em cache por 15 minutos.
+- **Ganhos:** o ganho estimado vem do último pitch avaliado com resumo e fica na unidade do indicador (horas por semana, percentual ou outra). Os ganhos não são convertidos em dinheiro nem somados entre unidades: a aba mostra a contagem de casos, com linha de base e validados, por área.
 - Pedido de workshop: horas por semana hoje e meta de horas entram no CSV "Interesse na próxima rodada de workshops".
 
 ## Uso consciente e limite de perguntas
 
-- Todos veem o custo de cada pergunta (`CUSTO_VISIVEL`, em reais com `MOEDA_PADRAO=BRL`). Personalização muda isso para todo o programa.
-- O início mostra o custo médio de uma pergunta no mês, lembra que o warehouse já é cobrado e que o Genie One passa a ser cobrado em fevereiro de 2027, dá três dicas para perguntas boas e leva a "Minhas perguntas", com o custo de cada uma.
+- Todos veem a nota de qualidade de cada pergunta no chat (período, métrica, recorte e foco), calculada pelo texto da pergunta.
+- O início dá três dicas para perguntas boas, mostra o limite de perguntas do dia quando ele vale para a pessoa e leva a "Minhas perguntas", com a nota de cada uma.
 - **Limite diário:** `LIMITE_PERGUNTAS_DIA` (padrão 30; 0 = sem limite) vale por pessoa e por dia, para as perguntas ao Genie One e ao agente "em números". Embaixadores não têm limite. Quem chega ao limite recebe um aviso e a tentativa não é enviada ao Genie, então não custa nada. Embaixadores veem em "Uso do Genie" quem bateu no limite hoje.
 - O limite cobre só as perguntas feitas pelo app. Os demais controles ficam na plataforma (docs/04, "Limites e budget").
 

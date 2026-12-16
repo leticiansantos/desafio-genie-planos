@@ -305,8 +305,8 @@ c = {"space": SPACE_ID, "host": HOST, "warehouse_id": WAREHOUSE_ID, "uc_schema":
      "emb": EMBAIXADORES, "grupo": GRUPO, "app_url": (app or {}).get("url", ""), "modelos": MODELOS_APP,
      "stt_tipo": STT_TIPO if MODELOS_APP["stt"] else "", "stt_gateway": STT_GATEWAY, "chat_dados": CHAT,
      "jornada": JORNADA, "dados_abas": ENV.get("DADOS_ABAS") or "", "marca_cor": ENV.get("MARCA_COR") or "",
-     "genie_geral_space_id": SPACE_ID, "modelo_sugestoes": ENV.get("MODELO_SUGESTOES") or "", "custo_visivel": ENV.get("CUSTO_VISIVEL", ""),
-     "moeda_padrao": ENV.get("MOEDA_PADRAO", ""), "limite_perguntas_dia": ENV.get("LIMITE_PERGUNTAS_DIA", ""),
+     "genie_geral_space_id": SPACE_ID, "modelo_sugestoes": ENV.get("MODELO_SUGESTOES") or "",
+     "limite_perguntas_dia": ENV.get("LIMITE_PERGUNTAS_DIA", ""),
      "fase1_fim": ENV.get("FASE1_FIM", ""), "fase2_inicio": ENV.get("FASE2_INICIO", ""), "fase2_fim": ENV.get("FASE2_FIM", ""),
      "stt_concorrencia": ENV.get("STT_CONCORRENCIA", ""), "genie_one_workspace_id": GENIE_ONE_WORKSPACE_ID,
      "genie_uso_workspaces": GENIE_USO_WORKSPACES, "genie_uso_demo": "", "simulacao_pontua": "", "pg_copiar_de": "",
@@ -354,23 +354,17 @@ q = lambda nome: f"`{nome}`"
 GRANTS_SP = [f"GRANT USE CATALOG ON CATALOG {CATALOG} TO {q(SP)}", f"GRANT USE SCHEMA ON SCHEMA {FQ} TO {q(SP)}"]
 if not sql(GRANTS_SP, "App no schema do programa", tolerante=True):
     PENDENTE.append("Dono do catálogo (o app lê o schema do programa):\n  " + ";\n  ".join(GRANTS_SP) + ";")
-# "Esta pergunta" card: the app reads the Genie queries each person runs on the warehouse (Query History API needs CAN MONITOR).
-try:
-    api("PATCH", f"/api/2.0/permissions/warehouses/{WAREHOUSE_ID}", {"access_control_list": [{"service_principal_name": SP, "permission_level": "CAN_MONITOR"}]})
-    print("App: vê as consultas do Genie no warehouse (CAN MONITOR), para o custo de cada pergunta")
-except Exception as e:
-    PENDENTE.append(f"Admin do workspace: dar CAN_MONITOR ao app (service principal {SP}) no warehouse {WAREHOUSE_ID}; sem isso o custo de cada pergunta fica indisponível. Motivo: {str(e)[:150]}")
-# Least privilege: the app reads only four minimal views of the system tables (these workspaces only), in a schema apart from
+# Least privilege: the app reads only two minimal views of the system tables (these workspaces only), in a schema apart from
 # the participants' one. The app gets no grant on any system table. The views run with their owner's privileges, so whoever
 # creates them needs SELECT on the system tables (a metastore admin); a direct grant left by an older install is revoked.
 CRIAR_VIEWS, GRANTS_VIEWS = ia.sql_views_sistema(FQ, FQS, SP, WS_VIEWS)
 if sql(CRIAR_VIEWS, "Views mínimas do sistema", tolerante=True) and sql(GRANTS_VIEWS, "App nas views do sistema", tolerante=True):
-    print(f"App: lê só as 4 views mínimas de {FQS} (sem acesso a tabelas de sistema)")
+    print(f"App: lê só as 2 views mínimas de {FQS} (sem acesso a tabelas de sistema)")
     if not sql(ia.sql_revogar_sistema(SP), "Sem acesso direto a tabelas de sistema", tolerante=True):
         PENDENTE.append("Admin da conta ou do metastore (revogar acesso direto antigo do app às tabelas de sistema):\n  " + ";\n  ".join(ia.sql_revogar_sistema(SP)) + ";")
 else:
-    PENDENTE.append("Admin do metastore (quem tem SELECT em system.access.audit, system.query.history, system.billing.usage e system.billing.list_prices). "
-                    "As abas Uso do Genie e Perfis e custo e o custo por pergunta ficam sem dados até as views existirem; o app não recebe acesso direto a tabelas de sistema:\n  "
+    PENDENTE.append("Admin do metastore (quem tem SELECT em system.access.audit e system.billing.usage). "
+                    "As abas Uso do Genie e Perfis ficam sem dados até as views existirem; o app não recebe acesso direto a tabelas de sistema:\n  "
                     + ";\n  ".join(CRIAR_VIEWS + GRANTS_VIEWS) + ";")
 
 def acl(objeto, principal, nivel, rotulo):

@@ -140,7 +140,7 @@ if [ -n "${CASOS_JSON:-}" ]; then
   py -c 'import json,sys; d=json.load(open(sys.argv[1], encoding="utf-8")); assert d.get("casos") and d.get("workshops"), "casos.json sem casos ou workshops"' "$CASOS_ARQ"
   cp "$CASOS_ARQ" "$STAGE/config/casos.json"; echo "Casos: $(py -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["casos"]))' "$CASOS_ARQ") casos de $(basename "$CASOS_ARQ")"
 fi
-GENIE_USO_DEMO="${GENIE_USO_DEMO:-}" GENIE_USO_WORKSPACES="${GENIE_USO_WORKSPACES:-}" WAREHOUSE_ID="$WAREHOUSE_ID" UC_SCHEMA="$FQ" UC_SCHEMA_SISTEMA="$FQS" APP_URL_ANTERIOR="$(state_get app_url)" SIMULACAO_PONTUA="${SIMULACAO_PONTUA:-}" MODEL_DEFAULT="${MODEL_DEFAULT:-}" MODEL_FAST="${MODEL_FAST:-}" PG_COPIAR_DE="${PG_COPIAR_DE:-}" SETUP_MODO="${SETUP_MODO:-}" PARTICIPANTES_GROUP="${PARTICIPANTES_GROUP:-}" MODEL_STT="${MODEL_STT:-}" MODEL_STT_TIPO="${MODEL_STT_TIPO:-}" MODEL_TTS="${MODEL_TTS:-}" CHAT_DADOS="${CHAT_DADOS:-}" DADOS_ABAS="${DADOS_ABAS:-}" JORNADA="${JORNADA:-}" MARCA_COR="${MARCA_COR:-}" GENIE_GERAL_SPACE_ID="${GENIE_GERAL_SPACE_ID:-}" MODELO_SUGESTOES="${MODELO_SUGESTOES:-}" GENIE_ONE_WORKSPACE_ID="${GENIE_ONE_WORKSPACE_ID:-}" CUSTO_VISIVEL="${CUSTO_VISIVEL:-}" MOEDA_PADRAO="${MOEDA_PADRAO:-}" LIMITE_PERGUNTAS_DIA="${LIMITE_PERGUNTAS_DIA:-}" FASE1_FIM="${FASE1_FIM:-}" FASE2_INICIO="${FASE2_INICIO:-}" FASE2_FIM="${FASE2_FIM:-}" STT_CONCORRENCIA="${STT_CONCORRENCIA:-}" \
+GENIE_USO_DEMO="${GENIE_USO_DEMO:-}" GENIE_USO_WORKSPACES="${GENIE_USO_WORKSPACES:-}" WAREHOUSE_ID="$WAREHOUSE_ID" UC_SCHEMA="$FQ" UC_SCHEMA_SISTEMA="$FQS" APP_URL_ANTERIOR="$(state_get app_url)" SIMULACAO_PONTUA="${SIMULACAO_PONTUA:-}" MODEL_DEFAULT="${MODEL_DEFAULT:-}" MODEL_FAST="${MODEL_FAST:-}" PG_COPIAR_DE="${PG_COPIAR_DE:-}" SETUP_MODO="${SETUP_MODO:-}" PARTICIPANTES_GROUP="${PARTICIPANTES_GROUP:-}" MODEL_STT="${MODEL_STT:-}" MODEL_STT_TIPO="${MODEL_STT_TIPO:-}" MODEL_TTS="${MODEL_TTS:-}" CHAT_DADOS="${CHAT_DADOS:-}" DADOS_ABAS="${DADOS_ABAS:-}" JORNADA="${JORNADA:-}" MARCA_COR="${MARCA_COR:-}" GENIE_GERAL_SPACE_ID="${GENIE_GERAL_SPACE_ID:-}" MODELO_SUGESTOES="${MODELO_SUGESTOES:-}" GENIE_ONE_WORKSPACE_ID="${GENIE_ONE_WORKSPACE_ID:-}" LIMITE_PERGUNTAS_DIA="${LIMITE_PERGUNTAS_DIA:-}" FASE1_FIM="${FASE1_FIM:-}" FASE2_INICIO="${FASE2_INICIO:-}" FASE2_FIM="${FASE2_FIM:-}" STT_CONCORRENCIA="${STT_CONCORRENCIA:-}" \
 py - "$STAGE" "$APP_NAME" "$HOST" "$BRANCH" "$DATABASE" "$SPACE_ID" "$PG_SCHEMA" "${EMBAIXADORES:-}" <<'PYEOF'
 import sys, re, json, os
 stage, app, host, branch, database, space, pg, emb = sys.argv[1:9]
@@ -188,7 +188,7 @@ if chat_dados:
     assert "      user_api_scopes:\n        - genie\n" in y, "databricks.yml sem user_api_scopes genie"
     y = y.replace("      user_api_scopes:\n        - genie\n", "      user_api_scopes:\n        - genie\n        - ai-gateway\n        - sql\n" + ("        - files\n" if os.environ.get("JORNADA") == "dados" else ""), 1)
     env_modelos += "  - name: CHAT_DADOS\n    value: \"1\"\n"
-    for var in ("JORNADA", "MARCA_COR", "GENIE_GERAL_SPACE_ID", "MODELO_SUGESTOES", "CUSTO_VISIVEL", "MOEDA_PADRAO", "LIMITE_PERGUNTAS_DIA", "FASE1_FIM", "FASE2_INICIO", "FASE2_FIM"):
+    for var in ("JORNADA", "MARCA_COR", "GENIE_GERAL_SPACE_ID", "MODELO_SUGESTOES", "LIMITE_PERGUNTAS_DIA", "FASE1_FIM", "FASE2_INICIO", "FASE2_FIM"):
         if os.environ.get(var, "").strip():
             env_modelos += f"  - name: {var}\n    value: \"" + os.environ[var].strip() + "\"\n"
     if os.environ.get("DADOS_ABAS", "").strip():
@@ -258,14 +258,10 @@ if [ -n "$SP_ID" ]; then
   if py "$ROOT/scripts/run_sql.py" "$PROFILE" "$WAREHOUSE_ID" "$OUT/grants_app.sql" >/dev/null; then echo "App: $DESC_APP"
   else pend "Dono do catálogo (o app não consegue usar o schema do programa):
 $(cat "$OUT/grants_app.sql")"; fi
-  # "Esta pergunta" card: the app reads the Genie queries each person runs on the warehouse (Query History API needs CAN MONITOR).
-  db api patch "/api/2.0/permissions/warehouses/$WAREHOUSE_ID" --json "{\"access_control_list\":[{\"service_principal_name\":\"$SP_ID\",\"permission_level\":\"CAN_MONITOR\"}]}" >/dev/null \
-    && echo "App: vê as consultas do Genie no warehouse (CAN MONITOR), para o custo de cada pergunta" \
-    || pend "Admin do workspace: dar CAN_MONITOR ao app (service principal $SP_ID) no warehouse $WAREHOUSE_ID; sem isso o custo de cada pergunta fica indisponível."
-  # Least privilege: the app reads only four minimal views of the system tables (these workspaces only; Genie question events, query
-  # metrics without the SQL text, Genie and warehouse usage, USD list prices), in a schema apart from the participants' one. The app
-  # gets no grant on any system table. The views run with their owner's privileges, so whoever creates them needs SELECT on the
-  # system tables (a metastore admin). They keep the column structure of the system tables, so the app queries only swap the name.
+  # Least privilege: the app reads only two minimal views of the system tables (these workspaces only; Genie question events and
+  # Genie usage), in a schema apart from the participants' one. The app gets no grant on any system table. The views run with
+  # their owner's privileges, so whoever creates them needs SELECT on the system tables (a metastore admin). They keep the column
+  # structure of the system tables, so the app queries only swap the name.
   cat > "$OUT/views_criar.sql" <<SQL
 CREATE SCHEMA IF NOT EXISTS $FQS COMMENT 'Desafio Genie: views mínimas das tabelas de sistema, lidas só pelo app (nunca pelos participantes)';
 CREATE OR REPLACE VIEW $FQS.sys_genie_audit COMMENT 'Desafio Genie: só as perguntas ao Genie nestes workspaces (quem, quando, sala, status)' AS
@@ -273,39 +269,31 @@ CREATE OR REPLACE VIEW $FQS.sys_genie_audit COMMENT 'Desafio Genie: só as pergu
     named_struct('email', user_identity.email) AS user_identity, try_element_at(request_params, 'space_id') AS genie_space_id
   FROM system.access.audit WHERE workspace_id IN ($WS_VIEWS)
   AND action_name IN ('genieStartConversationMessage', 'genieCreateConversationMessage', 'createConversationMessage', 'regenerateConversationMessage', 'createGenieChatResponse');
-CREATE OR REPLACE VIEW $FQS.sys_query_metricas COMMENT 'Desafio Genie: tempo das consultas nos warehouses destes workspaces, sem o texto do SQL (a pessoa só nas consultas do Genie)' AS
-  SELECT statement_id, start_time, workspace_id, named_struct('warehouse_id', compute.warehouse_id) AS compute,
-    CASE WHEN (query_source.genie_space_id IS NOT NULL OR client_application IN ('DatabricksGenie', 'Databricks SQL Genie Space')) THEN executed_by END AS executed_by,
-    total_duration_ms, named_struct('genie_space_id', query_source.genie_space_id) AS query_source, client_application
-  FROM system.query.history WHERE workspace_id IN ($WS_VIEWS) AND compute.warehouse_id IS NOT NULL;
-CREATE OR REPLACE VIEW $FQS.sys_billing_uso COMMENT 'Desafio Genie: uso do Genie One e dos Genie Agents (por pessoa) e dos warehouses destes workspaces' AS
-  SELECT usage_date, usage_start_time, workspace_id, billing_origin_product, sku_name, usage_quantity,
-    named_struct('run_as', CASE WHEN billing_origin_product = 'GENIE' THEN identity_metadata.run_as END) AS identity_metadata,
-    named_struct('warehouse_id', usage_metadata.warehouse_id, 'genie', named_struct('surface', usage_metadata.genie.surface, 'channel', usage_metadata.genie.channel)) AS usage_metadata
+CREATE OR REPLACE VIEW $FQS.sys_billing_uso COMMENT 'Desafio Genie: uso do Genie One e dos Genie Agents (por pessoa) nestes workspaces' AS
+  SELECT usage_date, workspace_id, billing_origin_product, usage_quantity,
+    named_struct('run_as', identity_metadata.run_as) AS identity_metadata,
+    named_struct('genie', named_struct('surface', usage_metadata.genie.surface, 'channel', usage_metadata.genie.channel)) AS usage_metadata
   FROM system.billing.usage WHERE workspace_id IN ($WS_VIEWS)
-  AND ((billing_origin_product = 'GENIE' AND usage_metadata.genie.surface IN ('GENIE_ONE', 'GENIE_AGENTS')) OR usage_metadata.warehouse_id IS NOT NULL);
-CREATE OR REPLACE VIEW $FQS.sys_billing_precos COMMENT 'Desafio Genie: preços de tabela em dólar (públicos)' AS
-  SELECT sku_name, currency_code, named_struct('default', pricing.default) AS pricing, price_start_time, price_end_time
-  FROM system.billing.list_prices WHERE currency_code = 'USD';
+  AND billing_origin_product = 'GENIE' AND usage_metadata.genie.surface IN ('GENIE_ONE', 'GENIE_AGENTS');
 DROP VIEW IF EXISTS $FQ.sys_genie_audit;
 DROP VIEW IF EXISTS $FQ.sys_query_metricas;
+DROP VIEW IF EXISTS $FQS.sys_query_metricas;
+DROP VIEW IF EXISTS $FQS.sys_billing_precos;
 SQL
   cat > "$OUT/views_grants.sql" <<SQL
 GRANT USE SCHEMA ON SCHEMA $FQS TO \`$SP_ID\`;
 GRANT SELECT ON VIEW $FQS.sys_genie_audit TO \`$SP_ID\`;
-GRANT SELECT ON VIEW $FQS.sys_query_metricas TO \`$SP_ID\`;
 GRANT SELECT ON VIEW $FQS.sys_billing_uso TO \`$SP_ID\`;
-GRANT SELECT ON VIEW $FQS.sys_billing_precos TO \`$SP_ID\`;
 SQL
   if py "$ROOT/scripts/run_sql.py" "$PROFILE" "$WAREHOUSE_ID" "$OUT/views_criar.sql" >/dev/null && py "$ROOT/scripts/run_sql.py" "$PROFILE" "$WAREHOUSE_ID" "$OUT/views_grants.sql" >/dev/null; then
-    echo "App: lê só as 4 views mínimas de $FQS (sem acesso a tabelas de sistema)"
+    echo "App: lê só as 2 views mínimas de $FQS (sem acesso a tabelas de sistema)"
     # A direct SELECT left by an older install is revoked only after the views exist (tolerant: it asks for a metastore admin when the installer is not one).
     printf "REVOKE SELECT ON TABLE system.access.audit FROM \`%s\`;\nREVOKE SELECT ON TABLE system.query.history FROM \`%s\`;\nREVOKE SELECT ON TABLE system.billing.usage FROM \`%s\`;\nREVOKE SELECT ON TABLE system.billing.list_prices FROM \`%s\`;\n" "$SP_ID" "$SP_ID" "$SP_ID" "$SP_ID" > "$OUT/revoke_sistema.sql"
     py "$ROOT/scripts/run_sql.py" "$PROFILE" "$WAREHOUSE_ID" "$OUT/revoke_sistema.sql" >/dev/null \
       || pend "Admin da conta ou do metastore (revogar acesso direto antigo do app às tabelas de sistema):
 $(cat "$OUT/revoke_sistema.sql")"
   else
-    pend "Admin do metastore (quem tem SELECT em system.access.audit, system.query.history, system.billing.usage e system.billing.list_prices). As abas Uso do Genie e Perfis e custo e o custo por pergunta ficam sem dados até as views existirem; o app não recebe acesso direto a tabelas de sistema:
+    pend "Admin do metastore (quem tem SELECT em system.access.audit e system.billing.usage). As abas Uso do Genie e Perfis ficam sem dados até as views existirem; o app não recebe acesso direto a tabelas de sistema:
 $(cat "$OUT/views_criar.sql" "$OUT/views_grants.sql")
 Depois de criar as views, revogar o acesso direto antigo do app (se existir):
 REVOKE SELECT ON TABLE system.access.audit FROM \`$SP_ID\`;

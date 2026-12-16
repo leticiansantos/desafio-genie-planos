@@ -84,7 +84,7 @@ Use depois do lançamento, para as áreas que ainda não fizeram workshop com a 
 >
 > Before you record, write down today's number for your area and your goal (hours per week, reais per month or percentage). Without it, the pitch scores lower, and the gain only counts for the program with a number.
 
-> O programa tem uma meta de 200 usuários ativos do Genie em dezembro e em janeiro. O custo de cada pergunta aparece no app: o warehouse já é cobrado, e o Genie One passa a ser cobrado em fevereiro de 2027. Faça perguntas com período, métrica e recorte, e acompanhe o custo de cada uma em Minhas perguntas.
+> O programa tem uma meta de 200 usuários ativos do Genie em dezembro e em janeiro. A nota de qualidade de cada pergunta aparece no app. Faça perguntas com período, métrica e recorte, e acompanhe a nota de cada uma em Minhas perguntas.
 >
 > The program has a goal of 200 active Genie users in December and January. The cost of each question is shown in the app: the warehouse is already charged, and Genie One starts being charged in February 2027. Ask with a period, a metric and a breakdown, and follow the cost of each one in My questions.
 
@@ -101,9 +101,9 @@ Use depois do lançamento, para as áreas que ainda não fizeram workshop com a 
 
 **Dica para quem vai gravar (pt / en)**
 
-> Um bom pitch tem 4 partes: o problema (o que custa tempo ou dinheiro na sua área), os dados (as tabelas, a planilha ou o arquivo que mostram isso), a resposta do Genie (as 2 ou 3 perguntas ao vivo) e o impacto (o que muda se a área usar todo dia). Compartilhe a aba do Genie One: é obrigatório.
+> Um bom pitch tem 4 partes: o problema (o que custa tempo na sua área), os dados (as tabelas, a planilha ou o arquivo que mostram isso), a resposta do Genie (as 2 ou 3 perguntas ao vivo) e o impacto (o que muda se a área usar todo dia). Compartilhe a aba do Genie One: é obrigatório.
 >
-> A good pitch has 4 parts: the problem (what costs time or money in your area), the data (the tables, the spreadsheet or the file that show it), Genie's answer (2 or 3 live questions) and the impact (what changes if the area uses it every day). Share the Genie One tab: it is mandatory.
+> A good pitch has 4 parts: the problem (what costs time in your area), the data (the tables, the spreadsheet or the file that show it), Genie's answer (2 or 3 live questions) and the impact (what changes if the area uses it every day). Share the Genie One tab: it is mandatory.
 
 ## 5. Resultado e prêmios
 

@@ -145,9 +145,9 @@ def sql_views_sistema(fq, fqs, sp, workspace_ids):
     """Minimal views of the system tables, in a schema of their own that participants cannot read (least privilege).
 
     Only these workspaces, only the rows and columns the app reads (the same SQL as install.sh): Genie question events
-    (audit), query metrics without the SQL text (and the person only on Genie queries), Genie usage and warehouse usage
-    (billing) and the USD list prices. The app gets SELECT on these views and no grant on any system table. Whoever creates
-    them needs SELECT on the system tables (a metastore admin): the views run with their owner's privileges.
+    (audit) and Genie usage (billing, Genie One and Genie Agents). The app gets SELECT on these two views and no grant on any
+    system table. Whoever creates them needs SELECT on the system tables (a metastore admin): the views run with their owner's
+    privileges.
     Returns (create, grants): the CREATE statements and the grants to the app's service principal.
     """
     ws = _ws_lista(workspace_ids)
@@ -157,25 +157,20 @@ def sql_views_sistema(fq, fqs, sp, workspace_ids):
         "SELECT event_date, event_time, workspace_id, action_name, named_struct('status_code', response.status_code) AS response, "
         "named_struct('email', user_identity.email) AS user_identity, try_element_at(request_params, 'space_id') AS genie_space_id "
         f"FROM system.access.audit WHERE workspace_id IN ({ws}) AND action_name IN ({ACOES_GENIE_AUDIT})",
-        f"CREATE OR REPLACE VIEW {fqs}.sys_query_metricas COMMENT 'Desafio Genie: tempo das consultas nos warehouses destes workspaces, sem o texto do SQL (a pessoa só nas consultas do Genie)' AS "
-        "SELECT statement_id, start_time, workspace_id, named_struct('warehouse_id', compute.warehouse_id) AS compute, "
-        "CASE WHEN (query_source.genie_space_id IS NOT NULL OR client_application IN ('DatabricksGenie', 'Databricks SQL Genie Space')) THEN executed_by END AS executed_by, "
-        "total_duration_ms, named_struct('genie_space_id', query_source.genie_space_id) AS query_source, client_application "
-        f"FROM system.query.history WHERE workspace_id IN ({ws}) AND compute.warehouse_id IS NOT NULL",
-        f"CREATE OR REPLACE VIEW {fqs}.sys_billing_uso COMMENT 'Desafio Genie: uso do Genie One e dos Genie Agents (por pessoa) e dos warehouses destes workspaces' AS "
-        "SELECT usage_date, usage_start_time, workspace_id, billing_origin_product, sku_name, usage_quantity, "
-        "named_struct('run_as', CASE WHEN billing_origin_product = 'GENIE' THEN identity_metadata.run_as END) AS identity_metadata, "
-        "named_struct('warehouse_id', usage_metadata.warehouse_id, 'genie', named_struct('surface', usage_metadata.genie.surface, 'channel', usage_metadata.genie.channel)) AS usage_metadata "
+        f"CREATE OR REPLACE VIEW {fqs}.sys_billing_uso COMMENT 'Desafio Genie: uso do Genie One e dos Genie Agents (por pessoa) nestes workspaces' AS "
+        "SELECT usage_date, workspace_id, billing_origin_product, usage_quantity, "
+        "named_struct('run_as', identity_metadata.run_as) AS identity_metadata, "
+        "named_struct('genie', named_struct('surface', usage_metadata.genie.surface, 'channel', usage_metadata.genie.channel)) AS usage_metadata "
         f"FROM system.billing.usage WHERE workspace_id IN ({ws}) "
-        "AND ((billing_origin_product = 'GENIE' AND usage_metadata.genie.surface IN ('GENIE_ONE', 'GENIE_AGENTS')) OR usage_metadata.warehouse_id IS NOT NULL)",
-        f"CREATE OR REPLACE VIEW {fqs}.sys_billing_precos COMMENT 'Desafio Genie: preços de tabela em dólar (públicos)' AS "
-        "SELECT sku_name, currency_code, named_struct('default', pricing.default) AS pricing, price_start_time, price_end_time "
-        "FROM system.billing.list_prices WHERE currency_code = 'USD'",
+        "AND billing_origin_product = 'GENIE' AND usage_metadata.genie.surface IN ('GENIE_ONE', 'GENIE_AGENTS')",
         f"DROP VIEW IF EXISTS {fq}.sys_genie_audit",
         f"DROP VIEW IF EXISTS {fq}.sys_query_metricas",
+        # Views of older installs that the app no longer reads.
+        f"DROP VIEW IF EXISTS {fqs}.sys_query_metricas",
+        f"DROP VIEW IF EXISTS {fqs}.sys_billing_precos",
     ]
     grants = [f"GRANT USE SCHEMA ON SCHEMA {fqs} TO `{sp}`"] + [
-        f"GRANT SELECT ON VIEW {fqs}.{v} TO `{sp}`" for v in ("sys_genie_audit", "sys_query_metricas", "sys_billing_uso", "sys_billing_precos")]
+        f"GRANT SELECT ON VIEW {fqs}.{v} TO `{sp}`" for v in ("sys_genie_audit", "sys_billing_uso")]
     return criar, grants
 
 
@@ -245,7 +240,7 @@ def env_app(c):
     if chat:
         extra += v("CHAT_DADOS", "1")
         for nome, chave in (("JORNADA", "jornada"), ("MARCA_COR", "marca_cor"), ("GENIE_GERAL_SPACE_ID", "genie_geral_space_id"),
-                            ("MODELO_SUGESTOES", "modelo_sugestoes"), ("CUSTO_VISIVEL", "custo_visivel"), ("MOEDA_PADRAO", "moeda_padrao"),
+                            ("MODELO_SUGESTOES", "modelo_sugestoes"),
                             ("LIMITE_PERGUNTAS_DIA", "limite_perguntas_dia"), ("FASE1_FIM", "fase1_fim"), ("FASE2_INICIO", "fase2_inicio"),
                             ("FASE2_FIM", "fase2_fim")):
             if g(chave):

@@ -60,7 +60,7 @@ Para só republicar o app depois de uma mudança: `./deploy.sh install/planos.en
 
 Variáveis de marca (no `planos.env`, já estão no exemplo): `MARCA_LOGO=planos/marca.png` (o logo da ArcelorMittal, no cabeçalho e no início) e `PREMIO_CAMISETA=planos/premio-camiseta.jpg` (foto do prêmio, versão geral). Não há logo de unidade nem foto da banca nesta versão.
 
-Variáveis de custo e uso consciente (no `planos.env`, já estão no exemplo): `CUSTO_VISIVEL=1` (custo de cada pergunta visível a todos), `MOEDA_PADRAO=BRL` (reais, com o câmbio de Personalização) e `LIMITE_PERGUNTAS_DIA=30` (limite de perguntas por pessoa e dia; embaixadores não têm limite). Os três valem como padrão até os embaixadores salvarem a sua escolha em Personalização.
+Variável de uso consciente (no `planos.env`, já está no exemplo): `LIMITE_PERGUNTAS_DIA=30` (limite de perguntas por pessoa e dia; embaixadores não têm limite). Ela vale como padrão até os embaixadores salvarem a sua escolha em Personalização.
 
 A view `sys_genie_audit` tem a coluna `genie_space_id` (aba Salas de Genie). Depois de atualizar uma instalação anterior, rode `./install.sh install/planos.env` de novo (é seguro repetir); sem a coluna, a aba mostra o aviso de como corrigir.
 
@@ -82,10 +82,10 @@ Se algum passo pedir um admin (por exemplo "Peça ao admin do metastore para rod
 - ☐ Genie Pitch com o **modo teste** (Calendário → Modo teste + "Preencher para abrir o pitch hoje" → Salvar): gravar um pitch, ver a transcrição, a nota e o resumo em Embaixadores → Pitch. Depois "Voltar às datas da instalação". Confira também se a transcrição (Whisper `planos-stt`) responde em tempo razoável; o primeiro pitch depois de um tempo parado pode demorar mais.
 - ☐ Genie Pitch: a banca aparece como "a banca do Genie", com o ícone padrão (sem foto e sem nome de pessoa), o aviso fixo sob o palco (a nota é da banca de IA) e a abertura padrão.
 - ☐ Embaixadores → Uso do Genie mostra o uso do mês (pode levar algumas horas para as tabelas de sistema atualizarem).
-- ☐ Início: o cartão "Uso consciente" aparece depois do chat, com o custo médio e a data em que o Genie One passa a ser cobrado.
+- ☐ Início: o cartão "Uso consciente" aparece depois do chat, com as dicas para perguntas boas e o limite de perguntas.
 - ☐ Inscrição no Genie Pitch: o bloco "Como vamos medir o ganho" aceita linha de base, meta e validador; Embaixadores → Ganhos mostra o caso.
 - ☐ Embaixadores → Salas de Genie lista as salas que o seu login vê, sem alterar nada.
-- ☐ Embaixadores → Personalização: valor da hora (R$) e limite de perguntas por dia salvos; uma pessoa comum que passa do limite recebe o aviso no chat.
+- ☐ Embaixadores → Personalização: limite de perguntas por dia salvo; uma pessoa comum que passa do limite recebe o aviso no chat.
 
 ## Trocar datas, desinstalar, atualizar
 

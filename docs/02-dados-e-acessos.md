@@ -52,24 +52,22 @@ No lugar, o cartão **"Quero um workshop para a minha área"** (Início e Meus d
 - `PARTICIPANTES_GROUP`: o instalador dá CAN_USE no app, no warehouse e no Genie do programa. Use o grupo das áreas da ArcelorMittal Planos que vão participar.
 - Escopos de usuário do app (`user_api_scopes`): `genie`, `ai-gateway`, `sql`, `files`. Na primeira vez, cada pessoa vê a tela de consentimento do app.
 
-## Tabelas de sistema (aba Uso do Genie e Perfis e custo)
+## Tabelas de sistema (aba Uso do Genie e Perfis)
 
-O app (service principal) **não recebe nenhum grant em tabela de sistema**. Ele lê quatro views mínimas, criadas pelo instalador no schema `<SCHEMA>_sistema` (por exemplo `desafio_genie_sistema`), que os participantes não leem:
+O app (service principal) **não recebe nenhum grant em tabela de sistema**. Ele lê duas views mínimas, criadas pelo instalador no schema `<SCHEMA>_sistema` (por exemplo `desafio_genie_sistema`), que os participantes não leem:
 
 | View | Origem | Para quê | O que expõe |
 |---|---|---|---|
 | `sys_genie_audit` | `system.access.audit` | Perguntas ao Genie por pessoa e por sala | Só eventos de pergunta ao Genie: data, e-mail, status, sala (`genie_space_id`, lido de `request_params` com `try_element_at`) |
-| `sys_query_metricas` | `system.query.history` | Custo por pergunta e por pessoa (tempo das consultas) | Tempos e warehouse, sem o texto do SQL; a pessoa só nas consultas do Genie |
-| `sys_billing_uso` | `system.billing.usage` | Quem usou o Genie One e os Genie Agents no mês, e o uso dos warehouses | Só Genie One, Genie Agents e warehouses; a pessoa só no uso do Genie |
-| `sys_billing_precos` | `system.billing.list_prices` | Preço de tabela em dólar | Só `USD` |
+| `sys_billing_uso` | `system.billing.usage` | Quem usou o Genie One e os Genie Agents no mês | Só Genie One e Genie Agents; a pessoa só no uso do Genie |
 
 Todas mantêm os nomes e a estrutura de colunas das tabelas de sistema (com as colunas reduzidas), então as consultas do app só trocam o nome da tabela.
 
 **Filtro de workspace.** As views só trazem linhas de `workspace_id IN (...)`: os ids de `GENIE_USO_WORKSPACES` (só números, separados por vírgula) quando preenchido; senão o `GENIE_ONE_WORKSPACE_ID`. Esse id é obrigatório e numérico (no Azure, se vazio, o instalador o lê do endereço `adb-<id>.<n>.azuredatabricks.net`); sem id válido o instalador para antes de publicar.
 
-**Quem cria as views.** Uma view roda com os privilégios do dono: quem instala precisa ter SELECT em `system.access.audit`, `system.query.history`, `system.billing.usage` e `system.billing.list_prices` (admin do metastore). O app recebe só USE SCHEMA no schema das views e SELECT nas quatro views. Se o instalador não tiver o acesso, ele termina com "Pronto com N pendências" e imprime o SQL exato (CREATE das views e GRANTs) para o admin rodar; depois rode o `install.sh` de novo. Até lá, as abas Uso do Genie, Perfis e custo e Salas de Genie, e o custo por pergunta, ficam sem dados.
+**Quem cria as views.** Uma view roda com os privilégios do dono: quem instala precisa ter SELECT em `system.access.audit` e `system.billing.usage` (admin do metastore). O app recebe só USE SCHEMA no schema das views e SELECT nas duas views. Se o instalador não tiver o acesso, ele termina com "Pronto com N pendências" e imprime o SQL exato (CREATE das views e GRANTs) para o admin rodar; depois rode o `install.sh` de novo. Até lá, as abas Uso do Genie, Perfis e Salas de Genie ficam sem dados.
 
-**Instalações antigas.** O instalador revoga o SELECT direto que versões anteriores davam ao app nas quatro tabelas de sistema e apaga as views antigas do schema do programa. Se a revogação exigir um admin da conta ou do metastore, ele a lista nas pendências:
+**Instalações antigas.** O instalador revoga o SELECT direto que versões anteriores davam ao app nas quatro tabelas de sistema e apaga as views antigas do schema do programa (inclusive `sys_query_metricas` e `sys_billing_precos`, que não são mais usadas). Os REVOKE de `system.query.history` e `system.billing.list_prices` só limpam essas instalações: o app não as lê mais. Se a revogação exigir um admin da conta ou do metastore, o instalador a lista nas pendências:
 
 ```sql
 REVOKE SELECT ON TABLE system.access.audit FROM `<service principal do app>`;
@@ -79,8 +77,6 @@ REVOKE SELECT ON TABLE system.billing.list_prices FROM `<service principal do ap
 ```
 
 **Aba Salas de Genie.** A lista de salas usa o login de quem abre a aba (escopo `genie`): cada embaixador vê as salas a que tem acesso. O uso por sala vem de `sys_genie_audit.genie_space_id`; se a instalação não trouxer a chave, a coluna vem vazia e a aba mostra o aviso de uso indisponível. Ponto em aberto: o criador da sala não é lido, porque a view só guarda eventos de pergunta.
-
-Também é preciso CAN MONITOR no warehouse para o custo de cada pergunta (o instalador dá; se não puder, lista nas pendências).
 
 **Pendências do instalador.** Todo GRANT ou permissão que o instalador não conseguir dar (grupo de participantes, embaixadores, service principal do app, alerta de prazos) não interrompe a instalação: aparece no fim, com o comando exato, em "Pronto com N pendências". Passe a lista a quem tem o acesso e rode `./install.sh` de novo; ele é idempotente.
 

@@ -64,8 +64,8 @@ Os valores padrão são os de `install/planos-cliente.env`. A instalação pelo 
 
 ## Funções do app
 
-- **Linha de base e ganho:** a inscrição no Genie Pitch pede indicador, linha de base e meta; o pitch avalia contra esses números; a aba Ganhos mostra o ganho estimado e o custo do warehouse da área.
-- **Custo visível e uso consciente:** o custo de cada pergunta aparece para todos (em reais, por padrão), com o cartão "Uso consciente" no início.
+- **Linha de base e ganho:** a inscrição no Genie Pitch pede indicador, linha de base e meta; o pitch avalia contra esses números; a aba Ganhos mostra o ganho estimado de cada caso, na unidade do seu indicador.
+- **Qualidade e uso consciente:** a nota de cada pergunta aparece no chat, com o cartão "Uso consciente" no início.
 - **Limite diário de perguntas** por pessoa (embaixadores não têm limite), com o aviso no chat e a lista de quem bateu no limite.
 - **Salas de Genie (somente leitura):** inventário das salas que o embaixador vê, com uso de 30 e 90 dias e sugestão do que revisar ou arquivar.
 - **Pedido de workshop:** horas por semana hoje e meta de horas.

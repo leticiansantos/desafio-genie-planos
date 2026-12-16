@@ -113,9 +113,9 @@ GRANT ALL PRIVILEGES ON CATALOG arcelor_planos_desafio_genie TO `&lt;grupo de ad
 <p>O que o instalador não consegue fazer com o seu acesso aparece em <b>Pendências</b>, com o comando exato. As mais comuns:</p>
 <table>
   <tr><th style="width:24%">Quem</th><th>O que fazer</th></tr>
-  <tr><td><span class="quem meta">Admin do metastore</span></td><td>Criar as 4 <b>views das tabelas de sistema</b> no schema <code>arcelor_planos_desafio_genie.desafio_genie_sistema</code> e dar SELECT ao app. O SQL completo vem na pendência; ele filtra só este workspace e só o necessário (sem o texto das queries). Sem isso, o custo por pergunta e a aba "Uso do Genie" ficam indisponíveis; o resto do app funciona.</td></tr>
+  <tr><td><span class="quem meta">Admin do metastore</span></td><td>Criar as 2 <b>views das tabelas de sistema</b> no schema <code>arcelor_planos_desafio_genie.desafio_genie_sistema</code> e dar SELECT ao app. O SQL completo vem na pendência; ele filtra só este workspace e só o necessário (perguntas ao Genie e uso do Genie). Sem isso, as abas "Uso do Genie" e "Perfis" ficam indisponíveis; o resto do app funciona.</td></tr>
   <tr><td><span class="quem dados">Time de dados</span></td><td>Dar aos grupos de cada área o acesso aos dados da área (<code>GRANT USE SCHEMA, SELECT ...</code>), para o Genie One encontrar os dados de cada pessoa. A lista vem na pendência.</td></tr>
-  <tr><td><span class="quem admin">Admin do workspace</span></td><td>Se a pendência pedir: CAN_MONITOR do app no warehouse (custo das perguntas) ou permissão do app para um grupo que não existe no workspace.</td></tr>
+  <tr><td><span class="quem admin">Admin do workspace</span></td><td>Se a pendência pedir: permissão do app para um grupo que não existe no workspace.</td></tr>
   <tr><td><span class="quem entra">Admin do Microsoft 365</span></td><td>Opcional: liberar o conector do SharePoint no Genie One (guia à parte).</td></tr>
 </table>
 
