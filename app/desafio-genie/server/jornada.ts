@@ -138,7 +138,7 @@ export function etapaDe(dia: string, d = DATAS): { etapa: Etapa; alvo: string | 
 }
 
 /** One answer seen by the app: response id ("geral-" = the general Genie Agent) and the tables it used. */
-export interface RespostaVista { id: string; tabelas: string[]; conector?: boolean }
+export interface RespostaVista { id: string; tabelas: string[] }
 /**
  * Phase 1 checklist (4 steps): (1) a question to Genie One, (2) a question to the general Genie Agent (the company "em números" agent),
  * (3) own data: "I found my data" or a spreadsheet uploaded and asked about, (4) signed up for the Genie Pitch.
@@ -150,9 +150,8 @@ export function checklist(respostas: RespostaVista[], planilhas: string[], tenho
   const perguntaAgente = respostas.some(agente);
   const planilha = planilhas.length > 0;
   const perguntaPlanilha = respostas.some((r) => r.tabelas.some((t) => fq.has(t.toLowerCase())));
-  const conector = respostas.some((r) => r.conector === true && !agente(r));
-  const dados = tenhoDados === true || (planilha && perguntaPlanilha) || conector;
-  return { perguntaGenieOne, perguntaAgente, tenhoDados, planilha, perguntaPlanilha, conector, dados, inscricao: inscrito,
+  const dados = tenhoDados === true || (planilha && perguntaPlanilha);
+  return { perguntaGenieOne, perguntaAgente, tenhoDados, planilha, perguntaPlanilha, dados, inscricao: inscrito,
     feitos: [perguntaGenieOne, perguntaAgente, dados, inscrito].filter(Boolean).length,
     concluida: perguntaGenieOne && perguntaAgente && dados && inscrito };
 }
@@ -268,7 +267,7 @@ export function rotasJornada(app: Application, { q, S, userOf, hoje, hojeVale, i
   const estado = async (email: string, l: Idioma = 'pt') => {
     const [p, r, pl, f1, ins] = await Promise.all([
       q(`SELECT area, tenho_dados, workshop FROM ${S}.participante WHERE email = $1`, [email]),
-      q(`SELECT response_id, tabelas, usou_conector FROM ${S}.dados_resposta WHERE email = $1`, [email]),
+      q(`SELECT response_id, tabelas FROM ${S}.dados_resposta WHERE email = $1`, [email]),
       q(`SELECT tabela FROM ${S}.planilha WHERE email = $1`, [email]),
       q(`SELECT camiseta, unidade FROM ${S}.fase1 WHERE email = $1`, [email]),
       q(`SELECT tema, caso_id, fonte_dados, problema, camiseta, unidade, ganho_indicador, ganho_unidade, ganho_linha_base, ganho_meta, ganho_validador
@@ -279,7 +278,7 @@ export function rotasJornada(app: Application, { q, S, userOf, hoje, hojeVale, i
     const casosDoWs = new Set((CASOS?.casos ?? []).filter((c) => c.workshop === participou).map((c) => c.id));
     const respondeuWorkshop = participou && participou !== 'nenhum'
       ? (await q(`SELECT caso_id FROM ${S}.pesquisa_caso WHERE email = $1`, [email])).rows.some((x) => casosDoWs.has(txt(x.caso_id))) : false;
-    const ck = checklist(r.rows.map((x) => ({ id: txt(x.response_id), tabelas: (x.tabelas as string[] | null) ?? [], conector: x.usou_conector === true })), pl.rows.map((x) => txt(x.tabela)),
+    const ck = checklist(r.rows.map((x) => ({ id: txt(x.response_id), tabelas: (x.tabelas as string[] | null) ?? [] })), pl.rows.map((x) => txt(x.tabela)),
       typeof td === 'boolean' ? td : null, ins.rows.length > 0);
     // Questions of the workshop cases for this person: the workshop she took part in, else the cases of her area.
     const nomeArea = txt(p.rows[0]?.area).toLowerCase().split(/[ /·]/)[0];
@@ -406,13 +405,13 @@ export function rotasJornada(app: Application, { q, S, userOf, hoje, hojeVale, i
   // what it used, so they see what each area asks and plan the trainings. Last 500.
   app.get('/api/jornada/perguntas', wrap(async (req, res) => {
     if (!isEmbaixador(userOf(req))) { res.status(403).json({ error: 'Só os embaixadores.' }); return; }
-    const { rows } = await q(`SELECT r.criado_em, r.email, r.pergunta, r.tabelas, r.modo, r.caso_id, r.usou_conector, r.response_id, pa.nome, pa.area
+    const { rows } = await q(`SELECT r.criado_em, r.email, r.pergunta, r.tabelas, r.modo, r.caso_id, r.response_id, pa.nome, pa.area
       FROM ${S}.dados_resposta r LEFT JOIN ${S}.participante pa USING (email) ORDER BY r.criado_em DESC LIMIT 500`);
     const planilhas = new Set(AREAS ? [AREAS.schema_planilhas_padrao, ...AREAS.areas.map((a) => a.schema_planilhas)].filter(Boolean).map((x) => String(x).toLowerCase()) : []);
     res.json({ perguntas: rows.map((x) => {
       const tabelas = (x.tabelas as string[] | null) ?? [];
       const geral = txt(x.response_id).startsWith('geral-') || txt(x.caso_id) === 'empresa_geral';
-      const usou = x.usou_conector === true ? 'sharepoint' : tabelas.some((t) => planilhas.has(t.toLowerCase().split('.').slice(0, 2).join('.'))) ? 'planilha' : tabelas.length ? 'dados' : 'outros';
+      const usou = tabelas.some((t) => planilhas.has(t.toLowerCase().split('.').slice(0, 2).join('.'))) ? 'planilha' : tabelas.length ? 'dados' : 'outros';
       return { quando: x.criado_em instanceof Date ? x.criado_em.toISOString() : txt(x.criado_em), email: txt(x.email), nome: txt(x.nome) || txt(x.email), area: txt(x.area),
         onde: geral ? (txt(x.modo) === 'agente' ? 'agente' : 'chat') : 'genie_one', usou, pergunta: txt(x.pergunta) };
     }) });
@@ -423,9 +422,9 @@ export function rotasJornada(app: Application, { q, S, userOf, hoje, hojeVale, i
     const [pa, r, pl, ins] = await Promise.all([
       q(`SELECT email, nome, area, tenho_dados FROM ${S}.participante WHERE registrado_em IS NOT NULL`),
       // One row per person (aggregated in Postgres): whether she asked Genie One and the general agent, whether a Genie One answer
-      // used her connectors, the distinct tables her Genie One answers used and how many questions she asked.
+      // the distinct tables her Genie One answers used and how many questions she asked.
       q(`SELECT r.email, bool_or(r.response_id NOT LIKE 'geral-%') AS g1, bool_or(r.response_id LIKE 'geral-%') AS ag,
-          bool_or(r.usou_conector AND r.response_id NOT LIKE 'geral-%') AS con, COUNT(DISTINCT r.response_id) AS n, COUNT(DISTINCT r.response_id) FILTER (WHERE r.response_id NOT LIKE 'geral-%') AS n1, COUNT(DISTINCT r.response_id) FILTER (WHERE r.response_id LIKE 'geral-%') AS nag,
+          COUNT(DISTINCT r.response_id) AS n, COUNT(DISTINCT r.response_id) FILTER (WHERE r.response_id NOT LIKE 'geral-%') AS n1, COUNT(DISTINCT r.response_id) FILTER (WHERE r.response_id LIKE 'geral-%') AS nag,
           COALESCE(array_agg(DISTINCT t.tabela) FILTER (WHERE t.tabela IS NOT NULL AND r.response_id NOT LIKE 'geral-%'), '{}') AS tabs
         FROM ${S}.dados_resposta r LEFT JOIN LATERAL unnest(r.tabelas) AS t(tabela) ON TRUE GROUP BY r.email`),
       q(`SELECT email, tabela FROM ${S}.planilha`),
@@ -473,8 +472,8 @@ export function rotasJornada(app: Application, { q, S, userOf, hoje, hojeVale, i
     const nPerg = new Map<string, number>();
     for (const x of r.rows) {
       const e = txt(x.email);
-      // The checklist only needs "some Genie One answer" (with the tables and connector use) and "some agent answer".
-      respPor.set(e, [...(x.g1 ? [{ id: 'g1', tabelas: (x.tabs as string[] | null) ?? [], conector: x.con === true }] : []), ...(x.ag ? [{ id: 'geral-ag', tabelas: [] }] : [])]);
+      // The checklist only needs "some Genie One answer" (with the tables) and "some agent answer".
+      respPor.set(e, [...(x.g1 ? [{ id: 'g1', tabelas: (x.tabs as string[] | null) ?? [] }] : []), ...(x.ag ? [{ id: 'geral-ag', tabelas: [] }] : [])]);
       nPerg.set(e, Number(x.n ?? 0));
     }
     const plan = new Map<string, string[]>();

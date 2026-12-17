@@ -12,7 +12,6 @@ import { AREAS, bancaDaInstalacao, bancaVista, unidadeDaInstalacao, urlLogoUnida
 import { repetirAteConseguir } from './retentar';
 import { rotasPlanilha } from './planilha';
 import { AGENTE_ID, rotasAgente } from './agente';
-import { rotasConectores } from './conectores';
 import { rotasSugestoes } from './sugestoes';
 import { devolverPergunta as devolverLimite, LIMITE_DDL, LIMITE_PADRAO, reservarPergunta as reservarLimite, rotasLimites } from './limites';
 import { rotasGanhos } from './ganhos';
@@ -586,7 +585,7 @@ export async function setupMissoes(kit: Kit) {
       .then((ok) => { if (!ok) console.error('[missoes] banco do app indisponível: reinicie o app depois de conferir o Lakebase'); });
   }
   // The ranking of everyone is computed at most every 20 s per day; writes that can change points clear it.
-  const SEM_PONTOS = /^\/api\/(dados\/(perguntar|resposta|resultado|historico)|sugestoes|agente\/|conectores|sharepoint\/|pitch\/[^/]+\/(trecho|tela)|jornada\/(pergunta-geral|tenho-dados))/;
+  const SEM_PONTOS = /^\/api\/(dados\/(perguntar|resposta|resultado|historico)|sugestoes|agente\/|pitch\/[^/]+\/(trecho|tela)|jornada\/(pergunta-geral|tenho-dados))/;
   const cache = new Map<string, { em: number; linhas: Promise<Linha[]> }>();
   const calcularC = (dia: string) => {
     const c = cache.get(dia);
@@ -629,7 +628,7 @@ export async function setupMissoes(kit: Kit) {
   const wrap = (fn: (req: Request, res: Response) => Promise<void>) => async (req: Request, res: Response) => {
     try { await fn(req, res); } catch (err) { console.error('[missoes]', err); if (!res.headersSent) res.status(500).json({ error: 'Erro interno' }); }
     // A write clears the ranking cache, except the frequent ones that never change points (chat answers, agent turns,
-    // suggestions, connectors, audio and screen pieces of a pitch): with many people asking at once, clearing on each of them
+    // suggestions, audio and screen pieces of a pitch): with many people asking at once, clearing on each of them
     // made every /api/me recompute the whole ranking.
     finally { if (req.method !== 'GET' && !SEM_PONTOS.test(req.path)) cache.clear(); if (req.method !== 'GET' && /^\/api\/(pitch|admin\/pitch)\/[^/]+\/(fim|anular)$/.test(req.path)) limparRankingPitch(); }
   };
@@ -1060,7 +1059,6 @@ export async function setupMissoes(kit: Kit) {
       const lista = rk.map((r, i) => ({ posicao: i + 1, nome: pessoa.get(r.email)?.nome ?? '', area: pessoa.get(r.email)?.area ?? '', nota: r.nota, notaEm: r.em, eu: r.email === email }));
       res.json({ pessoas: lista.slice(0, 250), eu: lista.find((x) => x.eu) ?? null, total: lista.length, premiados: 10, camisetas: 200, abre: DATAS.fase2Inicio, fecha: DATAS.fase2Fim, encerrado: hoje(req) > DATAS.fase2Fim });
     }));
-    if (JORNADA_DADOS && CHAT_DADOS) rotasConectores(app, { userOf });
     if (CHAT_DADOS) rotasSugestoes(app);
     // Daily question limit: checked before each question goes to Genie (ambassadors are not limited).
     // The days reserved per person and not yet given back: a question reserved at 23:59 and given back after midnight

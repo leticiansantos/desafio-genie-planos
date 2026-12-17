@@ -15,8 +15,7 @@ import { fmtSeg, useSegundos } from '../lib/tempo';
 import { SeusCasos } from '../components/SeusCasos';
 import { ResultadosWorkshops } from '../components/ResultadosWorkshops';
 import { PedidoWorkshop } from '../components/PedidoWorkshop';
-import { ArquivoSharepoint, MinhasPlanilhas } from '../components/MinhasPlanilhas';
-import { BotaoConectar, useConectores } from '../components/Conectores';
+import { MinhasPlanilhas } from '../components/MinhasPlanilhas';
 import { useNavigate } from 'react-router';
 import { useMe } from '../lib/me';
 import { useIdioma } from '../i18n';
@@ -28,7 +27,7 @@ const NoSchema = z.object({ id: z.string(), rotulo: z.string(), tipo: z.enum(['p
 const GrafoSchema = z.object({ nos: z.array(NoSchema), arestas: z.array(z.object({ de: z.string(), para: z.string(), tipo: z.enum(['usa', 'cita', 'junto', 'fk', 'linhagem']), peso: z.number(), coluna: z.string().optional() })) });
 const PerguntaSchema = z.object({ conversationId: z.string(), responseId: z.string(), status: z.string() });
 const RespostaSchema = z.object({
-  status: z.string(), passos: z.array(z.string()).default([]), resposta: z.string().optional(), link: z.string().optional(), conector: z.boolean().default(false),
+  status: z.string(), passos: z.array(z.string()).default([]), resposta: z.string().optional(), link: z.string().optional(),
   consultas: z.array(z.object({ itemId: z.string(), embedId: z.string(), sql: z.string() })).default([]),
   fontes: z.array(FonteSchema).default([]), tabelas: z.array(z.string()).default([]),
 });
@@ -66,18 +65,12 @@ export interface AreaChat { schemas: string[]; temDados: boolean; perguntaGeral:
 
 function AvisoSemDados({ area }: { area: AreaChat }) {
   const { t } = useIdioma();
-  const { d, m365, carregar } = useConectores();
-  const navigate = useNavigate();
-  const spLigado = Boolean(d?.disponivel && m365?.conectado);
-  const usarSp = () => { void navigate('/dados?aba=sharepoint'); };
   return (
     <Alert className="border-border bg-muted/30"><AlertDescription className="space-y-2">
       <div className="font-medium text-foreground">{t(area.temDados ? 'dados.semDados.foraArea' : 'dados.semDados.titulo')}</div>
       <div>{t('dados.semDados.texto2')}</div>
       <div className="flex flex-wrap gap-2">
-        {spLigado || !m365 ? <Button size="sm" variant={spLigado ? 'default' : 'outline'} onClick={usarSp}>{t('dados.semDados.sharepoint')}</Button>
-          : <BotaoConectar url={m365.urlLogin} id="microsoft_365" nome="Microsoft 365" carregar={carregar} size="sm" rotulo={t('dados.semDados.conectarSp')} />}
-        <Button size="sm" variant={spLigado ? 'outline' : 'default'} asChild><a href="/dados?aba=planilha">{t('dados.semDados.planilha')}</a></Button>
+        <Button size="sm" asChild><a href="/dados?aba=planilha">{t('dados.semDados.planilha')}</a></Button>
         {area.perguntaGeral && <Button size="sm" variant="ghost" className="h-auto whitespace-normal text-left py-1" onClick={() => area.onPerguntar(area.perguntaGeral!)}>{t('dados.semDados.geral')}</Button>}
       </div>
     </AlertDescription></Alert>
@@ -126,7 +119,7 @@ function TurnoView({ turno, area, aviso = true }: { turno: Turno; area?: AreaCha
             {d.link && <a href={d.link} target="_blank" rel="noreferrer" className="ml-auto inline-flex items-center gap-1 font-normal underline">{t('dados.chat.abrirGenieOne')}<ExternalLink className="size-3" /></a>}
           </div>
           <GenieChatMessage message={ia} className={MD} />
-          {area && aviso && !d.conector && turno.estado === 'completed' && !d.tabelas.some((tb) => area.schemas.some((sc) => tb.toLowerCase().startsWith(sc.toLowerCase() + '.'))) && <AvisoSemDados area={area} />}
+          {area && aviso && turno.estado === 'completed' && !d.tabelas.some((tb) => area.schemas.some((sc) => tb.toLowerCase().startsWith(sc.toLowerCase() + '.'))) && <AvisoSemDados area={area} />}
           {d.consultas.map((c, i) => {
             const r = turno.resultados.get(c.itemId);
             if (r && r.total === 0) return null;
@@ -234,7 +227,7 @@ export function Chat({ texto, setTexto, caso, area = null, sugestoes = [], evita
   const refazer = (x: Turno) => { setTurnos((ts) => ts.filter((y) => y.id !== x.id)); void perguntar(x.pergunta); };
   const ultimo = turnos[turnos.length - 1];
   // The "no data in your area" notice shows once per conversation: on the first finished answer that used none of the person's tables.
-  const usouMeus = (x: Turno) => Boolean(x.dados?.conector) || Boolean(area && x.dados?.tabelas.some((tb) => area.schemas.some((sc) => tb.toLowerCase().startsWith(sc.toLowerCase() + '.'))));
+  const usouMeus = (x: Turno) => Boolean(area && x.dados?.tabelas.some((tb) => area.schemas.some((sc) => tb.toLowerCase().startsWith(sc.toLowerCase() + '.'))));
   const primeiroAviso = turnos.find((x) => x.estado === 'completed' && x.dados && !usouMeus(x))?.id ?? null;
   const lista = turnos.map((x) => (
     <div key={x.id} className="space-y-2">
@@ -430,16 +423,15 @@ export function DadosPage() {
   // "Seus dados" journey: this page is "Meus dados" (spreadsheet and workshop cases); the chat lives on the home page.
   const jornada = me?.jornada === 'dados';
   const navigate = useNavigate();
-  const abas = jornada ? ['casos', 'planilha', 'sharepoint'] : (me?.dadosAbas ?? ['casos', 'chat', 'ontologia', 'mapa']);
+  const abas = jornada ? ['casos', 'planilha'] : (me?.dadosAbas ?? ['casos', 'chat', 'ontologia', 'mapa']);
   const casosAtivo = Boolean(me?.casos) && abas.includes('casos');
   const tem = (a: string) => abas.includes(a);
   const padrao = casosAtivo ? 'casos' : jornada ? 'planilha' : 'chat';
-  const [abaPedida, setAba] = useState<string | null>(() => (window.location.hash === '#sharepoint' ? 'sharepoint' : new URLSearchParams(window.location.search).get('aba')));
+  const [abaPedida, setAba] = useState<string | null>(() => new URLSearchParams(window.location.search).get('aba'));
   // The first render may come before the profile (me): the tab is checked against the visible ones on every render,
   // so an install without workshop cases never opens on a hidden tab.
   const aba = abaPedida && tem(abaPedida) && (abaPedida !== 'casos' || casosAtivo) ? abaPedida : padrao;
   const perguntarNoInicio = (q: string, caso?: string) => { void navigate(`/?pergunta=${encodeURIComponent(q)}${caso ? `&caso=${encodeURIComponent(caso)}` : ''}`); };
-  const con = useConectores();
   const [texto, setTexto] = useState('');
   // The case a question came from (asked from a case card): stored with the answer for the survey report.
   const [caso, setCaso] = useState<string | null>(null);
@@ -451,14 +443,12 @@ export function DadosPage() {
         <TabsList className="h-auto max-w-full flex-wrap justify-start">
           {jornada && casosAtivo && <TabsTrigger value="casos">{t('jornada.vitrine.eyebrow')}</TabsTrigger>}
           {tem('planilha') && <TabsTrigger value="planilha">{t('dados.abas.planilha')}</TabsTrigger>}
-          {tem('sharepoint') && <TabsTrigger value="sharepoint" className="gap-1.5">{t('dados.abas.sharepoint')}{con.m365?.conectado && <span aria-hidden className="size-1.5 rounded-full bg-[var(--ok)]" />}</TabsTrigger>}
           {!jornada && casosAtivo && <TabsTrigger value="casos">{t('dados.abas.casos')}</TabsTrigger>}
           {tem('chat') && <TabsTrigger value="chat">{t('dados.abas.chat')}</TabsTrigger>}
           {tem('ontologia') && <TabsTrigger value="ontologia">{t('dados.abas.ontologia')}</TabsTrigger>}
           {tem('mapa') && <TabsTrigger value="mapa">{t('dados.abas.mapa')}</TabsTrigger>}
         </TabsList>
         {tem('planilha') && <TabsContent value="planilha" className="pt-4"><MinhasPlanilhas onPerguntar={perguntarNoInicio} /></TabsContent>}
-        {tem('sharepoint') && <TabsContent value="sharepoint" className="pt-4"><ArquivoSharepoint onPerguntar={perguntarNoInicio} /></TabsContent>}
         {casosAtivo && jornada && <TabsContent value="casos" className="pt-4"><ResultadosWorkshops ativa={aba === 'casos'} onPerguntar={(q, c) => perguntarNoInicio(q, c)} /></TabsContent>}
         {casosAtivo && !jornada && <TabsContent value="casos" className="pt-4"><SeusCasos ativa={aba === 'casos'} onPerguntar={(q, c) => { if (jornada) { perguntarNoInicio(q); return; } setTexto(q); setCaso(c); setAba('chat'); }} /></TabsContent>}
         {tem('chat') && <TabsContent value="chat" forceMount className="data-[state=inactive]:hidden pt-4"><Chat texto={texto} setTexto={setTexto} caso={caso} /></TabsContent>}

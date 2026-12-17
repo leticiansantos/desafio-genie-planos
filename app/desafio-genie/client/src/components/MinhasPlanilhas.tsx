@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
-import { Alert, AlertDescription, Button, Card, CardContent, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Input, Skeleton } from '@databricks/appkit-ui/react';
-import { CheckCircle2, ExternalLink, FileSpreadsheet, Folder, MessageSquareText, Plug, Trash2, Upload } from 'lucide-react';
+import { Alert, AlertDescription, Button, Card, CardContent, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Skeleton } from '@databricks/appkit-ui/react';
+import { CheckCircle2, FileSpreadsheet, MessageSquareText, Trash2, Upload } from 'lucide-react';
 import { getJson } from '../api';
-import { BotaoConectar, GuiaConectores, useConectores } from './Conectores';
 import { idiomaAtual, localeAtual, useIdioma } from '../i18n';
 
 const LIMITE = 20 * 1024 * 1024;
@@ -125,99 +124,5 @@ export function MinhasPlanilhas({ onPerguntar }: { onPerguntar: (q: string) => v
       </Dialog>
       </div>
     </div>
-  );
-}
-
-const ItemSchema = z.object({ nome: z.string(), pasta: z.boolean(), url: z.string(), local: z.string(), alterado: z.string().nullable(), driveId: z.string(), itemId: z.string(), tamanho: z.number().nullable().default(null) });
-const LIMITE_LEITURA = 10 * 1024 * 1024;
-const mb = (n: number) => `${(n / 1024 / 1024).toLocaleString(localeAtual(), { maximumFractionDigits: n < 10 * 1024 * 1024 ? 1 : 0 })} MB`;
-const BuscaSchema = z.object({ itens: z.array(ItemSchema), conectado: z.boolean().optional() });
-type ItemSp = z.infer<typeof ItemSchema>;
-
-/**
- * "Usar um arquivo do SharePoint": search files and folders by name with the person's login, open folders, pick one file and
- * Genie One reads exactly that file in place (its permissions). Typing a name without picking still works as a fallback.
- */
-export function ArquivoSharepoint({ onPerguntar }: { onPerguntar: (q: string) => void }) {
-  const { t } = useIdioma();
-  const { d, m365, carregar, verificar, verificando, resultado } = useConectores();
-  const [q, setQ] = useState('');
-  const [pasta, setPasta] = useState<ItemSp | null>(null);
-  const [itens, setItens] = useState<ItemSp[] | null>(null);
-  const [estado, setEstado] = useState<'livre' | 'buscando' | 'erro'>('livre');
-  const [escolhido, setEscolhido] = useState<ItemSp | null>(null);
-  const [tentativa, setTentativa] = useState(0);
-  const conectado = Boolean(d?.disponivel && m365?.conectado);
-  useEffect(() => {
-    if (!conectado || escolhido) return;
-    const termo = q.trim();
-    let vivo = true;
-    const id = setTimeout(() => {
-      setEstado('buscando');
-      // Empty box (or 1-2 letters): the top of the OneDrive, so the list is never blank.
-      const url = pasta ? `/api/sharepoint/buscar?pasta=${encodeURIComponent(`${pasta.driveId}:${pasta.itemId}`)}`
-        : termo.length >= 3 ? `/api/sharepoint/buscar?q=${encodeURIComponent(termo)}` : '/api/sharepoint/buscar?inicio=1';
-      getJson(url, BuscaSchema).then((x) => { if (vivo) { setItens(x.itens); setEstado('livre'); } }).catch(() => { if (vivo) { setItens(null); setEstado('erro'); } });
-    }, pasta || termo.length < 3 ? 0 : 400);
-    return () => { vivo = false; clearTimeout(id); };
-    // Below 3 letters only the start listing matters: the request changes when the 3rd letter arrives.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.trim().length >= 3 ? q : '', pasta, conectado, escolhido, tentativa]);
-  const inicio = !pasta && q.trim().length < 3;
-  const data = (x: string | null) => (x ? new Date(x).toLocaleDateString(localeAtual()) : '');
-  const analisar = () => onPerguntar(escolhido
-    ? t('dados.planilha.spPerguntaArquivo', { arquivo: escolhido.nome, url: escolhido.url })
-    : t('dados.planilha.spPergunta', { arquivo: q.trim() }));
-  return (
-    <Card id="sharepoint" className="py-0 gap-0 scroll-mt-20"><CardContent className="px-5 py-5 space-y-3 text-sm">
-      <div className="flex items-center gap-2 font-medium"><Plug className="size-4 text-[var(--brand)]" />{t('dados.planilha.spTitulo')}</div>
-      <p className="text-muted-foreground leading-snug">{t('dados.planilha.spTexto')}</p>
-      {!d ? <Skeleton className="h-10 w-full" /> : !d.disponivel || !m365 ? (
-        <GuiaConectores urlGenieOne={d.urlGerenciar || null} verificar={verificar} verificando={verificando} resultado={resultado} />
-      ) : !m365.conectado ? (
-        <BotaoConectar url={m365.urlLogin} id="microsoft_365" nome="Microsoft 365" carregar={carregar} rotulo={t('dados.planilha.spConectar')} />
-      ) : escolhido ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-md border bg-muted/30 px-3 py-2.5">
-          <FileSpreadsheet className="size-5 shrink-0 text-[var(--brand)]" />
-          <div className="min-w-0 flex-1"><div className="font-medium [overflow-wrap:anywhere]">{escolhido.nome}</div>
-            <div className="text-xs text-muted-foreground">{[escolhido.local, data(escolhido.alterado)].filter(Boolean).join(' · ')}</div></div>
-          <button type="button" className="text-xs text-muted-foreground underline" onClick={() => setEscolhido(null)}>{t('dados.planilha.spTrocar')}</button>
-          <Button className="gap-1.5" onClick={analisar}><MessageSquareText className="size-4" />{t('dados.planilha.spAnalisar')}</Button>
-        </div>
-      ) : (
-        <div className="space-y-2">
-          <label htmlFor="sp-busca" className="text-xs font-medium text-muted-foreground">{t('dados.planilha.spQual')}</label>
-          <div className="flex flex-wrap items-center gap-2">
-            <Input id="sp-busca" className="min-w-64 flex-1" value={q} maxLength={120} autoComplete="off" onChange={(e) => { setQ(e.target.value); setPasta(null); }} placeholder={t('dados.planilha.spBuscar')} />
-            <Button variant="outline" disabled={q.trim().length < 3} onClick={analisar}>{t('dados.planilha.spAnalisar')}</Button>
-          </div>
-          {inicio && <p className="text-xs text-muted-foreground">{t('dados.planilha.spDica')}</p>}
-          {inicio && itens && itens.length > 0 && <div className="eyebrow pt-1 text-muted-foreground">{t('dados.planilha.spInicio')}</div>}
-          {pasta && <div className="flex items-center gap-2 text-xs"><span className="text-muted-foreground">{t('dados.planilha.spNaPasta')}</span><span className="font-medium">{pasta.nome}</span>
-            <button type="button" className="text-muted-foreground underline" onClick={() => setPasta(null)}>{t('dados.planilha.spVoltar')}</button></div>}
-          {estado === 'buscando' && <div className="space-y-1.5" aria-busy><Skeleton className="h-9 w-full" /><Skeleton className="h-9 w-full" /><Skeleton className="h-9 w-full" /></div>}
-          {estado === 'erro' && <p role="alert" className="text-xs text-muted-foreground">{t('dados.planilha.spErro')} <button type="button" className="underline" onClick={() => setTentativa((n) => n + 1)}>{t('jornada.erros.tentar')}</button></p>}
-          {estado === 'livre' && itens && itens.length === 0 && <p className="text-xs text-muted-foreground">{pasta || inicio ? t('dados.planilha.spPastaVazia') : t('dados.planilha.spNada', { q: q.trim() })}</p>}
-          {estado === 'livre' && itens && itens.length > 0 && (
-            <ul className="max-h-72 divide-y overflow-auto rounded-md border" aria-label={t('dados.planilha.spResultados')}>{itens.map((x) => (
-              <li key={`${x.driveId}:${x.itemId}`}>
-                <button type="button" disabled={!x.pasta && (x.tamanho ?? 0) > LIMITE_LEITURA} onClick={() => (x.pasta ? setPasta(x) : setEscolhido(x))} className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-[var(--brand-soft)]/40 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent">
-                  {x.pasta ? <Folder className="size-4 shrink-0 text-muted-foreground" /> : <FileSpreadsheet className="size-4 shrink-0 text-[var(--brand)]" />}
-                  <span className="min-w-0 flex-1"><span className="block truncate text-[13px]" title={x.nome}>{x.nome}</span>
-                    <span className="block truncate text-[11px] text-muted-foreground">{[x.local, data(x.alterado), x.tamanho ? mb(x.tamanho) : ''].filter(Boolean).join(' · ')}</span></span>
-                  {!x.pasta && (x.tamanho ?? 0) > LIMITE_LEITURA
-                    ? <span className="shrink-0 rounded-full border px-2 py-0.5 text-[11px] text-muted-foreground">{t('dados.planilha.spGrande')}</span>
-                    : <span className="shrink-0 text-xs text-[var(--brand)]">{x.pasta ? t('dados.planilha.spAbrir') : t('dados.planilha.spEscolher')}</span>}
-                </button>
-              </li>
-            ))}</ul>
-          )}
-        </div>
-      )}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">{t('dados.planilha.spNota')}</p>
-        {d?.urlGerenciar && <a href={d.urlGerenciar} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-[var(--brand)] hover:underline">{t('jornada.painel.abrir')}<ExternalLink className="size-3" /></a>}
-      </div>
-    </CardContent></Card>
   );
 }

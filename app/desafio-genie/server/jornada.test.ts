@@ -40,9 +40,6 @@ describe('fases, checklist e área', () => {
     expect(checklist([g1, ag], [], false).dados).toBe(false);
     expect(checklist([g1, ag], [], true, false).concluida).toBe(false);
     expect(checklist([g1, ag], [], true, true)).toMatchObject({ concluida: true, feitos: 4 });
-    // own data through a connector (SharePoint) also counts as step 3
-    expect(checklist([{ ...g1, conector: true }, ag], []).dados).toBe(true);
-    expect(checklist([g1, { ...ag, conector: true }], []).dados).toBe(false);
   });
   it('sends areas without data, or written by the person, to the general catalog', () => {
     const a = { catalogo_geral: 'c.geral', schema_planilhas_padrao: null as string | null, perguntas_gerais: ['g1'], perguntas_agente: [] as string[], areas: [

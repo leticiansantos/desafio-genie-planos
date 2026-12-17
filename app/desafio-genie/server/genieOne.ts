@@ -30,10 +30,6 @@ export const CASOS: Catalogo | null = (() => {
   return r.data;
 })();
 
-/** The answer came from the person's own files through a connector (SharePoint/OneDrive or Google Drive links or tool steps). */
-export const usouArquivosDaPessoa = (resposta: string, passos: string[]) =>
-  /sharepoint\.com|onedrive|docs\.google\.com|drive\.google\.com/i.test(resposta) || passos.some((p) => /sharepoint|onedrive|microsoft 365|google drive/i.test(p));
-
 export const DADOS_DDL = (S: string) => [
   `CREATE TABLE IF NOT EXISTS ${S}.dados_resposta (response_id TEXT PRIMARY KEY, email TEXT NOT NULL, conversation_id TEXT NOT NULL,
      pergunta TEXT NOT NULL, tabelas TEXT[] NOT NULL DEFAULT '{}', fontes JSONB NOT NULL DEFAULT '[]'::jsonb, criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW())`,
@@ -50,8 +46,6 @@ export const DADOS_DDL = (S: string) => [
   // History of the last questions: the final answer and the chat it came from (genie_one, chat or agente).
   `ALTER TABLE ${S}.dados_resposta ADD COLUMN IF NOT EXISTS resposta TEXT`,
   `ALTER TABLE ${S}.dados_resposta ADD COLUMN IF NOT EXISTS modo TEXT`,
-  // The answer used a connector to the person's own files (Microsoft 365 / SharePoint, Google Drive): counts as "found my data".
-  `ALTER TABLE ${S}.dados_resposta ADD COLUMN IF NOT EXISTS usou_conector BOOLEAN NOT NULL DEFAULT FALSE`,
   `CREATE TABLE IF NOT EXISTS ${S}.interesse_workshop (id BIGSERIAL PRIMARY KEY, email TEXT NOT NULL, area TEXT NOT NULL, caso TEXT NOT NULL,
      dados TEXT NOT NULL DEFAULT '', periodo TEXT NOT NULL DEFAULT '', criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW())`,
   // Optional: hours per week the area spends on the problem today, and the goal (for the gain conversation).
@@ -208,12 +202,11 @@ export function rotasDados(app: Application, { q, S, userOf, idiomaDe, isEmbaixa
     const tabelas = [...new Set(consultas.flatMap((c) => tabelasDoSql(c.sql)))];
     const pergunta = typeof req.query.pergunta === 'string' ? req.query.pergunta.slice(0, 2000) : '';
     const caso = typeof req.query.caso === 'string' && /^[\w-]{1,80}$/.test(req.query.caso) ? req.query.caso : null;
-    const usouConector = status === 'completed' && usouArquivosDaPessoa(resposta, passos);
     if (status === 'completed' && pergunta) {
-      await q(`INSERT INTO ${S}.dados_resposta (response_id, email, conversation_id, pergunta, tabelas, fontes, caso_id, resposta, modo, usou_conector) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'genie_one', $9)
-        ON CONFLICT (response_id) DO NOTHING`, [resp, userOf(req), conv, pergunta, tabelas, JSON.stringify(fontes), caso, resposta.slice(0, 20000), usouConector]);
+      await q(`INSERT INTO ${S}.dados_resposta (response_id, email, conversation_id, pergunta, tabelas, fontes, caso_id, resposta, modo) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'genie_one')
+        ON CONFLICT (response_id) DO NOTHING`, [resp, userOf(req), conv, pergunta, tabelas, JSON.stringify(fontes), caso, resposta.slice(0, 20000)]);
     }
-    res.json({ status, passos, resposta, consultas, fontes, tabelas, conector: usouConector, link: txt(dados.deep_link) });
+    res.json({ status, passos, resposta, consultas, fontes, tabelas, link: txt(dados.deep_link) });
   }));
 
   app.get('/api/dados/resultado/:conv/:resp/:item', rota(async (req, res) => {

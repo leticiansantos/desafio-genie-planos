@@ -32,10 +32,8 @@ export function CabecalhoChat({ info, direita, abaixo }: { info: InfoAgente; dir
  * Layout of a Genie chat (Genie One or a Genie Agent): the conversation on the left and, on the right, what the agent is and the
  * example questions, always visible (even after the first question) and marked when already asked. On mobile the column goes below.
  */
-export function PainelGenie({ sugestoes, feitas, onSugestao, ocupado, topo, historico, extra, grupo, children }: {
-  info?: InfoAgente; sugestoes: string[]; feitas: Set<string>; onSugestao: (q: string) => void; ocupado: boolean; topo?: ReactNode; historico?: ReactNode; extra?: ReactNode;
-  /** A second group of examples in the same card (e.g. "From your SharePoint"). */
-  grupo?: { titulo: string; perguntas: string[]; cta?: ReactNode } | null; children: ReactNode;
+export function PainelGenie({ sugestoes, feitas, onSugestao, ocupado, topo, historico, children }: {
+  info?: InfoAgente; sugestoes: string[]; feitas: Set<string>; onSugestao: (q: string) => void; ocupado: boolean; topo?: ReactNode; historico?: ReactNode; children: ReactNode;
 }) {
   const { t } = useIdioma();
   const botao = (q: string) => {
@@ -56,15 +54,12 @@ export function PainelGenie({ sugestoes, feitas, onSugestao, ocupado, topo, hist
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div className="min-w-0 space-y-3">{children}</div>
       <aside className="space-y-3 lg:sticky lg:top-20 lg:self-start">
-        {(sugestoes.length > 0 || Boolean(grupo)) && (
+        {sugestoes.length > 0 && (
           <Card className="py-0 gap-0 shadow-none"><CardContent className="px-4 py-4 space-y-2">
-            {sugestoes.length > 0 && <><div className="eyebrow text-muted-foreground">{t('jornada.painel.experimente')}</div>
-            <ul className="space-y-1.5">{sugestoes.map(botao)}</ul></>}
-            {grupo && <><div className={`eyebrow text-muted-foreground ${sugestoes.length ? 'pt-2' : ''}`}>{grupo.titulo}</div>
-            {grupo.perguntas.length > 0 && <ul className="space-y-1.5">{grupo.perguntas.map(botao)}</ul>}{grupo.cta}</>}
+            <div className="eyebrow text-muted-foreground">{t('jornada.painel.experimente')}</div>
+            <ul className="space-y-1.5">{sugestoes.map(botao)}</ul>
           </CardContent></Card>
         )}
-        {extra}
         {historico}
       </aside>
     </div>

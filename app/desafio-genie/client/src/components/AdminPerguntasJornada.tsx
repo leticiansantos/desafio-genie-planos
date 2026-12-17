@@ -7,7 +7,7 @@ import { t as tr } from '../i18n';
 
 const Schema = z.object({ perguntas: z.array(z.object({ quando: z.string(), email: z.string(), nome: z.string(), area: z.string(), onde: z.string(), usou: z.string(), pergunta: z.string() })) });
 const ONDE = (agente: string): Record<string, string> => ({ genie_one: 'Genie One', chat: `${agente} · Chat`, agente: `${agente} · Agente` });
-const USOU: Record<string, string> = { dados: 'dados da área', planilha: 'planilha', sharepoint: 'SharePoint ou Drive', outros: 'sem tabela' };
+const USOU: Record<string, string> = { dados: 'dados da área', planilha: 'planilha', outros: 'sem tabela' };
 
 /** Ambassadors, Perguntas tab of the "Seus dados" journey: what each area asks, where, and what the answer used (last 500). */
 export function AdminPerguntasJornada() {
