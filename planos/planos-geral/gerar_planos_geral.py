@@ -109,6 +109,6 @@ tabela("glossario_areas", "Áreas do Desafio Genie ArcelorMittal Planos (setor a
        "As áreas ainda não fizeram workshop com a Databricks: os dados de cada área entram depois dos workshops.",
        [("area", "STRING", "Área"), ("o_que_faz", "STRING", "Resumo da área"), ("exemplos_de_perguntas", "STRING", "Perguntas que a área poderá fazer ao Genie com os próprios dados"),
         ("dados_no_lake", "STRING", "Onde estão os dados da área")],
-       [(a, o, e, "Ainda sem dados da área no lake: use o ArcelorMittal em números, a sua planilha ou o SharePoint, e peça o workshop da sua área no app.") for a, o, e in GLOSSARIO])
+       [(a, o, e, "Ainda sem dados da área no lake: use o ArcelorMittal em números ou a sua planilha, e peça o workshop da sua área no app.") for a, o, e in GLOSSARIO])
 
 print(";\n".join(out) + ";")

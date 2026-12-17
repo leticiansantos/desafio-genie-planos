@@ -9,7 +9,6 @@ Roteiro para instalar o **Desafio Genie ArcelorMittal** (`desafio-genie-planos`)
 | Admin do workspace Databricks | Criar o app, o Lakebase, o warehouse, os endpoints de modelo (GPT-OSS 120B, Llama 4 Maverick), o Whisper `planos-stt` e dar os acessos. Não há ADI nesta instalação |
 | Dono do catálogo `arcelor_planos_desafio_genie` (ou admin do metastore) | Criar `planos_geral`, os schemas de planilhas e de dados e os GRANTs (docs/02) |
 | Admin da conta Databricks | Revogar o acesso direto às tabelas de sistema (docs/04) |
-| Admin do Entra ID (Cloud Application Administrator) | Consentimento do conector Microsoft 365 (docs/03) |
 | TI de colaboração | Destino do canal do Teams para o alerta (docs/05) |
 
 ## 1. Pré-requisitos na máquina de quem instala
@@ -42,11 +41,7 @@ python3 -I scripts/criar_agente_planos.py planos <warehouse_id> arcelor_planos_d
 
 Guarde o `space_id` impresso e cole em `GENIE_GERAL_SPACE_ID` no `install/planos.env`. A definição do agente está em `planos/agente-planos-em-numeros.json`. ☐ Abra o agente no Genie e faça uma das perguntas de exemplo.
 
-## 5. Conectores MCP e SharePoint (docs/03)
-
-O admin do Entra ID faz o consentimento organizacional em `system.ai.microsoft_365`. ☐ Um usuário de teste conecta e encontra um arquivo do SharePoint.
-
-## 6. Configurar e instalar o app
+## 5. Configurar e instalar o app
 
 ```bash
 cp install/planos.env.exemplo install/planos.env     # preencha os <...> (warehouse, grupo, embaixadores, space_id, destino Teams)
@@ -78,7 +73,6 @@ Se algum passo pedir um admin (por exemplo "Peça ao admin do metastore para rod
 - ☐ Genie One responde a uma pergunta da área com o login da pessoa (e as sugestões aparecem abaixo da resposta).
 - ☐ ArcelorMittal em números responde nos modos Chat e Agente, com a fonte em cada resposta (dados do grupo e do Brasil).
 - ☐ Meus dados → Minhas planilhas: subir uma planilha, ver as tabelas, perguntar e excluir.
-- ☐ Meus dados → SharePoint: aparece o OneDrive, a busca acha um arquivo e "Analisar com o Genie One" funciona.
 - ☐ Genie Pitch com o **modo teste** (Calendário → Modo teste + "Preencher para abrir o pitch hoje" → Salvar): gravar um pitch, ver a transcrição, a nota e o resumo em Embaixadores → Pitch. Depois "Voltar às datas da instalação". Confira também se a transcrição (Whisper `planos-stt`) responde em tempo razoável; o primeiro pitch depois de um tempo parado pode demorar mais.
 - ☐ Genie Pitch: a banca aparece como "a banca do Genie", com o ícone padrão (sem foto e sem nome de pessoa), o aviso fixo sob o palco (a nota é da banca de IA) e a abertura padrão.
 - ☐ Embaixadores → Uso do Genie mostra o uso do mês (pode levar algumas horas para as tabelas de sistema atualizarem).

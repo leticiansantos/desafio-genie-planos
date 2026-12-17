@@ -7,7 +7,6 @@ Cada funcionalidade do app, o componente Databricks por trás, quem executa (o *
 | Chat do Genie One (passo 1) | Genie One via **AI Gateway** (MCP) | `system.ai.genie_one_mcp`, rota `/ai-gateway/mcp-services/system.ai.genie_one_mcp` | Pessoa | `ai-gateway` | Uso do MCP no Unity Gateway; SELECT nos dados da área | O chat mostra "O Genie One recusou o acesso" |
 | Perguntas sugeridas abaixo da resposta (Genie One e modo Agente) | **AI Gateway** com modelo hospedado | `system.ai.llama-4-maverick`, rota `/ai-gateway/mlflow/v1/chat/completions` (variável `MODELO_SUGESTOES`) | Pessoa | `ai-gateway` | Uso do modelo liberado ao grupo na tela do Unity Gateway | As sugestões simplesmente não aparecem (o chat segue) |
 | ArcelorMittal em números, modos Chat e Agente (passo 2) | **Genie** (space) e **Genie Agents** | Space `GENIE_GERAL_SPACE_ID`; agente por `/api/2.0/genie/agents/{id}/responses` (SSE) | Pessoa | `genie` | CAN_RUN no space; SELECT em `arcelor_planos_desafio_genie.planos_geral`; modo Agente habilitado no workspace | O modo Agente mostra "não disponível"; o Chat continua |
-| Conectores e SharePoint (passo 3) | **Unity Gateway / MCP** gerenciado | `system.ai.microsoft_365` (e opcionais `google_drive`, `gmail`, `google_calendar`, `slack`) | Pessoa | `ai-gateway` | Consentimento do Entra ID (docs/03); uso do MCP | O cartão mostra o guia para conectar pelo Genie One |
 | Minhas planilhas (passo 3) | **SQL Warehouse** + **Unity Catalog Volumes** | `read_files`, `CREATE TABLE`, volume `u_<pessoa>` em `planilhas_<área>`; Files API | Pessoa | `sql`, `files` | CAN_USE no warehouse; CREATE TABLE e CREATE VOLUME no schema (docs/02) | "Você ainda não tem permissão para guardar planilhas…" |
 | Banca do Genie Pitch (nota) e resumo do pitch | **Model Serving** (modelo hospedado pela Databricks) | `MODEL_DEFAULT` = `databricks-gpt-oss-120b` | Service principal | (recurso do app) | CAN_QUERY no endpoint | O pitch não é avaliado ("A banca não conseguiu avaliar agora") |
 | Descrição das telas do pitch | Model Serving (lê imagens) | `MODEL_FAST` = `databricks-llama-4-maverick` | Service principal | (recurso do app) | CAN_QUERY no endpoint | A banca avalia sem a descrição das telas |
@@ -22,7 +21,7 @@ Cada funcionalidade do app, o componente Databricks por trás, quem executa (o *
 | O app em si | **Databricks Apps** (AppKit) | `APP_NAME=desafio-genie-planos` | Pessoa (OBO) e service principal | `genie`, `ai-gateway`, `sql`, `files` | CAN_USE no app para o grupo | Sem acesso ao app |
 
 Observações:
-- **AI Gateway / Unity Gateway** é a porta única para o Genie One, os conectores e o modelo das sugestões: tudo passa com o login da pessoa e aparece na governança do gateway (quem chamou, quando, custo).
+- **AI Gateway / Unity Gateway** é a porta única para o Genie One e o modelo das sugestões: tudo passa com o login da pessoa e aparece na governança do gateway (quem chamou, quando, custo).
 - O Genie (Genie One e Genie Agents) não tem custo de IA até 31/01/2027. As consultas que ele faz usam o SQL Warehouse, que é cobrado.
 - **Sem ADI:** a ArcelorMittal Planos, na nuvem Azure, não usa ADI nesta instalação: não há Claude nem Gemini. Todos os modelos são hospedados pela Databricks ou são o Whisper do próprio workspace.
 
@@ -75,11 +74,10 @@ Por que não uma banca "Banca de IA" com bloco próprio: o nome do bloco entra n
 3. ☐ Endpoints de Model Serving para `MODEL_DEFAULT`, `MODEL_FAST` e `MODEL_STT` (e `MODEL_TTS` só se quiser voz de Model Serving).
 4. ☐ Uso de `system.ai.genie_one_mcp` e `system.ai.llama-4-maverick` liberado ao grupo de participantes no Unity Gateway.
 5. ☐ Genie One e Genie Agents (modo Agente) habilitados no workspace.
-6. ☐ Consentimento do Microsoft 365 (docs/03), se os conectores forem usados.
-7. ☐ SQL Warehouse serverless com CAN_USE para o grupo.
-8. ☐ Lakebase disponível na região do workspace (Azure).
-9. ☐ Databricks Apps habilitado; OAuth de usuário (escopos) permitido pela política da conta.
-10. ☐ Destino de notificação do Teams (Configurações → Destinos de notificação → Microsoft Teams) com o webhook do canal do programa.
+6. ☐ SQL Warehouse serverless com CAN_USE para o grupo.
+7. ☐ Lakebase disponível na região do workspace (Azure).
+8. ☐ Databricks Apps habilitado; OAuth de usuário (escopos) permitido pela política da conta.
+9. ☐ Destino de notificação do Teams (Configurações → Destinos de notificação → Microsoft Teams) com o webhook do canal do programa.
 11. ☐ Admin da conta disponível para o REVOKE das tabelas de sistema (docs/02).
 
 ## Custos

@@ -1,5 +1,5 @@
 {
- "_sobre": "Áreas do Desafio Genie ArcelorMittal Planos (áreas do setor aços planos). Nenhuma área tem dados no lake ainda (sem workshop com a Databricks): todas usam o ArcelorMittal em números, a planilha e o SharePoint. Nomes dos schemas são PROPOSTA a confirmar com a ArcelorMittal Planos.",
+ "_sobre": "Áreas do Desafio Genie ArcelorMittal Planos (áreas do setor aços planos). Nenhuma área tem dados no lake ainda (sem workshop com a Databricks): todas usam o ArcelorMittal em números e a planilha. Nomes dos schemas são PROPOSTA a confirmar com a ArcelorMittal Planos.",
  "marca": {
   "empresa": "ArcelorMittal Planos",
   "agente": {

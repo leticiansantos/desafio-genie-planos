@@ -29,7 +29,7 @@ out.append("-- Dados das áreas (quando houver, depois dos workshops): troque o 
 for x in a["areas"]:
     for s in x.get("schemas_dados") or []:
         out.append(f"GRANT USE SCHEMA, SELECT ON SCHEMA {cita(s)} TO `<grupo da área {x['nome']}>`;")
-out.append("-- Modelos, Genie One e conectores: dê a permissão de uso ao grupo pela tela do Unity Gateway (docs/04-componentes-databricks.md):")
-for m in ["system.ai.genie_one_mcp (MCP)", "system.ai.llama-4-maverick (modelo das sugestões, hospedado pela Databricks)", "system.ai.microsoft_365 (MCP do SharePoint)"]:
+out.append("-- Modelos e Genie One: dê a permissão de uso ao grupo pela tela do Unity Gateway (docs/04-componentes-databricks.md):")
+for m in ["system.ai.genie_one_mcp (MCP)", "system.ai.llama-4-maverick (modelo das sugestões, hospedado pela Databricks)"]:
     out.append(f"--   {m} -> {grupo}")
 print("\n".join(out))

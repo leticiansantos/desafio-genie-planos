@@ -13,7 +13,7 @@ Auditoria do ramo de cliente da versão base, na jornada "dados", feita pelos ag
 | E4 ✔ | Lógica | Pitch: trechos de áudio que falham são ignorados (a nota sai sem eles), o microfone fica aberto se a rede cair e a tela pode ficar presa em "avaliando" | `client/src/pages/Pitch.tsx:228-237`, `:175`, `:190` | Checar `r.ok`, avisar quando faltar trecho, fechar o microfone quando houver erro e colocar tempo limite | P |
 | E5 ✔ | Performance | Qualquer ação de qualquer pessoa apaga o cache do ranking, que então é recalculado lendo 6 tabelas inteiras. O ranking do pitch não tem cache | `server/missoes.ts:575`, `:215-268`, `:1011` | Deixar o cache expirar sozinho (20 s) e criar o índice `pitch_ranking_ix` | M |
 | U1 ✔ | UX | A FAQ diz "até 5" tabelas por planilha, mas o app aceita 10 | `i18n/textos/jornada.ts` (`faq3r`) | "Cada tabela da planilha vira uma tabela no Databricks (até 10 por arquivo)" | P |
-| U2 ✔ | UX | Com pop-up bloqueado, o "Conectar" não faz nada ou fica dizendo "na janela que abriu" | `components/Conectores.tsx:41-43`, `MinhasPlanilhas.tsx:177` | Se a janela não abrir, mostrar "O navegador bloqueou a janela de login. Permita pop-ups deste site e clique em Conectar de novo." | P |
+| U2 ✔ | UX | Com pop-up bloqueado, a janela de login de um serviço não abria e o app não avisava (recurso removido depois) | (removido) | Se a janela não abrir, mostrar "O navegador bloqueou a janela de login. Permita pop-ups deste site e clique em Conectar de novo." | P |
 | U3 | UX/Jurídico | Consentimento do pitch contraditório (diz que a tela não é gravada, mas guarda a descrição) e uso do resumo sem caixa de aceite | `i18n/textos/pitch.ts` (`passo3a/b`), `InscricaoPitch.tsx:93` | Texto coerente e uma caixa obrigatória na inscrição (validar com o jurídico da versão base) | P |
 | U4 | UX/Jurídico | A promessa de que "ninguém" vê a planilha esconde a exceção dos administradores entre parênteses | `jornada.ts` (`faq2r`), `dados.ts` (`planilha.texto`) | "Só você vê a sua planilha. Quem administra o workspace tem acesso técnico, como em qualquer dado corporativo." | P |
 | U5 | UX | O quadro de prêmios provavelmente fica apertado no celular | `pages/InicioJornada.tsx:157-185` | Ocupar as 2 colunas no celular (`col-span-2 md:col-span-1`), confirmado com um print em 390 px | P |
@@ -51,7 +51,7 @@ Auditoria do ramo de cliente da versão base, na jornada "dados", feita pelos ag
   - `videos_ocultos` alterado sem atomicidade;
   - mês em UTC em `genieOne.ts:189`;
   - `NULLIF` em `usoGenie.ts:221`;
-  - caches por e-mail sem limite (conectores e sessão MCP);
+  - caches por e-mail sem limite (sessão MCP);
   - `CustoPergunta` busca dados depois de sair da tela;
   - `vivo.current` com StrictMode em `Dados.tsx:170`;
   - contador de "resumos feitos" impreciso;
@@ -90,7 +90,7 @@ CREATE INDEX IF NOT EXISTS publicacao_email_status_ix ON <schema>.publicacao (em
 - Celular (prints de 06/12): quadro de prêmios em 2 colunas, cabeçalho do chat sem quebrar o nome, botões de modo curtos, abas de Meus dados quebram linha, tabelas da resposta com rolagem lateral, faixa de prêmios do Ranking, chips e "Conectar" maiores
 
 ## Aplicado em 06/12/2026 (lote 2, publicado, sem commit)
-- E5 ranking do pitch com cache de 15 s (limpo ao avaliar ou anular), escritas frequentes (chat, agente, sugestões, conectores, trechos) não limpam mais o cache geral; índices pitch_ranking_ix, planilha_email_ix, publicacao_email_status_ix
+- E5 ranking do pitch com cache de 15 s (limpo ao avaliar ou anular), escritas frequentes (chat, agente, sugestões, trechos) não limpam mais o cache geral; índices pitch_ranking_ix, planilha_email_ix, publicacao_email_status_ix
 - E7 erros do Genie One com mensagem amigável (detalhe só no log) · E11 totais do mês sobre todas as perguntas · E13 consulta ao Genie One espaçada (2,5 s, 4 s, 7 s) e 2 falhas toleradas
 - E14 calendário antigo grava com a data real · E15 pitch preso em "avaliando" liberado após 5 min (coluna avaliando_em)
 - U6 jargão trocado (revogar, warehouse, ontologia, Consulta SQL, Pages, modelo de fala) · U7 espanhol · U8 datas e "35 casos" vindos das datas e da contagem · U9 faixas do ranking + selo "Você" · U12 "Falta: …" acima dos botões, dica de 3 letras no chat

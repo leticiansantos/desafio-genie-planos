@@ -216,10 +216,10 @@ if por_area:
 STT_GATEWAY = MODELOS["stt"] if STT_TIPO == "gateway" else ""
 modelos_ug = [m for m in ((ENV.get("MODELO_SUGESTOES") or "").strip(), STT_GATEWAY) if m.startswith("system.ai.")]
 if CHAT:
-    modelos_ug = ["system.ai.genie_one_mcp", "system.ai.microsoft_365"] + modelos_ug
+    modelos_ug = ["system.ai.genie_one_mcp"] + modelos_ug
 if modelos_ug:
     PENDENTE.append(f"Admin do workspace, na tela do Unity Gateway (docs/04): liberar ao grupo {UC_GRUPO} o uso (EXECUTE) de "
-                    + ", ".join(dict.fromkeys(modelos_ug)) + "; consentimento do Microsoft 365 no Entra ID (docs/03).")
+                    + ", ".join(dict.fromkeys(modelos_ug)) + ".")
 
 # COMMAND ----------
 

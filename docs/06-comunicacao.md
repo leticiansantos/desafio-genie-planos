@@ -13,7 +13,7 @@ Textos prontos para e-mail, post no Teams e lembretes. Cada texto vem em portugu
 > Começou o **Desafio Genie**, da ArcelorMittal com a Databricks. Até **24/12** você completa 4 passos no app, com o seu login:
 > 1. Faça uma pergunta ao **Genie One** sobre a sua área.
 > 2. Pergunte ao **ArcelorMittal em números**, o agente com os dados públicos da ArcelorMittal.
-> 3. **Encontre os seus dados**: os da sua área, uma planilha do seu dia a dia ou um arquivo do seu SharePoint.
+> 3. **Encontre os seus dados**: os da sua área ou uma planilha do seu dia a dia.
 > 4. **Inscreva-se no Genie Pitch**, de **05/01 a 27/01**: um pitch de até 5 minutos, com a tela do Genie One, avaliado por uma banca de IA.
 >
 > Os **200 primeiros do ranking** ganham a camiseta do Desafio. Os **10 primeiros** ganham também mochila, garrafa térmica e um curso de 4 horas da Databricks.
@@ -31,7 +31,7 @@ Textos prontos para e-mail, post no Teams e lembretes. Cada texto vem em portugu
 > The **Desafio Genie** has started, from ArcelorMittal with Databricks. Until **24 Dec** you complete 4 steps in the app, with your login:
 > 1. Ask **Genie One** a question about your area.
 > 2. Ask **ArcelorMittal in numbers**, the agent with ArcelorMittal's public data.
-> 3. **Find your data**: your area's data, a spreadsheet from your day to day, or a file from your SharePoint.
+> 3. **Find your data**: your area's data or a spreadsheet from your day to day.
 > 4. **Sign up for the Genie Pitch**, from **5 Jan to 27 Jan**: a pitch of up to 5 minutes, with the Genie One screen, scored by an AI panel.
 >
 > The **top 200 in the ranking** get the Desafio t-shirt. The **top 10** also get a backpack, a thermal bottle and a 4-hour Databricks course.
@@ -115,6 +115,6 @@ Use depois do lançamento, para as áreas que ainda não fizeram workshop com a 
 
 1. **Antes de abrir:** confira o Calendário, faça um pitch em modo teste e desligue o modo teste.
 2. **Toda semana:** Embaixadores → Desafio Seus dados. Veja as áreas com menos passos feitos e use "Avisar quem está atrasado".
-3. **Dúvidas frequentes:** o "?" no topo leva ao FAQ. Planilha privada: só a pessoa vê. SharePoint: precisa conectar o Microsoft 365 uma vez.
+3. **Dúvidas frequentes:** o "?" no topo leva ao FAQ. Planilha privada: só a pessoa vê.
 4. **Durante o pitch:** acompanhe Embaixadores → Pitch. Revise as 10 primeiras notas antes do resultado. Anule só com motivo claro (a pessoa vê o motivo).
 5. **Depois do resultado:** baixe "Inscrições no pitch e camisetas (CSV)" para os prêmios e "Resumo dos pitches (CSV)" para os próximos passos com cada pessoa. Baixe também "Interesse na próxima rodada de workshops" para o calendário de 2027.

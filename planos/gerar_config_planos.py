@@ -2,7 +2,7 @@
 areas-teste.json (teste interno, só quando o catálogo de teste é passado). Uso: python3 -I planos/gerar_config_planos.py [catálogo de teste]
 
 A ArcelorMittal Planos ainda não fez workshop com as áreas: não há casos (sem casos.json) nem dados de área no lake.
-Todas as áreas começam pelo "ArcelorMittal em números" (dados públicos), pela planilha e pelo SharePoint, e pedem o workshop
+Todas as áreas começam pelo "ArcelorMittal em números" (dados públicos) e pela planilha, e pedem o workshop
 da área no app ("Quero um workshop para a minha área"). O app oferece português e inglês; o espanhol fica só no arquivo.
 
 As áreas são as do setor aços planos (app/desafio-genie/config/setores/acos-planos/setor.json), com o "Outra" que o setor traz.
@@ -63,7 +63,7 @@ AGENTE = [
 
 
 def areas(catalogo, planilhas, teste=False):
-    return {"_sobre": "Áreas do Desafio Genie ArcelorMittal Planos (áreas do setor aços planos). Nenhuma área tem dados no lake ainda (sem workshop com a Databricks): todas usam o ArcelorMittal em números, a planilha e o SharePoint. Nomes dos schemas são PROPOSTA a confirmar com a ArcelorMittal Planos.",
+    return {"_sobre": "Áreas do Desafio Genie ArcelorMittal Planos (áreas do setor aços planos). Nenhuma área tem dados no lake ainda (sem workshop com a Databricks): todas usam o ArcelorMittal em números e a planilha. Nomes dos schemas são PROPOSTA a confirmar com a ArcelorMittal Planos.",
             "marca": MARCA, "catalogo_geral": f"{catalogo}.{'ws_planos_geral' if teste else 'planos_geral'}",
             "perguntas_gerais": GERAIS, "perguntas_agente": AGENTE, "schema_planilhas_padrao": planilhas(None),
             "areas": [{"nome": n, "workshop": None, "schemas_dados": [], "schema_planilhas": planilhas(n), "perguntas": []} for n in AREAS]}

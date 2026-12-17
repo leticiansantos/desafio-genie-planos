@@ -1,6 +1,6 @@
 # Desafio Genie ArcelorMittal Planos
 
-App Databricks (Databricks Apps + AppKit) do **Desafio Genie** da ArcelorMittal Planos: a jornada "Seus dados", em que cada colaborador encontra os próprios dados no Genie One, pergunta ao agente "ArcelorMittal em números", sobe uma planilha ou usa um arquivo do SharePoint e, no fim, grava um **Genie Pitch** avaliado por uma banca de IA, com a banca de IA padrão (sem persona) no treino.
+App Databricks (Databricks Apps + AppKit) do **Desafio Genie** da ArcelorMittal Planos: a jornada "Seus dados", em que cada colaborador encontra os próprios dados no Genie One, pergunta ao agente "ArcelorMittal em números", sobe uma planilha e, no fim, grava um **Genie Pitch** avaliado por uma banca de IA, com a banca de IA padrão (sem persona) no treino.
 
 Este repositório é só da ArcelorMittal Planos. O produto genérico (outras contas) fica em outro repositório e não recebe estas mudanças.
 
@@ -8,7 +8,7 @@ Este repositório é só da ArcelorMittal Planos. O produto genérico (outras co
 
 | Fase | Datas (padrão) | O que a pessoa faz |
 |---|---|---|
-| Fase 1 · Seus dados no Genie | até 24/12/2026 | 4 passos: pergunta ao Genie One, pergunta ao ArcelorMittal em números, encontra os próprios dados (área, planilha ou SharePoint) e se inscreve no pitch |
+| Fase 1 · Seus dados no Genie | até 24/12/2026 | 4 passos: pergunta ao Genie One, pergunta ao ArcelorMittal em números, encontra os próprios dados (área ou planilha) e se inscreve no pitch |
 | Intervalo | 25/12 a 04/01 | Treina o pitch (sem nota) |
 | Fase 2 · Genie Pitch | 05/01 a 27/01/2027 | Grava o pitch com a tela do Genie One; vale a maior nota |
 | Resultado e prêmios | 27/01, prêmios em até 15 dias | Top 200 do ranking: camiseta. Top 10: mochila, garrafa térmica e curso de 4 h, além da camiseta |
@@ -29,7 +29,7 @@ As datas mudam sem publicar o app de novo: Embaixadores → Calendário.
 | `lembretes/` | Alerta diário de prazos (Databricks SQL Alert para o Teams) |
 | `docs/` | Documentação da ArcelorMittal Planos (abaixo) |
 | `.claude/agents/` | Dois revisores automáticos: UX (`revisor-ux`) e engenharia (`auditor-databricks-app`) |
-| `tasks/` | Status da ArcelorMittal Planos, auditoria da versão base e relato do conector |
+| `tasks/` | Status da ArcelorMittal Planos e auditoria da versão base |
 | `databricks.yml`, `Instalar.py`, `Whisper.py` | Kit de instalação pelo workspace (job "Desafio Genie Planos · instalar" e o Whisper), sem nada na máquina de quem instala |
 | `install/planos-cliente.env` | Valores padrão da instalação pelo workspace (catálogo, grupo, Whisper `planos-stt`, modelos) |
 | `scripts/instalador_planos.py` | Funções puras do instalador do notebook (SQL de acessos, views do sistema, app.yaml, alerta) |
@@ -56,7 +56,6 @@ Os valores padrão são os de `install/planos-cliente.env`. A instalação pelo 
 |---|---|---|
 | 01 | [Instalação passo a passo](docs/01-instalacao.md) | Time de dados da ArcelorMittal e SA |
 | 02 | [Dados e acessos](docs/02-dados-e-acessos.md) | Time de dados (catálogo, schemas, GRANTs) |
-| 03 | [Conectores MCP e SharePoint](docs/03-conectores-mcp-e-sharepoint.md) | Admin do Microsoft 365 / Entra ID e admin Databricks |
 | 04 | [Componentes Databricks](docs/04-componentes-databricks.md) | Modelos hospedados e o Whisper (`planos-stt`), AI Gateway, Genie, Lakebase e a banca do pitch |
 | 05 | [Operação dos embaixadores](docs/05-operacao-embaixadores.md) | Embaixadores do programa |
 | 06 | [Kit de comunicação (pt e en)](docs/06-comunicacao.md) | Comunicação e embaixadores |

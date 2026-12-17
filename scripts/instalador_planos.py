@@ -103,7 +103,7 @@ def _data_valida(x):
 
 def escopos_app(chat_dados, jornada, stt_gateway):
     """User authorization scopes of the app (same as install.sh): Genie always; with CHAT_DADOS=1 the Unity Gateway, the
-    SQL (data map) and, in the "Seus dados" journey, the files (SharePoint and spreadsheets). Gateway transcription alone needs ai-gateway."""
+    SQL (data map) and, in the "Seus dados" journey, the spreadsheet files. Gateway transcription alone needs ai-gateway."""
     escopos = ["genie"]
     if chat_dados:
         escopos += ["ai-gateway", "sql"] + (["files"] if jornada == "dados" else [])

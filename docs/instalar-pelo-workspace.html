@@ -24,7 +24,6 @@
   .quem.admin { background: #FF3700; }
   .quem.meta { background: #7b3fa0; }
   .quem.dados { background: #0b6bcb; }
-  .quem.entra { background: #b8860b; }
   .alerta { border: 1px solid #f5c26b; background: #fff8e8; padding: 8px 10px; border-radius: 4px; margin: 8px 0; page-break-inside: avoid; }
   .ok { border: 1px solid #9fd4b8; background: #effaf4; padding: 8px 10px; border-radius: 4px; margin: 8px 0; page-break-inside: avoid; }
   .check { list-style: none; margin-left: 0; }
@@ -116,7 +115,6 @@ GRANT ALL PRIVILEGES ON CATALOG arcelor_planos_desafio_genie TO `&lt;grupo de ad
   <tr><td><span class="quem meta">Admin do metastore</span></td><td>Criar as 2 <b>views das tabelas de sistema</b> no schema <code>arcelor_planos_desafio_genie.desafio_genie_sistema</code> e dar SELECT ao app. O SQL completo vem na pendência; ele filtra só este workspace e só o necessário (perguntas ao Genie e uso do Genie). Sem isso, as abas "Uso do Genie" e "Perfis" ficam indisponíveis; o resto do app funciona.</td></tr>
   <tr><td><span class="quem dados">Time de dados</span></td><td>Dar aos grupos de cada área o acesso aos dados da área (<code>GRANT USE SCHEMA, SELECT ...</code>), para o Genie One encontrar os dados de cada pessoa. A lista vem na pendência.</td></tr>
   <tr><td><span class="quem admin">Admin do workspace</span></td><td>Se a pendência pedir: permissão do app para um grupo que não existe no workspace.</td></tr>
-  <tr><td><span class="quem entra">Admin do Microsoft 365</span></td><td>Opcional: liberar o conector do SharePoint no Genie One (guia à parte).</td></tr>
 </table>
 
 <h2>7. Conferir e atualizar</h2>

@@ -31,9 +31,8 @@ Observação: o modelo aprovado dizia "um resumo do que eu disser". Ficou "a tra
 | Dado | Onde | Quem vê |
 |---|---|---|
 | Cadastro (nome, área, camiseta e unidade da inscrição) | Lakebase do app | A pessoa e os embaixadores |
-| Perguntas ao Genie One e ao ArcelorMittal em números (texto da pergunta, tabelas usadas, se usou o SharePoint) | Lakebase do app | A pessoa (histórico) e os embaixadores (aba Perguntas) |
+| Perguntas ao Genie One e ao ArcelorMittal em números (texto da pergunta e tabelas usadas) | Lakebase do app | A pessoa (histórico) e os embaixadores (aba Perguntas) |
 | Planilhas e tabelas criadas | Volume e tabelas em `arcelor_planos_desafio_genie.planilhas_<área>` | Só a pessoa (e o acesso técnico da administração da plataforma) |
-| Arquivos do SharePoint | Não são copiados: o Genie One lê no lugar, com o login da pessoa | Quem já tem acesso no SharePoint |
 | Pedido de workshop para a área | CSV "Interesse na próxima rodada de workshops" (aba Embaixadores) | Os embaixadores (o download é só para embaixadores) |
 | Pitch: áudio e tela | Não ficam guardados | Ninguém |
 | Pitch: transcrição, descrição das telas, avaliação, resumo | Lakebase do app | A pessoa (a própria avaliação) e os embaixadores |

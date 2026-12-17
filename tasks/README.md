@@ -1,7 +1,6 @@
 # Tarefas e registros
 
 - `auditoria-2026-12-06.md`: auditoria de UX e de engenharia da versão base (lotes 1 a 3 aplicados). Ela vale para a versão base, não para a configuração da ArcelorMittal Planos.
-- `relato-conector-disconnect.md`: relato ao produto sobre o Disconnect do Genie One.
 
 ## ArcelorMittal Planos (status em 15/12/2026)
 
