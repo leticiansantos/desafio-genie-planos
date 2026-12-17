@@ -5,7 +5,7 @@
 | Schema | O que tem | Quem lê |
 |---|---|---|
 | `planos_geral` | "ArcelorMittal em números": tabelas com dados públicos e oficiais da ArcelorMittal Brasil e do grupo (site da ArcelorMittal Brasil e RI do grupo) e o glossário das áreas do setor aços planos | Todos os participantes |
-| `planilhas_<área>` (um por área, mais `planilhas_outras`) | Planilhas que cada pessoa sobe no app | Cada pessoa vê só as suas |
+| `planilhas_<área>` (um por área, mais `planilhas_outra` para a área Outra) | Planilhas que cada pessoa sobe no app | Cada pessoa vê só as suas |
 | Schemas de dados de cada área (`schemas_dados` em `planos/areas.json`) | Dados do lake da área, quando houver | Só o grupo da área |
 | `desafio_genie` (variável `SCHEMA`) | Tabelas do programa criadas pelo instalador (dados de treino, calendário) | App e embaixadores |
 
@@ -20,7 +20,7 @@ O SQL é gerado por `planos/planos-geral/gerar_planos_geral.py <catalogo.schema>
 
 A ligação entre área e schemas está em `planos/areas.json` (`schemas_dados` e `schema_planilhas`), gerado por `planos/gerar_config_planos.py`. Os nomes dos schemas de área são proposta a confirmar com a ArcelorMittal. Áreas sem dados no lake usam o "ArcelorMittal em números" e as planilhas.
 
-**Nomes dos schemas de planilha:** o padrão é `planilhas_<área>`, em que o identificador vem do nome da área (minúsculas, sem acento, caracteres que não são letra ou número viram `_`, no máximo 40 caracteres). Áreas sem schema próprio caem em `planilhas_outras`. Confira os nomes reais em `planos/areas.json`.
+**Nomes dos schemas de planilha:** o padrão é `planilhas_<área>`, em que o identificador vem do nome da área (minúsculas, sem acento, caracteres que não são letra ou número viram `_`, no máximo 40 caracteres). Áreas sem schema próprio caem em `planilhas_outra`. Confira os nomes reais em `planos/areas.json`.
 
 
 ## Acessos (GRANTs)

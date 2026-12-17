@@ -31,7 +31,7 @@ Siga o **Checklist de ativação** de [04-componentes-databricks.md](04-componen
    python3 -I scripts/gerar_acessos_planos.py "<grupo dos participantes>" > planos/acessos.sql
    ```
    Troque os `<grupo da área ...>` pelos grupos do Entra ID de cada área (quando as áreas tiverem dados no lake) e rode no SQL Editor.
-3. ☐ Os schemas `arcelor_planos_desafio_genie.planilhas_<área>` e `planilhas_outras` foram criados pelo SQL de acessos.
+3. ☐ Os schemas `arcelor_planos_desafio_genie.planilhas_<área>` (inclusive `planilhas_outra`) foram criados pelo SQL de acessos.
 4. ☐ O catálogo `arcelor_planos_desafio_genie` foi confirmado com a ArcelorMittal (nome proposto).
 
 ## 4. Agente "ArcelorMittal em números"

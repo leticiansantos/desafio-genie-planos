@@ -75,7 +75,7 @@ def gravar(nome, obj):
         f.write("\n")
 
 
-gravar("areas.json", areas("arcelor_planos_desafio_genie", lambda n: f"arcelor_planos_desafio_genie.planilhas_{ident(n)}" if n else "arcelor_planos_desafio_genie.planilhas_outras"))
+gravar("areas.json", areas("arcelor_planos_desafio_genie", lambda n: f"arcelor_planos_desafio_genie.planilhas_{ident(n)}" if n else "arcelor_planos_desafio_genie.planilhas_outra"))
 # Internal test install (public data only): the catalog comes as an argument, so no internal name ships in the package.
 if len(sys.argv) > 1:
     cat = sys.argv[1]

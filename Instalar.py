@@ -143,6 +143,14 @@ def sql(stmts, rotulo="SQL", tolerante=False):
     print(f"{rotulo}: {len(stmts)} comando(s) ok")
     return True
 
+def sql_cada(stmts, rotulo="SQL"):
+    """Runs each statement on its own and returns the ones that failed: a GRANT on the catalog that only its owner can give
+    (USE CATALOG) must not block the schema GRANTs after it, which the installer can give as the schemas' owner."""
+    falhas = [s for s in stmts if not sql([s], rotulo, tolerante=True)]
+    if not falhas:
+        print(f"{rotulo}: {len(stmts)} comando(s) ok")
+    return falhas
+
 def executar(statement, parametros=None):
     """Runs one statement and waits for its result; raises when it does not succeed."""
     corpo = {"statement": statement, "warehouse_id": WAREHOUSE_ID, "wait_timeout": "50s", "on_wait_timeout": "CONTINUE"}
@@ -199,8 +207,9 @@ print(f"space_id={SPACE_ID} ({titulo})")
 print("== 3. Acessos dos participantes no Unity Catalog")
 UC_GRUPO = ia.grupo_uc(GRUPO)
 agora, por_area = ia.sql_acessos(UC_GRUPO, AREAS)
-if not sql(agora, f"ArcelorMittal em números e planilhas ({UC_GRUPO})", tolerante=True):
-    PENDENTE.append("Dono do catálogo (ArcelorMittal em números e planilhas):\n  " + ";\n  ".join(agora) + ";")
+falhas = sql_cada(agora, f"ArcelorMittal em números e planilhas ({UC_GRUPO})")
+if falhas:
+    PENDENTE.append("Dono do catálogo (ArcelorMittal em números e planilhas):\n  " + ";\n  ".join(falhas) + ";")
 if por_area:
     PENDENTE.append("Time de dados (dados de cada área para o grupo da área no Entra ID, docs/02):\n  " + ";\n  ".join(por_area) + ";")
 # The system.ai models the app calls with each person's login need EXECUTE for the group (Unity Gateway screen, docs/04).
@@ -366,8 +375,9 @@ print(f"App: {APP_URL}")
 print("== 7. Permissões")
 q = lambda nome: f"`{nome}`"
 GRANTS_SP = [f"GRANT USE CATALOG ON CATALOG {CATALOG} TO {q(SP)}", f"GRANT USE SCHEMA ON SCHEMA {FQ} TO {q(SP)}"]
-if not sql(GRANTS_SP, "App no schema do programa", tolerante=True):
-    PENDENTE.append("Dono do catálogo (o app lê o schema do programa):\n  " + ";\n  ".join(GRANTS_SP) + ";")
+falhas = sql_cada(GRANTS_SP, "App no schema do programa")
+if falhas:
+    PENDENTE.append("Dono do catálogo (o app lê o schema do programa):\n  " + ";\n  ".join(falhas) + ";")
 # Least privilege: the app reads only two minimal views of the system tables (these workspaces only), in a schema apart from
 # the participants' one. The app gets no grant on any system table. The views run with their owner's privileges, so whoever
 # creates them needs SELECT on the system tables (a metastore admin); a direct grant left by an older install is revoked.
@@ -389,8 +399,9 @@ def acl(objeto, principal, nivel, rotulo):
 
 if GRUPO:
     GRUPO_UC = [f"GRANT USE CATALOG ON CATALOG {CATALOG} TO {q(UC_GRUPO)}", f"GRANT USE SCHEMA, SELECT ON SCHEMA {FQ} TO {q(UC_GRUPO)}"]
-    if not sql(GRUPO_UC, f"Grupo {UC_GRUPO} no schema do programa", tolerante=True):
-        PENDENTE.append(f"Dono do catálogo (o grupo {UC_GRUPO} não lê o schema do programa):\n  " + ";\n  ".join(GRUPO_UC) + ";")
+    falhas = sql_cada(GRUPO_UC, f"Grupo {UC_GRUPO} no schema do programa")
+    if falhas:
+        PENDENTE.append(f"Dono do catálogo (o grupo {UC_GRUPO} não lê o schema do programa):\n  " + ";\n  ".join(falhas) + ";")
     acl(f"apps/{APP_NAME}", {"group_name": GRUPO}, "CAN_USE", GRUPO)
     acl(f"genie/{SPACE_ID}", {"group_name": GRUPO}, "CAN_RUN", GRUPO)
     acl(f"warehouses/{WAREHOUSE_ID}", {"group_name": GRUPO}, "CAN_USE", GRUPO)

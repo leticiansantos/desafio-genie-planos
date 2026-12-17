@@ -74,7 +74,7 @@
    "es": "¿Qué preguntas podrá hacer cada área del desafío a Genie después del taller, y por dónde puede empezar cada una hoy?"
   }
  ],
- "schema_planilhas_padrao": "arcelor_planos_desafio_genie.planilhas_outras",
+ "schema_planilhas_padrao": "arcelor_planos_desafio_genie.planilhas_outra",
  "areas": [
   {
    "nome": "Comercial",
