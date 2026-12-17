@@ -16,7 +16,7 @@ export function AdminPerguntas({ mes }: { mes: string }) {
   const [erro, setErro] = useState<string | null>(null);
   useEffect(() => {
     const q = new URLSearchParams({ ...(mes ? { mes } : {}), ...(hojeSim ? { hoje: hojeSim } : {}) });
-    getJson(`/api/admin/perguntas?${q.toString()}`, PerguntasSchema).then((x) => { setD(x); setErro(null); }).catch((e: Error) => setErro(e.message));
+    getJson(`/api/admin/perguntas-qualidade?${q.toString()}`, PerguntasSchema).then((x) => { setD(x); setErro(null); }).catch((e: Error) => setErro(e.message));
   }, [mes]);
 
   if (erro) return <LoadError what={`Não foi possível carregar as perguntas do app: ${erro}`} />;

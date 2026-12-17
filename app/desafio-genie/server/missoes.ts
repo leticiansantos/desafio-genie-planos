@@ -868,7 +868,8 @@ export async function setupMissoes(kit: Kit) {
     }));
 
     // Ambassadors: the questions of the month (no names) and the score by area.
-    app.get('/api/admin/perguntas', wrap(async (req, res) => {
+    // Question quality for the ambassadors (Perfis tab); /api/admin/perguntas is the plain list of the Embaixadores page.
+    app.get('/api/admin/perguntas-qualidade', wrap(async (req, res) => {
       if (!guard(req, res)) return;
       const mes = mesDe(req);
       const rows = comNota((await kit.lakebase.query(`SELECT COALESCE(pq.pergunta, e.texto) AS pergunta, pq.criado_em, COALESCE(p.area, 'Sem área') AS area
