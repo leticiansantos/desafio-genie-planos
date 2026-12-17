@@ -8,7 +8,7 @@ Você é um Product Designer e especialista em UX sênior. Avalie a experiência
 
 ## Contexto do app
 - App Databricks (AppKit): cliente React em `app/desafio-genie/client/src` (páginas em `pages/`, componentes em `components/`, textos em `i18n/textos/*.ts` em pt e en), servidor Express em `app/desafio-genie/server`.
-- Jornada principal ("dados", instalação da ArcelorMittal): **Início** (Fase 1 com 4 passos, chat do Genie One e do agente "ArcelorMittal em números", modos Chat e Agente, cartão "Quero um workshop para a minha área"), **Meus dados** (Minha planilha, SharePoint, pedido de workshop), **Genie Pitch** (treino e avaliação pela banca de IA), **Ranking**, **Aprenda**, **Sobre** (regulamento, prêmios, FAQ) e **Embaixadores** (Acompanhar, Conteúdo, Configurar).
+- Jornada principal ("dados", instalação da ArcelorMittal): **Início** (Fase 1 com 4 passos, chat do Genie One e do agente "ArcelorMittal em números", modos Chat e Agente, cartão "Quero um workshop para a minha área"), **Meus dados** (Minha planilha, pedido de workshop), **Genie Pitch** (treino e avaliação pela banca de IA), **Ranking**, **Aprenda**, **Sobre** (regulamento, prêmios, FAQ) e **Embaixadores** (Acompanhar, Conteúdo, Configurar).
 - Público: colaboradores de áreas de negócio e de operação da ArcelorMittal Planos, pouco técnicos, muitos no celular. Datas da jornada: Fase 1 até 24/12, pitch de 05/01 a 27/01. A banca do pitch é a banca de IA padrão (sem persona, sem nome de pessoa e sem foto); o texto nunca pode fazer a IA parecer uma pessoa real.
 - Componentes disponíveis: `@databricks/appkit-ui/react` (Button, Card, Alert, Dialog, Tabs, Skeleton, Input, Select, Badge, Table, etc.).
 
