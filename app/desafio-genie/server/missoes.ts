@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import type { Application, Request, Response } from 'express';
@@ -528,6 +528,37 @@ async function carregarSetup(kit: Kit) {
   aplicarConfig(montarConfig(d, UC()));
   SETUP_OK = true;
   console.log(`[setup] ${d.empresaCurta} · setor ${d.setor}`);
+}
+
+/**
+ * "Internal videos" of the company on the Learn page (config/aprenda-interno.json and its banner, copied by the install from
+ * APRENDA_INTERNO_JSON / APRENDA_INTERNO_IMAGEM): links to the company's own learning platform, which open only inside its
+ * network or with its login. Absent file: no section.
+ */
+const TextoIdiomas = z.object({ pt: z.string(), en: z.string().optional(), es: z.string().optional() });
+const AprendaInternoSchema = z.object({
+  titulo: TextoIdiomas, descricao: TextoIdiomas,
+  itens: z.array(z.object({ tipo: TextoIdiomas, titulo: TextoIdiomas, detalhe: TextoIdiomas, url: z.string().url() })).max(12),
+});
+let aprendaInternoCache: { em: number; v: z.infer<typeof AprendaInternoSchema> | null } | null = null;
+function aprendaInterno(idioma: string) {
+  if (!aprendaInternoCache || Date.now() - aprendaInternoCache.em > 60_000) {
+    let v: z.infer<typeof AprendaInternoSchema> | null = null;
+    try {
+      const f = join(process.cwd(), 'config', 'aprenda-interno.json');
+      if (existsSync(f)) v = AprendaInternoSchema.parse(JSON.parse(readFileSync(f, 'utf8')));
+    } catch (e) { console.warn('[aprenda] config/aprenda-interno.json inválido:', (e as Error).message.slice(0, 200)); }
+    aprendaInternoCache = { em: Date.now(), v };
+  }
+  const v = aprendaInternoCache.v;
+  if (!v) return null;
+  const tx = (t: z.infer<typeof TextoIdiomas>) => (idioma === 'en' ? t.en : idioma === 'es' ? t.es : undefined) ?? t.pt;
+  const imagem = join(process.cwd(), 'config', 'aprenda-interno.png');
+  return {
+    titulo: tx(v.titulo), descricao: tx(v.descricao),
+    imagem: existsSync(imagem) ? `/api/aprenda/interno.png?v=${Math.round(statSync(imagem).mtimeMs)}` : null,
+    itens: v.itens.map((x) => ({ tipo: tx(x.tipo), titulo: tx(x.titulo), detalhe: tx(x.detalhe), url: x.url })),
+  };
 }
 
 export async function setupMissoes(kit: Kit) {
@@ -1396,6 +1427,7 @@ export async function setupMissoes(kit: Kit) {
           return { id: v.id, titulo: tv?.titulo ?? v.titulo, resumo: tv?.resumo ?? v.resumo, nivel: tv?.nivel ?? v.nivel, comecar: v.nivel === 'Começar', minutos: v.minutos ?? null, visto: vistos.has(v.id) };
         }),
         cursos: ct.cursos, vistos: visiveis.filter((v) => vistos.has(v.id)).length, metaBadge: META_APRENDIZ,
+        interno: aprendaInterno(idiomaDe(req)),
       });
     }));
 
@@ -1407,6 +1439,11 @@ export async function setupMissoes(kit: Kit) {
       if (marcar) await kit.lakebase.query(`INSERT INTO ${S}.video_visto (email, id_youtube) VALUES ($1, $2) ON CONFLICT DO NOTHING`, [email, id]);
       else await kit.lakebase.query(`DELETE FROM ${S}.video_visto WHERE email = $1 AND id_youtube = $2`, [email, id]);
       res.json({ ok: true });
+    });
+    app.get('/api/aprenda/interno.png', (_req, res) => {
+      const f = join(process.cwd(), 'config', 'aprenda-interno.png');
+      if (!existsSync(f)) { res.status(404).end(); return; }
+      res.setHeader('Cache-Control', 'private, max-age=31536000, immutable'); res.sendFile(f);
     });
     app.post('/api/aprenda/:id/visto', marcarVisto(true));
     app.delete('/api/aprenda/:id/visto', marcarVisto(false));

@@ -82,6 +82,9 @@ export const AprendaSchema = z.object({
   videos: z.array(z.object({ id: z.string(), titulo: z.string(), resumo: z.string(), nivel: z.string(), comecar: z.boolean().default(false), minutos: z.number().nullable(), visto: z.boolean() })),
   cursos: z.array(z.object({ titulo: z.string(), publico: z.string(), duracao: z.string(), detalhe: z.string(), url: z.string(), gratuito: z.boolean() })),
   vistos: z.number(), metaBadge: z.number(),
+  // Company's own learning content (links that open only inside the company), shown as "internal videos".
+  interno: z.object({ titulo: z.string(), descricao: z.string(), imagem: z.string().nullable(),
+    itens: z.array(z.object({ tipo: z.string(), titulo: z.string(), detalhe: z.string(), url: z.string() })) }).nullable().default(null),
 });
 export type Aprenda = z.infer<typeof AprendaSchema>;
 export type Video = Aprenda['videos'][number];

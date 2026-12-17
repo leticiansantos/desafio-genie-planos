@@ -133,6 +133,9 @@ case "${MARCA_LOGO:-}" in *.png|*.PNG) copiar_cfg "$MARCA_LOGO" marca-logo.png ;
 # Picture of the company program shown on the home page and About (optional).
 copiar_cfg "${PROGRAMA_IMAGEM:-}" programa.png
 copiar_cfg "${PREMIO_CAMISETA:-}" premio-camiseta.jpg
+# "Internal videos" of the Learn page: the company's learning links and their banner (optional).
+copiar_cfg "${APRENDA_INTERNO_JSON:-}" aprenda-interno.json
+copiar_cfg "${APRENDA_INTERNO_IMAGEM:-}" aprenda-interno.png
 # "Seus casos" (only with CHAT_DADOS=1): the company's workshop case catalog stays outside the repository and comes from CASOS_JSON.
 if [ -n "${CASOS_JSON:-}" ]; then
   case "$CASOS_JSON" in /*) CASOS_ARQ="$CASOS_JSON" ;; *) CASOS_ARQ="$ROOT/$CASOS_JSON" ;; esac

@@ -300,6 +300,9 @@ logo = ENV.get("MARCA_LOGO") or ""
 copiar_cfg(logo, "marca-logo.png" if logo.lower().endswith(".png") else "marca-logo.svg")
 copiar_cfg(ENV.get("PROGRAMA_IMAGEM"), "programa.png")
 copiar_cfg(ENV.get("PREMIO_CAMISETA"), "premio-camiseta.jpg")
+# "Internal videos" of the Learn page: the company's learning links and their banner (optional).
+copiar_cfg(ENV.get("APRENDA_INTERNO_JSON"), "aprenda-interno.json")
+copiar_cfg(ENV.get("APRENDA_INTERNO_IMAGEM"), "aprenda-interno.png")
 if ENV.get("CASOS_JSON"):
     # "Seus casos" (only with CHAT_DADOS=1): the company's workshop catalog comes from CASOS_JSON, outside the repository.
     casos = json.loads(ia.trocar_catalogo(open(arquivo_do_kit(ENV["CASOS_JSON"]), encoding="utf-8").read(), CATALOG))

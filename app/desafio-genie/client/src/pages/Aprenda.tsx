@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Button, Card, CardContent, Skeleton } from '@databricks/appkit-ui/react';
-import { Clock, ExternalLink, GraduationCap, PlayCircle, Users } from 'lucide-react';
+import { Building2, Clock, ExternalLink, GraduationCap, PlayCircle, Users } from 'lucide-react';
 import { AprendaSchema, getJson, hojeParam, post, type Aprenda, type Video } from '../api';
 import { VideoCard, VideoPlayer } from '../components/VideoCard';
 import { LoadError, PageHeader, SectionTitle } from '../components/ui';
@@ -67,6 +67,31 @@ export function AprendaPage() {
         </ol>
         {pares.length > 0 && <ParesPerguntas pares={pares} onUsar={jornada ? (q) => { void navigate(`/?pergunta=${encodeURIComponent(q)}`); } : undefined} />}
       </section>
+
+      {d.interno && (
+        <section>
+          <SectionTitle><span className="inline-flex items-center gap-2"><Building2 className="size-5 text-[var(--brand)]" />{d.interno.titulo}</span></SectionTitle>
+          <Card className="shadow-none py-0 gap-0 overflow-hidden">
+            {d.interno.imagem && <img src={d.interno.imagem} alt={d.interno.titulo} className="block w-full max-h-56 object-cover" />}
+            <CardContent className="p-4 space-y-3">
+              <p className="text-sm text-muted-foreground">{d.interno.descricao}</p>
+              <div className="grid gap-3 md:grid-cols-2">
+                {d.interno.itens.map((x) => (
+                  <div key={x.url} className="flex flex-col gap-2 rounded-lg border bg-card p-3">
+                    <span className="w-fit rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--brand)]">{x.tipo}</span>
+                    <div className="font-medium leading-snug">{x.titulo}</div>
+                    <p className="text-sm text-muted-foreground">{x.detalhe}</p>
+                    <Button size="sm" variant="outline" className="mt-auto w-full" asChild>
+                      <a href={x.url} target="_blank" rel="noreferrer"><ExternalLink className="size-4" />{t('aprenda.abrirInterno')}</a>
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground">{t('aprenda.internoAviso')}</p>
+            </CardContent>
+          </Card>
+        </section>
+      )}
 
       <section>
         <SectionTitle>{t('aprenda.videosCurtos')}</SectionTitle>

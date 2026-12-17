@@ -1,0 +1,23 @@
+{
+ "_sobre": "Seção 'Vídeos internos' da página Aprenda: conteúdos da ArcelorMittal University (AMU), na 360Learning. Os links só abrem na rede ou com o login da ArcelorMittal.",
+ "titulo": { "pt": "Vídeos internos da AMU", "en": "AMU internal videos", "es": "Videos internos de la AMU" },
+ "descricao": {
+  "pt": "Trilha Data Driven da ArcelorMittal University (AMU), na 360Learning. Abre com o seu login da ArcelorMittal.",
+  "en": "Data Driven path of ArcelorMittal University (AMU), on 360Learning. Opens with your ArcelorMittal login.",
+  "es": "Ruta Data Driven de la ArcelorMittal University (AMU), en 360Learning. Se abre con tu login de ArcelorMittal."
+ },
+ "itens": [
+  {
+   "tipo": { "pt": "Trilha", "en": "Path", "es": "Ruta" },
+   "titulo": { "pt": "Trilha Data Driven", "en": "Data Driven path", "es": "Ruta Data Driven" },
+   "detalhe": { "pt": "Todos os conteúdos da trilha, na ordem sugerida.", "en": "All the content of the path, in the suggested order.", "es": "Todos los contenidos de la ruta, en el orden sugerido." },
+   "url": "https://arcelormittal.360learning.com/paths/69e1022bb190da52749cccc8/home"
+  },
+  {
+   "tipo": { "pt": "Curso", "en": "Course", "es": "Curso" },
+   "titulo": { "pt": "Curso inicial da trilha", "en": "First course of the path", "es": "Curso inicial de la ruta" },
+   "detalhe": { "pt": "Comece por aqui: o primeiro curso da trilha Data Driven.", "en": "Start here: the first course of the Data Driven path.", "es": "Empieza aquí: el primer curso de la ruta Data Driven." },
+   "url": "https://arcelormittal.360learning.com/course/play/69e121e5f73f535f89a8b880?pathSessionId=69e108f0ca570beb98627b2d&preferredLang=pt"
+  }
+ ]
+}
