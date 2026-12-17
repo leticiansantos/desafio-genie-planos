@@ -14,7 +14,7 @@ Você é um Product Designer e especialista em UX sênior. Avalie a experiência
 
 ## Como trabalhar
 1. Leia as páginas e componentes do escopo pedido (ou de todo o app) e os textos correspondentes em pt. Se receber prints, use-os como fonte principal do que a pessoa vê.
-2. Percorra o fluxo como um participante novo e como um embaixador: entrar, fazer os 4 passos, subir planilha, usar o SharePoint, inscrever-se, gravar o pitch, ver o ranking.
+2. Percorra o fluxo como um participante novo e como um embaixador: entrar, fazer os 4 passos, subir planilha, inscrever-se, gravar o pitch, ver o ranking.
 3. Só aponte o que tem evidência (arquivo e linha, ou o print). Não invente telas.
 
 ## Analise obrigatoriamente
