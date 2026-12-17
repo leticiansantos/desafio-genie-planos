@@ -301,6 +301,13 @@ print(f"Config: {len(AREAS['areas'])} áreas, marca e prêmio")
 # Models that the app binds to: a transcription through the Unity Gateway binds no endpoint (the app sends the person's token).
 MODELOS_APP = dict(MODELOS)
 app = existe(f"/api/2.0/apps/{APP_NAME}")
+# Binding the warehouse to the app needs CAN_MANAGE on it (the platform grants CAN_USE to the app's service principal).
+try:
+    api("GET", f"/api/2.0/permissions/sql/warehouses/{WAREHOUSE_ID}")
+    WAREHOUSE_RECURSO = True
+except Exception:
+    WAREHOUSE_RECURSO = False
+    print(f"Aviso: sem CAN_MANAGE no warehouse {WAREHOUSE_ID}: o app recebe o warehouse só como variável; o CAN_USE do app fica nas pendências.")
 c = {"space": SPACE_ID, "host": HOST, "warehouse_id": WAREHOUSE_ID, "uc_schema": FQ, "uc_schema_sistema": FQS, "pg": PG_SCHEMA,
      "emb": EMBAIXADORES, "grupo": GRUPO, "app_url": (app or {}).get("url", ""), "modelos": MODELOS_APP,
      "stt_tipo": STT_TIPO if MODELOS_APP["stt"] else "", "stt_gateway": STT_GATEWAY, "chat_dados": CHAT,
@@ -310,7 +317,8 @@ c = {"space": SPACE_ID, "host": HOST, "warehouse_id": WAREHOUSE_ID, "uc_schema":
      "fase1_fim": ENV.get("FASE1_FIM", ""), "fase2_inicio": ENV.get("FASE2_INICIO", ""), "fase2_fim": ENV.get("FASE2_FIM", ""),
      "stt_concorrencia": ENV.get("STT_CONCORRENCIA", ""), "genie_one_workspace_id": GENIE_ONE_WORKSPACE_ID,
      "genie_uso_workspaces": GENIE_USO_WORKSPACES, "genie_uso_demo": "", "simulacao_pontua": "", "pg_copiar_de": "",
-     "setup_modo": ENV.get("SETUP_MODO", ""), "postgres_branch": BRANCH, "postgres_database": DATABASE}
+     "setup_modo": ENV.get("SETUP_MODO", ""), "postgres_branch": BRANCH, "postgres_database": DATABASE,
+     "warehouse_recurso": WAREHOUSE_RECURSO}
 ESCOPOS = ia.escopos_app(CHAT, JORNADA, bool(STT_GATEWAY))
 corpo = {"name": APP_NAME, "description": "Desafio Genie ArcelorMittal Planos: jornada Seus dados e Genie Pitch",
          "resources": ia.preparar_app(STAGE, c), "user_api_scopes": ESCOPOS}
@@ -325,6 +333,12 @@ if app["compute_status"]["state"] == "STOPPED":
     api("POST", f"/api/2.0/apps/{APP_NAME}/start")
     app = esperar(estado_app, ok=lambda r: r.get("compute_status", {}).get("state") == "ACTIVE", rotulo="Início do app")
 SP = app.get("service_principal_client_id", "")
+if not WAREHOUSE_RECURSO:
+    PENDENTE.append(f"Admin do warehouse {WAREHOUSE_ID} (quem tem CAN_MANAGE nele): dar CAN_USE ao app (service principal {SP}). "
+                    f"Pela CLI: databricks warehouses update-permissions {WAREHOUSE_ID} --json "
+                    + "'" + json.dumps({"access_control_list": [{"service_principal_name": SP, "permission_level": "CAN_USE"}]}) + "'"
+                    + f". Ou na tela: SQL Warehouses → o warehouse → Permissions → adicionar o service principal do app {APP_NAME} com Can use. "
+                    "Até lá, as consultas que o app faz com a identidade dele (mapa de dados, planilhas, contagens de uso) falham.")
 APP_URL = app.get("url", "")
 if not c["app_url"] and APP_URL:
     # First install: the URL exists only after the app is created, so app.yaml is written again with it.

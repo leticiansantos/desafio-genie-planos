@@ -213,8 +213,11 @@ def modelos_app(c):
 def recursos_app(c):
     """Resources of the app (Apps API format), as databricks.yml declares them: Lakebase, warehouse and the serving endpoints."""
     g = lambda k: str(c.get(k) or "").strip()
-    recursos = [{"name": "postgres", "postgres": {"branch": g("postgres_branch"), "database": g("postgres_database"), "permission": "CAN_CONNECT_AND_CREATE"}},
-                {"name": "sql-warehouse", "sql_warehouse": {"id": g("warehouse_id"), "permission": "CAN_USE"}}]
+    recursos = [{"name": "postgres", "postgres": {"branch": g("postgres_branch"), "database": g("postgres_database"), "permission": "CAN_CONNECT_AND_CREATE"}}]
+    # Binding the warehouse grants the app CAN_USE on it, which needs CAN_MANAGE: without it the id goes as a plain value
+    # (env_app) and the CAN_USE for the app's service principal is left to an admin of the warehouse.
+    if c.get("warehouse_recurso", True):
+        recursos.append({"name": "sql-warehouse", "sql_warehouse": {"id": g("warehouse_id"), "permission": "CAN_USE"}})
     for k, nome in modelos_app(c).items():
         recursos.append({"name": f"model-{k}", "serving_endpoint": {"name": nome, "permission": "CAN_QUERY"}})
     return recursos
@@ -257,7 +260,7 @@ def env_app(c):
             + v("PARTICIPANTES_GROUP", g("grupo")) + v("EMBAIXADORES", g("emb"))
             + f"  - name: GENIE_ONE_URL\n    value: \"{g('host')}/one\"\n"
             + v("APP_URL", g("app_url")) + v("SIMULACAO_PONTUA", g("simulacao_pontua"))
-            + "  - name: DATABRICKS_WAREHOUSE_ID\n    valueFrom: sql-warehouse\n"
+            + ("  - name: DATABRICKS_WAREHOUSE_ID\n    valueFrom: sql-warehouse\n" if c.get("warehouse_recurso", True) else v("DATABRICKS_WAREHOUSE_ID", g("warehouse_id")))
             + f"  - name: UC_SCHEMA\n    value: \"{g('uc_schema')}\"\n  - name: UC_SCHEMA_SISTEMA\n    value: \"{g('uc_schema_sistema')}\"\n"
             + v("GENIE_USO_WORKSPACES", g("genie_uso_workspaces")) + v("GENIE_USO_DEMO", g("genie_uso_demo"))
             + extra)
